@@ -66,6 +66,8 @@ class Decision:
     tokens_used: int
     latency_ms: float
     attempts_used: int
+    verification_tokens: int = 0
+    verification_ms: float = 0.0
 
 
 def clamp(x: float, lo: float, hi: float) -> float:
@@ -143,27 +145,42 @@ def policy_s1_fixed_best_of_k(item: Item, k: int) -> Decision:
 def policy_s2_adaptive(item: Item, k_max: int,
                        t_accept: float = 0.78,
                        t_verify: float = 0.55,
-                       t_abstain: float = 0.35) -> Decision:
+                       t_abstain: float = 0.35,
+                       verification_cost_tokens: int = 0,
+                       verification_cost_ms: float = 0.0) -> Decision:
     """S2: política adaptativa simple (señales baratas).
     - conf >= t_accept -> accept (1 intento)
     - t_verify <= conf < t_accept -> verify (2do intento; si concuerdan o alta conf, accept)
     - conf < t_verify -> escalate hasta k_max buscando acuerdo/conf suficiente
     - si tras escalar no hay acuerdo suficiente y conf sigue baja -> abstain
     Los umbrales son PRE-REGISTRABLES; aquí se exponen como args.
+
+    verification_cost_tokens/ms: coste explícito del verificador determinista
+    (H4). Se aplica cada vez que se ejecuta una verificación/comparación
+    (rama verify y cada ronda de escalado que compara candidatos). 0 = verificador
+    barato (default); >0 modela verificador caro.
     """
     k_max = max(2, min(k_max, len(item.attempts)))
     used: List[Attempt] = []
     path: List[str] = []
+    verif_tokens = 0
+    verif_ms = 0.0
+
+    def add_verification_cost() -> None:
+        nonlocal verif_tokens, verif_ms
+        verif_tokens += max(0, int(verification_cost_tokens))
+        verif_ms += max(0.0, float(verification_cost_ms))
 
     def finish(action: str, ans: Optional[int], abstained: bool) -> Decision:
         path.append(action)
-        tokens = sum(a.tokens for a in used)
-        latency = sum(a.latency_ms for a in used)
+        tokens = sum(a.tokens for a in used) + verif_tokens
+        latency = sum(a.latency_ms for a in used) + verif_ms
         correct = (ans == item.gold) if ans is not None else False
         return Decision(
             policy="S2_adaptive", item_id=item.item_id, action_path="->".join(path),
             final_answer=ans, correct=correct, abstained=abstained,
             tokens_used=tokens, latency_ms=latency, attempts_used=len(used),
+            verification_tokens=verif_tokens, verification_ms=verif_ms,
         )
 
     # intento 1
@@ -173,10 +190,11 @@ def policy_s2_adaptive(item: Item, k_max: int,
         return finish("accept", a1.answer, False)
 
     if a1.confidence >= t_verify:
-        # verify: un segundo intento
+        # verify: un segundo intento + coste de verificación (comparación)
         path.append("verify")
         a2 = item.attempts[1]
         used.append(a2)
+        add_verification_cost()  # comparar a1 vs a2
         if a2.answer == a1.answer:
             return finish("accept_agree", a1.answer, False)
         # desacuerdo: elegir el de mayor confianza si es claro
@@ -192,6 +210,7 @@ def policy_s2_adaptive(item: Item, k_max: int,
     # escalate: intentos restantes buscando acuerdo mayoritario / confianza
     while len(used) < k_max:
         used.append(item.attempts[len(used)])
+        add_verification_cost()  # comparación/verificación en cada ronda de escalado
         # evaluar acuerdo
         scores: Dict[int, float] = {}
         counts: Dict[int, int] = {}
@@ -221,6 +240,122 @@ def policy_s2_adaptive(item: Item, k_max: int,
     return finish("accept_fallback", best_ans, False)
 
 
+def policy_s3_cost_aware(item: Item, k_max: int,
+                         t_accept: float = 0.78,
+                         t_verify: float = 0.55,
+                         t_abstain: float = 0.35,
+                         verification_cost_tokens: int = 0,
+                         verification_cost_ms: float = 0.0,
+                         value_correct_tokens: float = 120.0) -> Decision:
+    """S3: verificador/presupuesto consciente del coste (H4).
+    Regla: no escalar si coste_esperado > ganancia_esperada.
+    - coste_esperado = tokens_esperados_siguiente_intento + coste_verificacion
+    - ganancia_esperada = p_gain * value_correct_tokens
+      donde p_gain = clamp(t_accept - conf_mejor, 0, 1) es proxy de mejora esperada.
+    value_correct_tokens es el "valor" en tokens de acertar (parámetro explícito).
+    Esto hace que con verificador caro (vcost alto) se escale menos.
+    """
+    k_max = max(2, min(k_max, len(item.attempts)))
+    used: List[Attempt] = []
+    path: List[str] = []
+    verif_tokens = 0
+    verif_ms = 0.0
+
+    def add_verification_cost() -> None:
+        nonlocal verif_tokens, verif_ms
+        verif_tokens += max(0, int(verification_cost_tokens))
+        verif_ms += max(0.0, float(verification_cost_ms))
+
+    def finish(action: str, ans: Optional[int], abstained: bool) -> Decision:
+        path.append(action)
+        tokens = sum(a.tokens for a in used) + verif_tokens
+        latency = sum(a.latency_ms for a in used) + verif_ms
+        correct = (ans == item.gold) if ans is not None else False
+        return Decision(
+            policy="S3_cost_aware", item_id=item.item_id, action_path="->".join(path),
+            final_answer=ans, correct=correct, abstained=abstained,
+            tokens_used=tokens, latency_ms=latency, attempts_used=len(used),
+            verification_tokens=verif_tokens, verification_ms=verif_ms,
+        )
+
+    def best_current() -> tuple[int, float, int]:
+        scores: Dict[int, float] = {}
+        counts: Dict[int, int] = {}
+        for a in used:
+            scores[a.answer] = scores.get(a.answer, 0.0) + a.confidence
+            counts[a.answer] = counts.get(a.answer, 0) + 1
+        best_ans = max(scores.keys(), key=lambda ans: (counts[ans], scores[ans]))
+        avg_conf = scores[best_ans] / counts[best_ans]
+        return best_ans, avg_conf, counts[best_ans]
+
+    def should_escalate(conf_best: float) -> bool:
+        # Proxy de coste esperado del siguiente paso
+        avg_tokens = (sum(a.tokens for a in used) / len(used)) if used else 64.0
+        expected_cost = avg_tokens + max(0, int(verification_cost_tokens))
+        # Proxy de ganancia esperada: brecha de confianza * valor de acertar
+        p_gain = clamp(t_accept - conf_best, 0.0, 1.0)
+        expected_gain = p_gain * max(0.0, float(value_correct_tokens))
+        return expected_gain > expected_cost
+
+    # intento 1
+    a1 = item.attempts[0]
+    used.append(a1)
+    if a1.confidence >= t_accept:
+        return finish("accept", a1.answer, False)
+
+    # decidir verify/escalate con consciencia de coste
+    if a1.confidence >= t_verify:
+        if not should_escalate(a1.confidence):
+            return finish("accept_cost_stop", a1.answer, False)
+        path.append("verify")
+        a2 = item.attempts[1]
+        used.append(a2)
+        add_verification_cost()
+        if a2.answer == a1.answer:
+            return finish("accept_agree", a1.answer, False)
+        best = a1 if a1.confidence >= a2.confidence else a2
+        other = a2 if best is a1 else a1
+        if best.confidence >= t_accept and (best.confidence - other.confidence) >= 0.10:
+            return finish("accept_higher_conf", best.answer, False)
+        # considerar escalar
+        if not should_escalate(max(a1.confidence, a2.confidence)):
+            return finish("accept_cost_stop", best.answer, False)
+        path.append("escalate")
+    else:
+        if not should_escalate(a1.confidence):
+            # señal baja pero escalar es caro: abstener si muy baja, si no aceptar
+            if a1.confidence < t_abstain:
+                return finish("abstain_cost", None, True)
+            return finish("accept_cost_stop", a1.answer, False)
+        path.append("escalate")
+
+    while len(used) < k_max:
+        best_ans, avg_conf, best_count = best_current()
+        if not should_escalate(avg_conf):
+            if avg_conf < t_abstain and best_count < 2:
+                return finish("abstain_cost", None, True)
+            return finish("accept_cost_stop", best_ans, False)
+        used.append(item.attempts[len(used)])
+        add_verification_cost()
+        scores: Dict[int, float] = {}
+        counts: Dict[int, int] = {}
+        for a in used:
+            scores[a.answer] = scores.get(a.answer, 0.0) + a.confidence
+            counts[a.answer] = counts.get(a.answer, 0) + 1
+        best_ans = max(scores.keys(), key=lambda ans: (counts[ans], scores[ans]))
+        best_count = counts[best_ans]
+        best_score = scores[best_ans] / best_count
+        if best_count >= 2 and best_count >= math.ceil(len(used) * 0.6):
+            return finish("accept_majority", best_ans, False)
+        if best_score >= t_accept and best_count >= 2:
+            return finish("accept_conf_majority", best_ans, False)
+
+    best_ans, avg_conf, best_count = best_current()
+    if avg_conf < t_abstain and best_count < 2:
+        return finish("abstain", None, True)
+    return finish("accept_fallback", best_ans, False)
+
+
 # --------------------------- Métricas ---------------------------------------
 
 def percentile(values: List[float], p: float) -> float:
@@ -245,6 +380,7 @@ def summarize(decisions: List[Decision]) -> Dict[str, object]:
     answered = n - abstained
     tokens = [float(d.tokens_used) for d in decisions]
     lat = [float(d.latency_ms) for d in decisions]
+    verif_tokens = [float(getattr(d, "verification_tokens", 0)) for d in decisions]
     acc = correct / n if n else 0.0
     # exactitud sobre respondidas (útil cuando hay abstención)
     acc_answered = correct / answered if answered else 0.0
@@ -269,6 +405,7 @@ def summarize(decisions: List[Decision]) -> Dict[str, object]:
         "mean_latency_ms": sum(lat) / n if n else 0.0,
         "p50_latency_ms": percentile(lat, 50),
         "p95_latency_ms": percentile(lat, 95),
+        "mean_verification_tokens": sum(verif_tokens) / n if n else 0.0,
         "actions": actions,
     }
 
@@ -279,6 +416,7 @@ def print_summary(s: Dict[str, object]) -> None:
     print(f"  accuracy={s['accuracy']:.4f}  accuracy_answered={s['accuracy_answered']:.4f}  abstain_rate={s['abstain_rate']:.4f}")
     print(f"  mean_tokens={s['mean_tokens']:.2f}  p50_tokens={s['p50_tokens']:.2f}  p95_tokens={s['p95_tokens']:.2f}")
     print(f"  mean_latency_ms={s['mean_latency_ms']:.2f}  p50_latency_ms={s['p50_latency_ms']:.2f}  p95_latency_ms={s['p95_latency_ms']:.2f}")
+    print(f"  mean_verification_tokens={s.get('mean_verification_tokens', 0.0):.2f}")
     print(f"  actions={s['actions']}")
 
 
@@ -293,6 +431,13 @@ def main() -> int:
     ap.add_argument("--t-accept", type=float, default=0.78)
     ap.add_argument("--t-verify", type=float, default=0.55)
     ap.add_argument("--t-abstain", type=float, default=0.35)
+    ap.add_argument("--verification-cost-tokens", type=int, default=0,
+                    help="coste de verificador por comparación (H4). 0=barato")
+    ap.add_argument("--verification-cost-ms", type=float, default=0.0,
+                    help="coste ms del verificador por comparación")
+    ap.add_argument("--value-correct-tokens", type=float, default=120.0,
+                    help="valor (tokens equiv.) de acertar para S3 cost-aware")
+    ap.add_argument("--policy", choices=["s1", "s2", "s3", "all"], default="all")
     ap.add_argument("--out", default="", help="CSV de decisiones (opcional)")
     ap.add_argument("--out-summary", default="", help="CSV de resumen (opcional)")
     args = ap.parse_args()
@@ -301,34 +446,51 @@ def main() -> int:
     max_attempts = max(args.k_fixed, args.k_max)
     items = make_trace(rng, n=args.n, max_attempts=max_attempts, n_choices=4)
 
-    # Evaluar S1 y S2 sobre la MISMA traza (comparación justa)
+    # Evaluar políticas sobre la MISMA traza (comparación justa)
     dec_s1 = [policy_s1_fixed_best_of_k(it, k=args.k_fixed) for it in items]
     dec_s2 = [policy_s2_adaptive(it, k_max=args.k_max,
                                  t_accept=args.t_accept,
                                  t_verify=args.t_verify,
-                                 t_abstain=args.t_abstain) for it in items]
+                                 t_abstain=args.t_abstain,
+                                 verification_cost_tokens=args.verification_cost_tokens,
+                                 verification_cost_ms=args.verification_cost_ms) for it in items]
+    dec_s3 = [policy_s3_cost_aware(it, k_max=args.k_max,
+                                   t_accept=args.t_accept,
+                                   t_verify=args.t_verify,
+                                   t_abstain=args.t_abstain,
+                                   verification_cost_tokens=args.verification_cost_tokens,
+                                   verification_cost_ms=args.verification_cost_ms,
+                                   value_correct_tokens=args.value_correct_tokens) for it in items]
 
     s1 = summarize(dec_s1)
     s2 = summarize(dec_s2)
+    s3 = summarize(dec_s3)
+
+    selected = {"s1": [s1], "s2": [s2], "s3": [s3], "all": [s1, s2, s3]}[args.policy]
+    selected_decs = {"s1": dec_s1, "s2": dec_s2, "s3": dec_s3, "all": dec_s1 + dec_s2 + dec_s3}[args.policy]
 
     print("# D2 policy simulation (synthetic traces) — NO VALIDADO contra trazas reales")
     print(f"# seed={args.seed} n={args.n} k_fixed={args.k_fixed} k_max={args.k_max} "
-          f"t_accept={args.t_accept} t_verify={args.t_verify} t_abstain={args.t_abstain}")
-    print_summary(s1)
-    print_summary(s2)
+          f"t_accept={args.t_accept} t_verify={args.t_verify} t_abstain={args.t_abstain} "
+          f"verification_cost_tokens={args.verification_cost_tokens} verification_cost_ms={args.verification_cost_ms} "
+          f"value_correct_tokens={args.value_correct_tokens} policy={args.policy}")
+    for s in selected:
+        print_summary(s)
 
-    # Delta (S2 - S1) para lectura rápida
-    print("== delta S2-S1 ==")
-    print(f"  accuracy_delta={s2['accuracy'] - s1['accuracy']:+.4f}")
-    print(f"  mean_tokens_delta={s2['mean_tokens'] - s1['mean_tokens']:+.2f}")
-    print(f"  p95_tokens_delta={s2['p95_tokens'] - s1['p95_tokens']:+.2f}")
-    print(f"  abstain_rate_delta={s2['abstain_rate'] - s1['abstain_rate']:+.4f}")
+    # Deltas contra S1
+    for name, s in [("S2", s2), ("S3", s3)]:
+        if args.policy in ("all", name.lower(), "s1"):
+            print(f"== delta {name}-S1 ==")
+            print(f"  accuracy_delta={s['accuracy'] - s1['accuracy']:+.4f}")
+            print(f"  mean_tokens_delta={s['mean_tokens'] - s1['mean_tokens']:+.2f}")
+            print(f"  p95_tokens_delta={s['p95_tokens'] - s1['p95_tokens']:+.2f}")
+            print(f"  abstain_rate_delta={s['abstain_rate'] - s1['abstain_rate']:+.4f}")
 
     if args.out:
         with open(args.out, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(asdict(dec_s1[0]).keys()))
             w.writeheader()
-            for d in dec_s1 + dec_s2:
+            for d in selected_decs:
                 w.writerow(asdict(d))
         print(f"# decisions_csv={args.out}")
 
@@ -336,10 +498,11 @@ def main() -> int:
         with open(args.out_summary, "w", newline="", encoding="utf-8") as f:
             fields = ["policy", "n", "correct", "abstained", "answered", "accuracy",
                       "accuracy_answered", "abstain_rate", "mean_tokens", "p50_tokens",
-                      "p95_tokens", "mean_latency_ms", "p50_latency_ms", "p95_latency_ms", "actions"]
+                      "p95_tokens", "mean_latency_ms", "p50_latency_ms", "p95_latency_ms",
+                      "mean_verification_tokens", "actions"]
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
-            for s in (s1, s2):
+            for s in selected:
                 row = dict(s)
                 row["actions"] = str(s["actions"])
                 w.writerow(row)

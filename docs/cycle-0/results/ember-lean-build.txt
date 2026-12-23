@@ -1,0 +1,17 @@
+== Ember (Agent D) - Lean 4 verification transcript ==
+date: 2026-12-23 16:20:29 -05:00
+toolchain: Lean (version 4.14.0, x86_64-w64-windows-gnu, commit 410fab728470, Release)
+clone HEAD: a28accd
+lean files last change: f8aa489 cycle-0: initialize RELIC investigations lab (direction, board, A/B/C, lean proofs)
+Roofline.lean sha256: 850f7c282a25e43a517dafa72c05b10a41f0ff4d18b3afa8138767c606d6e7bd
+sorry occurrences: 0
+
+command: lake build
+exit_code: 0
+--- output (first build, stderr+stdout) ---
+info: RelicInvestigations: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Build completed successfully.
+
+theorems in Roofline.lean: roofline_lower_bound, roofline_mem_dominates, roofline_comp_dominates, budget_bound, budget_two_attempts, budget_monotone
+NOTE: this verifies the arithmetic lemmas only; they do NOT prove performance claims about RELIC.

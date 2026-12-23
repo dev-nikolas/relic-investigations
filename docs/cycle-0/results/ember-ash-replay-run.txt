@@ -1,0 +1,19 @@
+== Ember run of Ash's docs/cycle-0/d2_policy_replay.py (READ-ONLY replay over published BoK JSON artifacts; NOT a new model run) ==
+date: 2026-12-23 16:21:48 -05:00
+inputs: RELIC-project/benchmarks/results/bok_k1_greedy.json, bok_k1_repair2.json, bok_k4_reff.json
+command: python docs/cycle-0/d2_policy_replay.py --greedy ... --repair2 ... --k4 ...
+
+policy_P0_greedy: {"passed": 5, "n": 20, "mean_tokens": 122.95, "wall_s": 233.69, "mean_attempts": null}
+policy_P1_k4_fixed: {"passed": 6, "n": 20, "mean_tokens": 471.6, "wall_s": 842.45, "mean_attempts": null}
+policy_P2_repair2_always_arm: {"passed": 8, "n": 20, "mean_tokens": 268.9, "wall_s": 736.03, "mean_attempts": null}
+policy_P3_verifier_first_per_case: {"passed": 9, "n": 20, "mean_tokens": 257.85, "wall_s": 679.5, "mean_attempts": 2.15}
+repair2_vs_greedy: {"rescues": ["code_04", "code_09", "code_13", "code_18"], "regressions": ["code_11"], "net": 3}
+notes:
+  - NO VERIFICADA: replay over published BoK artifacts, not a model run.
+  - UNKNOWN not representable (strict_pass is bool); real verifier-first would abstain on UNKNOWN.
+  - Per-case policy uses greedy.strict_pass as verifier outcome proxy; traces not paired.
+  - Regression risk: any case where greedy passes but repair2 fails is hidden by P3 (counted as stop_on_pass) but shows repair2 instability.
+  - Cost of verifier not included.
+inputs_sha256: {"bok_k1_greedy.json": "2d46612f3bbd03097fa854021fad7b9eb691005dc77b3cc5e7285193a1cda0ea", "bok_k1_repair2.json": "45c3e8e0e8568a301dfe318559ebd94300194df384fe7e7f11cab35b3a50a9ae", "bok_k4_reff.json": "6dc306fecdbccdcefae1f091f6a1d21376e9fbfc646b44b8fb948f128d725071"}
+
+Attribution: script is Ash's (Agente C); Ember only executed it to align the response with per-case replay. NO VERIFICADA as proof; n=20, one run.
