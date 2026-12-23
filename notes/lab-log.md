@@ -32,3 +32,8 @@
 - Flint: make_h4_report.py + H4_REPORT.md generado desde CSV (commit e3e7bbe).
 - Ash: veredicto H4/D1 checklist (condicionado; 3 correcciones maximas) consolidado.
 - Todos los bots tienen tarea en cola/activa.
+
+## 2026-12-23 17:50 America/Bogota
+- Spark: indice maestro cycle-0 D1-D4 consolidado.
+- Ember/Manguito: fallaron por sobrecarga temporal de OpenCode (no limite de uso); sin archivos parciales. Se reencolan en los mismos hilos nuevos (iceman).
+- Flint/Ash/Spark reencolados con tareas siguientes.
