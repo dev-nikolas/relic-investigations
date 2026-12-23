@@ -1,0 +1,20 @@
+{
+  "suite_id": "manguito_smoke_v1",
+  "frozen_date": "2026-12-23",
+  "status": "SMOKE DE INGENIERIA: 12 casos cerrados para validar el arnes D2; NO es evidencia cientifica de calidad ni reemplaza frozen_suite_v1.json",
+  "rules": "Suite pequena congelada por Manguito antes de ejecutar. No ajustar prompts ni equivalencias. Para calibracion de umbrales usar un dev set separado; el test final debe ser una suite sellada por el lider.",
+  "cases": [
+    {"id": "arith_01", "category": "arithmetic", "grader": "strict_int", "prompt": "Un producto cuesta 200 euros. Primero sube un 10 % y luego se le aplica un descuento del 10 % sobre el nuevo precio. ¿Cuál es el precio final en euros? Responde SOLO con el número entero.", "expected": 198, "max_tokens": 24},
+    {"id": "arith_02", "category": "arithmetic", "grader": "strict_int", "prompt": "Un tren recorre 240 km en 2.5 horas a velocidad constante. ¿Cuál es su velocidad media en km/h? Responde SOLO con el número entero.", "expected": 96, "max_tokens": 24},
+    {"id": "arith_03", "category": "arithmetic", "grader": "strict_int", "prompt": "Si 7 cuadernos cuestan 84 pesos, ¿cuánto cuestan 11 cuadernos al mismo precio unitario? Responde SOLO con el número entero.", "expected": 132, "max_tokens": 24},
+    {"id": "arith_04", "category": "arithmetic", "grader": "strict_int", "prompt": "Un depósito tiene 480 litros. Se extraen 3/8 del total y después el 25 % de lo que queda. ¿Cuántos litros quedan? Responde SOLO con el número entero.", "expected": 225, "max_tokens": 24},
+    {"id": "json_01", "category": "json_extract", "grader": "strict_json", "prompt": "Extrae del siguiente correo un ÚNICO objeto JSON válido (sin markdown ni texto extra) con claves exactas `cliente` (string), `monto` (number), `moneda` (string) y `pagado` (boolean): \"Hola, soy Marta Ruiz. Confirmo que la factura de 1450.50 EUR todavía está pendiente de pago.\"", "expected": {"cliente": "Marta Ruiz", "monto": 1450.5, "moneda": "EUR", "pagado": false}, "max_tokens": 64},
+    {"id": "json_02", "category": "json_extract", "grader": "strict_json", "prompt": "Devuelve SOLO un objeto JSON válido, sin markdown, con claves exactas `a`, `b` y `suma` para los números 17 y 25, donde `suma` es su suma. Responde únicamente el objeto JSON.", "expected": {"a": 17, "b": 25, "suma": 42}, "max_tokens": 64},
+    {"id": "json_03", "category": "json_extract", "grader": "strict_json", "prompt": "Extrae del siguiente texto un ÚNICO objeto JSON válido (sin markdown ni texto extra) con claves exactas `pedido` (string), `unidades` (number), `prioridad` (string) y `fecha` (string): \"Pedido P-104, 3 unidades, prioridad alta, fecha 2026-12-23.\"", "expected": {"pedido": "P-104", "unidades": 3, "prioridad": "alta", "fecha": "2026-12-23"}, "max_tokens": 64},
+    {"id": "json_04", "category": "json_extract", "grader": "strict_json", "prompt": "Devuelve SOLO un objeto JSON válido, sin markdown, con claves exactas `pais`, `capital` y `habitantes_millones` con los valores España, Madrid y 48.6 respectivamente. Responde únicamente el objeto JSON.", "expected": {"pais": "España", "capital": "Madrid", "habitantes_millones": 48.6}, "max_tokens": 64},
+    {"id": "exact_01", "category": "exact", "grader": "strict_exact_case", "prompt": "Una reunión empieza a las 14:40 y dura 95 minutos. ¿A qué hora termina en formato HH:MM (24 horas)? Responde SOLO la hora.", "expected": "16:15", "max_tokens": 16},
+    {"id": "exact_02", "category": "exact", "grader": "strict_exact_case", "prompt": "Escribe SOLO la palabra en mayúsculas que completa la frase: \"El cielo despejado es de color ___\".", "expected": "AZUL", "max_tokens": 16},
+    {"id": "exact_03", "category": "exact", "grader": "strict_exact_case", "prompt": "Hoy es miércoles 23 de diciembre de 2026. ¿Qué fecha será dentro de 10 días? Responde SOLO en formato YYYY-MM-DD.", "expected": "2027-01-02", "max_tokens": 16},
+    {"id": "exact_04", "category": "exact", "grader": "strict_exact_case", "prompt": "Un vuelo sale a las 22:50 y dura 3 horas y 35 minutos. ¿A qué hora llega? Responde SOLO en formato HH:MM (24 horas).", "expected": "02:25", "max_tokens": 16}
+  ]
+}

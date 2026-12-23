@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manguito-relic-d1-d2-resultados",
+  "title": "Contrato de resultados crudos D1/D2 (Manguito, Agente E, RELIC)",
+  "description": "D2: cada linea de un .jsonl es un registro run_meta o item que valida contra este esquema. D1: cada fila del CSV canonico tiene exactamente las columnas de $defs.d1_csv_row (los valores son texto; value/internamente numericos). Ningun campo de validez puede omitirse: lo no ejecutado se etiqueta, no se borra.",
+  "$defs": {
+    "d2_attempt": {
+      "type": "object",
+      "required": ["response_text", "error", "latency_s", "ttft_s", "completion_tokens", "mean_nll", "seed", "temperature", "max_tokens", "attempt_idx", "semantic_ok", "format_ok", "final_answer", "grade_error", "grade_time_s"],
+      "properties": {
+        "response_text": {"type": "string"},
+        "finish_reason": {"type": ["string", "null"]},
+        "error": {"type": ["string", "null"]},
+        "latency_s": {"type": "number", "minimum": 0},
+        "ttft_s": {"type": ["number", "null"], "minimum": 0},
+        "tpot_s": {"type": ["number", "null"], "minimum": 0},
+        "completion_tokens": {"type": "integer", "minimum": 0},
+        "prompt_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "tokens_estimated": {"type": "boolean"},
+        "usage_raw": {"type": ["object", "null"]},
+        "timings_raw": {"type": ["object", "null"]},
+        "mean_nll": {"type": ["number", "null"]},
+        "mean_margin": {"type": ["number", "null"]},
+        "logprob_tokens": {"type": "integer", "minimum": 0},
+        "seed": {"type": "integer"},
+        "temperature": {"type": "number", "minimum": 0},
+        "max_tokens": {"type": "integer", "minimum": 1},
+        "attempt_idx": {"type": "integer", "minimum": 0},
+        "semantic_ok": {"type": "boolean"},
+        "format_ok": {"type": "boolean"},
+        "final_answer": {"type": ["string", "null"]},
+        "grade_error": {"type": "string"},
+        "grade_time_s": {"type": "number", "minimum": 0}
+      }
+    },
+    "d2_run_meta": {
+      "type": "object",
+      "required": ["type", "run_id", "created_utc", "suite_id", "suite_sha256", "suite_n_total", "suite_n_run", "partial", "policy", "policy_params", "model", "base_url", "seeds", "grader_source", "allow_code_exec"],
+      "properties": {
+        "type": {"const": "run_meta"},
+        "run_id": {"type": "string"},
+        "created_utc": {"type": "string"},
+        "suite_id": {"type": "string"},
+        "suite_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "suite_n_total": {"type": "integer", "minimum": 1},
+        "suite_n_run": {"type": "integer", "minimum": 1},
+        "partial": {"type": "boolean", "description": "true si --limit se uso; un run parcial nunca es evidencia final"},
+        "policy": {"enum": ["greedy", "fixed_budget", "best_of_k", "adaptive"]},
+        "policy_params": {
+          "type": "object",
+          "required": ["max_total_tokens", "time_limit_s", "temperature", "top_p"],
+          "properties": {
+            "k": {"type": "integer", "minimum": 1},
+            "tau_low": {"type": ["number", "null"]},
+            "ignore_nll": {"type": "boolean"},
+            "abstain_on_fail": {"type": "boolean"},
+            "temperature": {"type": "number"},
+            "top_p": {"type": "number"},
+            "max_total_tokens": {"type": "integer", "minimum": 1},
+            "time_limit_s": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "model": {"type": "string"},
+        "base_url": {"type": "string"},
+        "seeds": {"type": "array", "items": {"type": "integer"}, "minItems": 1},
+        "grader_source": {"type": "string"},
+        "allow_code_exec": {"type": "boolean"}
+      }
+    },
+    "d2_item": {
+      "type": "object",
+      "required": ["type", "run_id", "timestamp_utc", "policy", "seed", "item_idx", "item_id", "category", "attempts", "budget", "verdict", "latency_total_s", "ttft_first_s", "final_attempt_idx"],
+      "properties": {
+        "type": {"const": "item"},
+        "run_id": {"type": "string"},
+        "timestamp_utc": {"type": "string"},
+        "policy": {"enum": ["greedy", "fixed_budget", "best_of_k", "adaptive"]},
+        "seed": {"type": "integer"},
+        "item_idx": {"type": "integer", "minimum": 0},
+        "item_id": {"type": "string"},
+        "category": {"type": ["string", "null"]},
+        "attempts": {"type": "array", "items": {"$ref": "#/$defs/d2_attempt"}, "minItems": 0},
+        "budget": {
+          "type": "object",
+          "required": ["completion_tokens", "prompt_tokens", "n_attempts", "verifier_calls", "verifier_time_s"],
+          "properties": {
+            "completion_tokens": {"type": "integer", "minimum": 0},
+            "prompt_tokens": {"type": "integer", "minimum": 0},
+            "n_attempts": {"type": "integer", "minimum": 0},
+            "verifier_calls": {"type": "integer", "minimum": 0},
+            "verifier_time_s": {"type": "number", "minimum": 0}
+          }
+        },
+        "verdict": {
+          "type": "object",
+          "required": ["abstained", "strict_pass", "answered", "semantic_ok", "format_ok", "final_answer", "grade_error", "any_attempt_verified", "false_positive"],
+          "properties": {
+            "abstained": {"type": "boolean"},
+            "strict_pass": {"type": "boolean"},
+            "answered": {"type": "boolean"},
+            "semantic_ok": {"type": "boolean"},
+            "format_ok": {"type": "boolean"},
+            "final_answer": {"type": ["string", "null"]},
+            "grade_error": {"type": "string"},
+            "any_attempt_verified": {"type": "boolean"},
+            "false_positive": {"type": "boolean"}
+          }
+        },
+        "latency_total_s": {"type": "number", "minimum": 0},
+        "ttft_first_s": {"type": ["number", "null"], "minimum": 0},
+        "final_attempt_idx": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "d1_csv_row": {
+      "type": "object",
+      "description": "Columnas exactas (en este orden) de raw/pilot/d1_canonical.csv; celdas de texto, value/n numericos. stat: mean|stddev|sample_i|p50|p95|p05|peak|max|reported|derived. validity: pilot_*|INVALIDO_*|exploratorio_*|verificado_objetivo (nunca se omite).",
+      "required": ["run_id", "engine", "engine_version", "model", "quant", "host_tag", "target_hw", "workload", "phase", "shape", "threads", "metric", "unit", "stat", "value", "n", "source_file", "validity", "notes"],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/d2_run_meta"},
+    {"$ref": "#/$defs/d2_item"}
+  ]
+}
