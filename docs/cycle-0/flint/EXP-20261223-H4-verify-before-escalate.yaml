@@ -119,8 +119,15 @@ riesgos_de_validez:
 incertidumbres:
   - "Distribución real de dificultad/confianza en tareas RELIC."
 
-veredicto: "PENDIENTE"
-justificacion_veredicto: "Solo smoke sintético. Falta modelar C_verif>0 y tarea real con verificador."
-siguiente_paso: "Añadir parámetro verification_cost_tokens a la sim; correr 3 semillas y registrar CSV."
+veredicto: "INCONCLUSA"
+justificacion_veredicto: >
+  Sintético, NO validado contra trazas reales/LLM. Se modeló C_verif (vcost=0/20) y se corrieron
+  3 semillas (42/123/999) con CSV crudo. S2 reduce mean tokens pero sube p95. S3 (cost-aware)
+  con selección peor-caso entre semillas encuentra configs robustas al gate de accuracy (30/126,
+  worst_eval_acc_drop<=0.005, ~-15% mean tokens) pero p95 sigue peor que S1; selección por-seed
+  no generaliza (2/3 fallan eval). Falta: traza real, gate de p95, y ejecución D1 en HW objetivo.
+siguiente_paso: "Añadir gate explícito de p95 al sweep; probar proxy de ganancia calibrado por distribución de confianza en CAL; validar con logprobs reales."
 reutilizar: false
-regresiones_detectadas: []
+regresiones_detectadas:
+  - "S2: p95 tokens aumenta vs S1 (todas las semillas)."
+  - "S3 selección por-seed: caída accuracy en eval 2/3 semillas (>0.5pp) aunque pase CAL."

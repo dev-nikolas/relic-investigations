@@ -22,6 +22,11 @@ python h4_aggregate_results.py results_h4 > results_h4/aggregate_summary.md
 
 # 4) Barrido de umbrales con split cal/eval (S2)
 python d2_threshold_sweep.py --seed 42 --n-cal 1000 --n-eval 2000 --max-acc-drop 0.005 --verification-cost-tokens 20
+
+# 5) Barrido S3 cost-aware (value_correct_tokens + umbrales) con cal/eval
+python s3_cost_aware_sweep.py --seed 42  --n-cal 1000 --n-eval 2000 --verification-cost-tokens 20 --max-acc-drop 0.005 --out results_h4/s3_sweep_seed42.csv
+python s3_cost_aware_sweep.py --seed 123 --n-cal 1000 --n-eval 2000 --verification-cost-tokens 20 --max-acc-drop 0.005 --out results_h4/s3_sweep_seed123.csv
+python s3_cost_aware_sweep.py --seed 999 --n-cal 1000 --n-eval 2000 --verification-cost-tokens 20 --max-acc-drop 0.005 --out results_h4/s3_sweep_seed999.csv
 ```
 
 PowerShell equivalente al paso 2:

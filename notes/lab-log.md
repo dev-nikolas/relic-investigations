@@ -11,3 +11,11 @@
 
 ## Continuous mode
 - All bots assigned rolling tasks until 22:00 America/Bogota (2026-12-23). Final consolidation commit scheduled for 21:50-22:00.
+
+## 2026-12-23 17:25 America/Bogota (consolidacion continua)
+- Consolidado y commiteado: agenda ciclo 1 (Spark) con 2 hipotesis max y gates; decision canonicidad D2 (Ash v1 canonica provisional; Spark v1 vetada por bug 2023-02-29; v2 estrato largo complementario; smoke solo arnes).
+- Flint: worst-case sweep S3 (3 seeds) agregado al repo; resultado sintetico NEGATIVO UTIL (gate no-regresion falla en 2/3 semillas en eval; config robusta reduce media ~15% pero p95 empeora). EXP H4 marcada INCONCLUSA. RUN_ON_i5-9400F.md y REPRO_BUNDLE actualizados.
+- Ash: decisiones/revisiones consolidadas (taskset D2 + s3 sweep, H-X3/D4/taskset v2, revision Manguito E, revision H3/H4/contradicciones). Ninguna hipotesis promovida a validada.
+- Manguito (E): PLAN_MVP_I5_9400F_8GIB.md, revision harness D2 Flint/Ash, script test_package_evidence.py y resumen simulado empaquetado. Ejecucion real D1/D2 en HW objetivo sigue BLOQUEADA (sin target/mediciones reales).
+- Ember/Manguito: alcanzaron limite de uso OpenCode; no se reenvio el mismo trabajo bloqueado. Pendientes reasignados a bots disponibles cuando aplique.
+- Estado: evidencia principal es sintetica/protocolo/replay; NO VERIFICADA en hardware RELIC real. Proximo: ejecutar D1 en i5-9400F (techo memcpy + Q4) y D2 replay por-caso con taskset canonico + verificador determinista.
