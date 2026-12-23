@@ -1,0 +1,146 @@
+# Ficha de experimento RELIC (plantilla)
+# Estado: plantilla (NO es un resultado). Completar antes de ejecutar.
+# Regla: preregistrar criterio de éxito/rechazo ANTES de medir.
+
+id: EXP-YYYYMMDD-<slug>
+titulo: "<nombre corto>"
+estado: borrador  # borrador | preregistrado | en_ejecucion | VALIDADA_EN_CONDICIONES_LIMITADAS | REFUTADA | INCONCLUSA | BLOQUEADA
+fecha: "YYYY-MM-DD"
+responsable: "<Agente/Nombre>"
+revisores_independientes: ["<Agente C u otro>"]
+
+# --- 1. Problema y relación con RELIC ---
+problema: >
+  <qué pregunta concreta responde este experimento>
+relacion_relic:
+  subsistemas: ["TL2/Q4", "decode", "KV-cache", "CRAM", "scheduler", "..."]  # los que aplique
+  hipotesis_ids: ["H1"]  # H1/H2/... del tablero o nuevas (H3...)
+  por_que_importa: >
+    <mecanismo causal esperado y qué decisión de ingeniería desbloquea>
+
+# --- 2. Fuentes y evidencia previa ---
+fuentes:
+  - tipo: paper|repo|doc|medicion_local
+    titulo: ""
+    autores: ""
+    fecha: ""
+    doi_o_arxiv: ""
+    url: ""
+    estatus: "peer-reviewed|preprint|doc|sin_revision"
+    evidencia_usable: ""
+    limitaciones: ""
+contradicciones_o_riesgos_conocidos:
+  - "<resultado negativo / coste oculto / incompatibilidad>"
+
+# --- 3. Formulación y predicción (pre-registro) ---
+formulacion: >
+  <modelo/ecuación/pseudocódigo resumido; variables, coste, supuestos>
+alternativas_comparadas:
+  - nombre: "A_baseline_simple"
+    descripcion: "<la más simple / control>"
+  - nombre: "B_propuesta"
+    descripcion: "<propuesta a evaluar>"
+prediccion: >
+  <qué debería observarse si la hipótesis es cierta, y qué la refutaría>
+criterio_exito: >
+  <umbral/condición concreta ANTES de medir; ej. no-inferioridad exactitud y -10% tokens p50>
+criterio_rechazo: >
+  <condición que descarta la propuesta; ej. empeora p95 >5% o pierde exactitud >0.5pp>
+criterio_inconcluso: >
+  <cuándo no hay señal suficiente; ej. diferencia dentro del ruido / faltan contadores>
+
+# --- 4. Recursos y aislamiento ---
+recursos:
+  tiempo_max_horas: 2
+  hardware_objetivo: "i5-9400F|i7-6600U|ARMv8-A baseline (~8GiB) — CONFIRMAR real"
+  aislamiento:
+    snapshot_solo_lectura: true
+    directorio_experimental: "<ruta fuera de rama Antigravity>"
+    toca_rama_antigravity: false
+    servicios_pagos_o_gpu_remota: false
+    datos_cliente: false
+
+# --- 5. Protocolo y baseline (OBLIGATORIO) ---
+baseline:
+  nombre: "<baseline congelado>"
+  version_codigo: "<commit/hash o 'N/A'>"
+  modelo: "<nombre + tamaño>"
+  cuantizacion: "<ej. Q4_0_4x4 / FP16 / ...>"
+  hardware_real: "<CPU exacta, cores/threads, RAM, SO>"
+  flags_compilacion: "<ej. -O2 -std=c99; ISA habilitada>"
+  config_ejecucion:
+    hilos: 0
+    batch: 0
+    contexto_longitud: 0
+    semilla_decoding: 0
+  notas: "Confirmar ISA real; no asumir AVX-512/VNNI/dotprod/GPU."
+
+semillas:  # OBLIGATORIO: lista explícita
+  - 42
+  - 123
+  - 999
+
+protocolo:
+  warmup: "<N corridas descartadas>"
+  repeticiones: "<N por condición>"
+  orden: "aleatorizado|fijo (justificar)"
+  comandos:
+    - "<comando exacto reproducible>"
+  datos_sinteticos_o_corpus: "<ruta/generador + versión>"
+  variables_controladas: ["modelo", "cuantizacion", "hardware", "hilos", "batch", "longitud"]
+  variable_independiente: "<lo único que cambia>"
+  nota_comparacion_justa: "Mismos límites de tiempo/cómputo/calidad; no cambiar benchmark para favorecer propuesta."
+
+# --- 6. Métricas (OBLIGATORIO) ---
+metricas:
+  rendimiento:
+    - nombre: "tok_s_decode"
+      definicion: "tokens generados / s en decode"
+    - nombre: "ttft_ms"
+      definicion: "time to first token"
+    - nombre: "tpot_ms_p50_p95"
+      definicion: "ms por token decode p50/p95"
+  recursos:
+    - nombre: "rss_mb"
+      definicion: "memoria residente máxima"
+    - nombre: "bytes_leidos_por_token"
+      definicion: "tráfico de memoria estimado/medido"
+  calidad:
+    - nombre: "perplexity_o_exactitud"
+      definicion: "según tarea; especificar conjunto congelado"
+    - nombre: "divergencia_salida"
+      definicion: "vs referencia escalar/alta precisión cuando aplique"
+  numerica:
+    - nombre: "max_abs_error"
+      definicion: "error absoluto máximo vs referencia"
+  energia_opcional:
+    - nombre: "j_por_token"
+      definicion: "solo si se puede medir fiablemente; si no, N/A"
+
+# --- 7. Resultados crudos ---
+resultados_crudos:
+  artefactos:
+    - "<ruta CSV/JSON/log>"
+  resumen:
+    condicion_A: {}
+    condicion_B: {}
+  observaciones: []
+
+# --- 8. Revisión crítica y veredicto ---
+objeciones_criticas:
+  - autor: "<Agente C>"
+    objecion: ""
+    estado: "abierta|resuelta"
+    respuesta: ""
+riesgos_de_validez:
+  - "<fuga de datos, comparación injusta, coste oculto, etc.>"
+incertidumbres:
+  - "<lo que no se pudo medir>"
+
+veredicto: "PENDIENTE"  # VALIDADA_EN_CONDICIONES_LIMITADAS | REFUTADA | INCONCLUSA | BLOQUEADA | PENDIENTE
+justificacion_veredicto: >
+  <evidencia concreta; si NO VERIFICADA, decirlo explícitamente>
+siguiente_paso: >
+  <acción mínima siguiente o razón de archivo>
+reutilizar: false  # true solo si pasa gates: mecanismo, reproducible, mejora real, corrección preservada, revisión independiente
+regresiones_detectadas: []

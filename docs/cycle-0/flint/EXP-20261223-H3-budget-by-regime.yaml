@@ -1,0 +1,127 @@
+id: EXP-20261223-H3-budget-by-regime
+titulo: "H3 — Presupuesto adaptativo condicionado por régimen BW/compute"
+estado: borrador
+fecha: "2026-12-23"
+responsable: "Flint (Agente B)"
+revisores_independientes: ["Ash (Agente C)", "Manguito (Agente E)"]
+
+problema: >
+  ¿El régimen de memoria/cómputo medido en D1 (BW efectivo, ns/elem) permite
+  predecir cuándo S2 (presupuesto adaptativo) reduce latencia/tokens frente a
+  S1 (Best-of-K fijo) sin perder exactitud?
+relacion_relic:
+  subsistemas: ["TL2/Q4", "decode", "scheduler/presupuesto"]
+  hipotesis_ids: ["H1", "H2", "H3"]
+  por_que_importa: >
+    Si decode está BW-bound, el costo por token extra escala con bytes leídos/BW;
+    ajustar política por régimen evita gastar tokens que no compran precisión.
+
+fuentes:
+  - tipo: medicion_local
+    titulo: "D1 microbench skeleton (memcpy/dot)"
+    autores: "Flint"
+    fecha: "2026-12-23"
+    doi_o_arxiv: ""
+    url: ""
+    estatus: "sin_revision"
+    evidencia_usable: "GB/s mediana/p95 por tamaño; ns/elem"
+    limitaciones: "stub Q4 no es TL2 real; no ejecutado en HW objetivo"
+contradicciones_o_riesgos_conocidos:
+  - "Bytes de pesos no capturan KV/activaciones/TLB; p95 puede ser térmico/OS."
+
+formulacion: >
+  t_token ≈ M/B + c_compute, M=bytes modelo por token (estimado por cuantización),
+  B=GB/s efectivo (D1). Régimen BW si M/B >= c_compute. Elegir S2 tal que
+  E[tokens]*t_token <= presupuesto_latencia.
+alternativas_comparadas:
+  - nombre: "A_S1_fijo"
+    descripcion: "Best-of-K fijo (k=3) baseline."
+  - nombre: "B_S2_adaptativo"
+    descripcion: "accept/verify/escalate/abstain con umbrales preregistrados."
+prediccion: >
+  En régimen BW, M/B predice el orden S1 vs S2 en latencia p50 dentro de ±20%;
+  S2 reduce mean tokens con exactitud no inferior.
+criterio_exito: >
+  Predicción de latencia p50 por M/B con error <=20% vs medición real; delta
+  accuracy(S2-S1) >= -0.5 pp y mean_tokens(S2) < mean_tokens(S1).
+criterio_rechazo: >
+  Error de predicción >20% o caída de accuracy >0.5 pp o p95 empeora >10% sin beneficio.
+criterio_inconcluso: >
+  Sin HW objetivo / sin contadores; diferencia dentro del ruido entre semillas.
+
+recursos:
+  tiempo_max_horas: 2
+  hardware_objetivo: "i5-9400F o i7-6600U o ARMv8-A baseline (~8GiB) — CONFIRMAR"
+  aislamiento:
+    snapshot_solo_lectura: true
+    directorio_experimental: "relic_lab/flint (fuera de Antigravity)"
+    toca_rama_antigravity: false
+    servicios_pagos_o_gpu_remota: false
+    datos_cliente: false
+
+baseline:
+  nombre: "S1_fixed_k=3 + dot_scalar/memcpy"
+  version_codigo: "N/A (harness aislado)"
+  modelo: "N/A (traza sintética) / completar con modelo real al ejecutar"
+  cuantizacion: "N/A / completar (ej. Q4_0_4x4)"
+  hardware_real: "PENDIENTE CONFIRMAR"
+  flags_compilacion: "cc -std=c99 -O2 -Wall -Wextra -pedantic -lm"
+  config_ejecucion:
+    hilos: 1
+    batch: 1
+    contexto_longitud: 0
+    semilla_decoding: 42
+  notas: "Confirmar ISA real; no asumir AVX-512/VNNI/dotprod/GPU."
+
+semillas: [42, 123, 999]
+
+protocolo:
+  warmup: "3 corridas (D1) / N/A sim"
+  repeticiones: "200 por punto (D1); n=2000 items (D2 sim)"
+  orden: "fijo por tamaño (D1); traza fija por semilla (D2)"
+  comandos:
+    - "./d1_bench --csv d1_results.csv --iters 200 --max-mb 64"
+    - "python d2_policy_sim.py --seed 42 --n 2000 --k-fixed 3 --k-max 5 --out-summary summary.csv"
+    - "python d2_threshold_sweep.py --seed 42 --n-cal 1000 --n-eval 2000 --max-acc-drop 0.005"
+  datos_sinteticos_o_corpus: "generador interno d2_policy_sim.make_trace (determinista por seed)"
+  variables_controladas: ["semilla", "n", "k_fixed", "k_max", "hardware", "flags"]
+  variable_independiente: "política (S1 vs S2) y régimen (tamaño/BW)"
+  nota_comparacion_justa: "Misma traza para S1/S2; mismos límites; no ajustar benchmark."
+
+metricas:
+  rendimiento:
+    - {nombre: "gb_s_median_p95", definicion: "BW efectivo memcpy/dot"}
+    - {nombre: "mean_p50_p95_tokens", definicion: "tokens por ítem (proxy costo)"}
+  recursos:
+    - {nombre: "bytes_leidos_por_token", definicion: "estimado por cuantización; completar"}
+  calidad:
+    - {nombre: "accuracy", definicion: "correctos / n"}
+    - {nombre: "abstain_rate", definicion: "abstenciones / n"}
+  numerica:
+    - {nombre: "max_abs_error_pred", definicion: "error relativo predicción latencia por M/B"}
+  energia_opcional:
+    - {nombre: "j_por_token", definicion: "N/A si no se puede medir"}
+
+resultados_crudos:
+  artefactos: []
+  resumen:
+    condicion_A: {}
+    condicion_B: {}
+  observaciones:
+    - "Smoke sintético previo (seed 42, n=500): S2 mean_tokens -41.88, p95 +80, acc +0.006. NO evidencia real."
+
+objeciones_criticas:
+  - autor: "Ash (Agente C)"
+    objecion: "Pendiente revisión."
+    estado: "abierta"
+    respuesta: ""
+riesgos_de_validez:
+  - "M no medido; traza sintética; sin HW objetivo."
+incertidumbres:
+  - "BW real y bytes/token reales de RELIC."
+
+veredicto: "PENDIENTE"
+justificacion_veredicto: "NO EJECUTADO en HW objetivo. Solo preregistro + smoke sintético."
+siguiente_paso: "Ejecutar D1 en HW objetivo; medir M real; repetir con traza real."
+reutilizar: false
+regresiones_detectadas: []

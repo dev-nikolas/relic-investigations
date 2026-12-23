@@ -1,0 +1,126 @@
+id: EXP-20261223-H4-verify-before-escalate
+titulo: "H4 — Verificar antes de escalar (coste de verificación explícito)"
+estado: borrador
+fecha: "2026-12-23"
+responsable: "Flint (Agente B)"
+revisores_independientes: ["Ash (Agente C)", "Manguito (Agente E)"]
+
+problema: >
+  ¿Bajo régimen BW (D1), una política verify-then-escalate (S2) reduce tokens/bytes
+  totales frente a Best-of-K fijo (S1) cuando el verificador es barato y discriminativo,
+  sin perder exactitud?
+relacion_relic:
+  subsistemas: ["CRAM/simbólico", "decode", "presupuesto de razonamiento"]
+  hipotesis_ids: ["H2", "H3", "H4"]
+  por_que_importa: >
+    Si verificar es barato (reglas/parser/test) y generar es caro en BW, conviene
+    gastar cómputo local de verificación antes que tokens extra.
+
+fuentes:
+  - tipo: paper
+    titulo: "When To Solve, When To Verify (referencia inicial, verificar)"
+    autores: ""
+    fecha: ""
+    doi_o_arxiv: "arXiv:2504.01005"
+    url: "https://arxiv.org/abs/2504.01005"
+    estatus: "preprint"
+    evidencia_usable: "Marco solve vs verify (a contrastar por Agente A)"
+    limitaciones: "No verificado en este turno; puede no aplicar a CPU local."
+contradicciones_o_riesgos_conocidos:
+  - "Verificador barato no existe para tareas abiertas; sobreajuste de umbrales."
+
+formulacion: >
+  C_S1 = K*T_gen*t_token. C_S2 = T1*t_token + p_verify*(T2*t_token + C_verif)
+  + p_esc*(T_esc*t_token). Ventaja si E[C_S2] < E[C_S1] y Acc(S2) >= Acc(S1)-ε.
+  C_verif modela costo de verificador (0 = determinista barato; >0 = caro).
+alternativas_comparadas:
+  - nombre: "A_S1_fijo"
+    descripcion: "Best-of-K fijo, sin verificador."
+  - nombre: "B_S2_verify_then_escalate"
+    descripcion: "S2 con verificación; coste de verificación explícito."
+prediccion: >
+  Con C_verif bajo y verificador discriminativo, S2 reduce mean tokens >=15%
+  con caída accuracy <=0.5 pp frente a S1.
+criterio_exito: >
+  En cal/eval split: mean_tokens(S2) <= 0.85*mean_tokens(S1) y delta accuracy >= -0.5 pp.
+criterio_rechazo: >
+  La ganancia desaparece fuera de calibración o requiere C_verif irrealmente bajo.
+criterio_inconcluso: >
+  Señal depende fuertemente del generador sintético; sin tarea real con verificador.
+
+recursos:
+  tiempo_max_horas: 2
+  hardware_objetivo: "CPU local (cualquier) para simulación; HW objetivo para validación real"
+  aislamiento:
+    snapshot_solo_lectura: true
+    directorio_experimental: "relic_lab/flint"
+    toca_rama_antigravity: false
+    servicios_pagos_o_gpu_remota: false
+    datos_cliente: false
+
+baseline:
+  nombre: "S1_fixed_k=3"
+  version_codigo: "N/A (harness aislado)"
+  modelo: "traza sintética"
+  cuantizacion: "N/A"
+  hardware_real: "local (simulación)"
+  flags_compilacion: "N/A (Python)"
+  config_ejecucion:
+    hilos: 1
+    batch: 1
+    contexto_longitud: 0
+    semilla_decoding: 42
+  notas: "Simulación; no extrapolar a tok/s real."
+
+semillas: [42, 123, 999]
+
+protocolo:
+  warmup: "N/A"
+  repeticiones: "n=2000 eval, n=1000 cal por semilla"
+  orden: "fijo por semilla"
+  comandos:
+    - "python d2_threshold_sweep.py --seed 42 --n-cal 1000 --n-eval 2000 --max-acc-drop 0.005"
+    - "python d2_threshold_sweep.py --seed 123 --n-cal 1000 --n-eval 2000 --max-acc-drop 0.005"
+    - "python d2_threshold_sweep.py --seed 999 --n-cal 1000 --n-eval 2000 --max-acc-drop 0.005"
+  datos_sinteticos_o_corpus: "generador interno determinista"
+  variables_controladas: ["n", "k_fixed", "k_max", "generador"]
+  variable_independiente: "t_accept/t_verify/t_abstain (seleccionados en CAL)"
+  nota_comparacion_justa: "Umbrales elegidos en CAL, reportados en EVAL; misma traza S1/S2."
+
+metricas:
+  rendimiento:
+    - {nombre: "mean_p50_p95_tokens", definicion: "tokens por ítem"}
+  recursos:
+    - {nombre: "tokens_totales", definicion: "proxy de bytes leídos en régimen BW"}
+  calidad:
+    - {nombre: "accuracy", definicion: "correctos/n"}
+    - {nombre: "accuracy_answered", definicion: "correctos/respondidos"}
+    - {nombre: "abstain_rate", definicion: "abstenciones/n"}
+  numerica:
+    - {nombre: "delta_accuracy", definicion: "S2-S1 en eval"}
+  energia_opcional:
+    - {nombre: "j_por_token", definicion: "N/A"}
+
+resultados_crudos:
+  artefactos: []
+  resumen:
+    condicion_A: {}
+    condicion_B: {}
+  observaciones:
+    - "Smoke (seed 42, cal=500 eval=1000): S2 mean_tokens -54.99, p95 +93.15, acc +0.008. Umbral seleccionado en CAL. NO evidencia real."
+
+objeciones_criticas:
+  - autor: "Ash (Agente C)"
+    objecion: "Pendiente: riesgo de sobreajuste al generador sintético; falta coste de verificador no-cero."
+    estado: "abierta"
+    respuesta: ""
+riesgos_de_validez:
+  - "Confianza sintética != logprob real; verificador no modelado con coste."
+incertidumbres:
+  - "Distribución real de dificultad/confianza en tareas RELIC."
+
+veredicto: "PENDIENTE"
+justificacion_veredicto: "Solo smoke sintético. Falta modelar C_verif>0 y tarea real con verificador."
+siguiente_paso: "Añadir parámetro verification_cost_tokens a la sim; correr 3 semillas y registrar CSV."
+reutilizar: false
+regresiones_detectadas: []
