@@ -26,3 +26,9 @@
 - Ash: emitio go/no-go i5-9400F + estado H4 (INCONCLUSO; D1 microbench GO condicionado; D2/H4 NO-GO confirmatorio). Consolidado.
 - Ember/Manguito: limite de uso OpenCode previo; se intenta reencolar trabajo nuevo (no el mismo bloqueado) para comprobar si hay cupo.
 - Siguiente: adaptar/validar harness D2 con taskset canonico, cerrar paquete de reproducibilidad y mantener commits hasta 22:00.
+
+## 2026-12-23 17:45 America/Bogota
+- Manguito y Ember cambiados a modelo OpenCode Iceman Free (por pedido del usuario); reencolados en hilos nuevos para evitar hilo viejo.
+- Flint: make_h4_report.py + H4_REPORT.md generado desde CSV (commit e3e7bbe).
+- Ash: veredicto H4/D1 checklist (condicionado; 3 correcciones maximas) consolidado.
+- Todos los bots tienen tarea en cola/activa.
