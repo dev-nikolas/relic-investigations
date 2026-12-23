@@ -1,0 +1,3 @@
+policy,n,correct,abstained,answered,accuracy,accuracy_answered,abstain_rate,mean_tokens,p50_tokens,p95_tokens,mean_latency_ms,p50_latency_ms,p95_latency_ms,mean_verification_tokens,actions
+S1_fixed_k=3,2000,1772,0,2000,0.886,0.886,0.0,194.543,192.0,270.0,194.33820117231397,190.79716732920258,273.0675979807565,0.0,{'fixed_k=3': 2000}
+S2_adaptive,2000,1774,0,2000,0.887,0.887,0.0,154.499,134.0,372.2499999999998,154.38870433184786,132.1981644974888,375.8059325043256,0.0,"{'verify': 1022, 'escalate': 547, 'accept': 431}"

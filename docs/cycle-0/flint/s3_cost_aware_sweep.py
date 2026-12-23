@@ -20,7 +20,7 @@ def eval_s3(items, k_max, t_accept, t_verify, t_abstain, vcost, vms, value_corre
             value_correct_tokens=value_correct_tokens) for it in items]
     return sim.summarize(dec)
 
-def eval_grid_for_seed(seed, n_cal, n_eval, k_fixed, k_max, vcost, max_acc_drop):
+def eval_grid_for_seed(seed, n_cal, n_eval, k_fixed, k_max, vcost, max_acc_drop, max_p95_ratio=1.20):
     rng_cal = random.Random(seed)
     rng_eval = random.Random(seed + 10007)
     cal = sim.make_trace(rng_cal, n=n_cal, max_attempts=max(k_fixed, k_max))
@@ -42,6 +42,8 @@ def eval_grid_for_seed(seed, n_cal, n_eval, k_fixed, k_max, vcost, max_acc_drop)
                     s_eval = eval_s3(ev, k_max, ta, tv, tab, vcost, 0.0, v)
                     acc_drop_cal = s1_cal["accuracy"] - s_cal["accuracy"]
                     acc_drop_eval = s1_eval["accuracy"] - s_eval["accuracy"]
+                    p95_ratio = (s_eval["p95_tokens"] / s1_eval["p95_tokens"]) if s1_eval["p95_tokens"] else 0.0
+                    p95_pass = p95_ratio <= max_p95_ratio
                     rows.append({
                         "seed": seed, "vcost": vcost,
                         "value_correct_tokens": v, "t_accept": ta, "t_verify": tv, "t_abstain": tab,
@@ -52,6 +54,9 @@ def eval_grid_for_seed(seed, n_cal, n_eval, k_fixed, k_max, vcost, max_acc_drop)
                         "delta_mean_tokens_eval_vs_s1": s_eval["mean_tokens"] - s1_eval["mean_tokens"],
                         "acc_drop_cal": acc_drop_cal, "acc_drop_eval": acc_drop_eval,
                         "feasible_cal": acc_drop_cal <= max_acc_drop,
+                        "s1_eval_p95_tokens": s1_eval["p95_tokens"],
+                        "p95_ratio_eval_vs_s1": p95_ratio,
+                        "p95_gate_pass": p95_pass,
                         "s1_eval_accuracy": s1_eval["accuracy"], "s1_eval_mean_tokens": s1_eval["mean_tokens"],
                     })
     return rows
@@ -61,7 +66,7 @@ def main_multi(args) -> int:
     all_rows = []
     per_seed = {}
     for seed in seeds:
-        rows = eval_grid_for_seed(seed, args.n_cal, args.n_eval, args.k_fixed, args.k_max, args.verification_cost_tokens, args.max_acc_drop)
+        rows = eval_grid_for_seed(seed, args.n_cal, args.n_eval, args.k_fixed, args.k_max, args.verification_cost_tokens, args.max_acc_drop, args.max_p95_ratio)
         per_seed[seed] = rows
         all_rows.extend(rows)
     # Selección peor-caso entre semillas: config factible en CAL en TODAS las semillas y con mejor worst-case mean_tokens eval
@@ -78,12 +83,16 @@ def main_multi(args) -> int:
             continue
         feasible_all = all(r["feasible_cal"] for r in rs)
         worst_eval_acc_drop = max(r["acc_drop_eval"] for r in rs)
+        worst_p95_ratio = max(r["p95_ratio_eval_vs_s1"] for r in rs)
+        p95_pass_all = all(r["p95_gate_pass"] for r in rs)
         worst_eval_mean = max(r["eval_mean_tokens"] for r in rs)
         mean_eval_mean = sum(r["eval_mean_tokens"] for r in rs) / len(rs)
         mean_eval_acc = sum(r["eval_accuracy"] for r in rs) / len(rs)
         candidates.append({
             "config": cfg, "feasible_all_cal": feasible_all,
             "worst_eval_acc_drop": worst_eval_acc_drop,
+            "worst_p95_ratio": worst_p95_ratio,
+            "p95_pass_all": p95_pass_all,
             "worst_eval_mean_tokens": worst_eval_mean,
             "mean_eval_mean_tokens": mean_eval_mean,
             "mean_eval_accuracy": mean_eval_acc,
@@ -105,18 +114,20 @@ def main_multi(args) -> int:
             "value_correct_tokens": v, "t_accept": ta, "t_verify": tv, "t_abstain": tab,
             "feasible_all_cal": c["feasible_all_cal"],
             "worst_eval_acc_drop": c["worst_eval_acc_drop"],
+            "worst_p95_ratio": c["worst_p95_ratio"],
+            "p95_pass_all": c["p95_pass_all"],
             "worst_eval_mean_tokens": c["worst_eval_mean_tokens"],
             "mean_eval_mean_tokens": c["mean_eval_mean_tokens"],
             "mean_eval_accuracy": c["mean_eval_accuracy"],
         })
-    sum_rows.sort(key=lambda r: (not r["feasible_all_cal"], r["worst_eval_acc_drop"], r["mean_eval_mean_tokens"]))
+    sum_rows.sort(key=lambda r: (not r["feasible_all_cal"], not r["p95_pass_all"], r["worst_eval_acc_drop"], r["mean_eval_mean_tokens"]))
     with open(summary_out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(sum_rows[0].keys()))
         w.writeheader()
         w.writerows(sum_rows)
 
     print("# S3 worst-case-across-seeds sweep — NO VALIDADO contra trazas reales")
-    print(f"# seeds={seeds} n_cal={args.n_cal} n_eval={args.n_eval} vcost={args.verification_cost_tokens} max_acc_drop={args.max_acc_drop}")
+    print(f"# seeds={seeds} n_cal={args.n_cal} n_eval={args.n_eval} vcost={args.verification_cost_tokens} max_acc_drop={args.max_acc_drop} max_p95_ratio={args.max_p95_ratio}")
     print(f"# configs={len(candidates)} detail_csv={out} summary_csv={summary_out}")
     feasible = [c for c in candidates if c["feasible_all_cal"]]
     print(f"# feasible_all_cal={len(feasible)}")
@@ -125,23 +136,32 @@ def main_multi(args) -> int:
     pool_sorted = sorted(pool, key=lambda c: (c["worst_eval_acc_drop"], c["mean_eval_mean_tokens"]))
     best = pool_sorted[0]
     v,ta,tv,tab = best["config"]
-    print("## SELECTED (worst-case across seeds)")
+    print("## SELECTED (worst-case across seeds, acc-first)")
     print(f"  config value_correct_tokens={v} t_accept={ta} t_verify={tv} t_abstain={tab}")
-    print(f"  feasible_all_cal={best['feasible_all_cal']} worst_eval_acc_drop={best['worst_eval_acc_drop']:.4f}")
+    print(f"  feasible_all_cal={best['feasible_all_cal']} worst_eval_acc_drop={best['worst_eval_acc_drop']:.4f} worst_p95_ratio={best['worst_p95_ratio']:.4f} p95_pass_all={best['p95_pass_all']}")
     print(f"  worst_eval_mean_tokens={best['worst_eval_mean_tokens']:.2f} mean_eval_mean_tokens={best['mean_eval_mean_tokens']:.2f} mean_eval_accuracy={best['mean_eval_accuracy']:.4f}")
-    # mostrar por seed
     for r in sorted(best["rows"], key=lambda x: x["seed"]):
-        print(f"  seed={r['seed']} eval_acc={r['eval_accuracy']:.4f} delta_acc={r['delta_acc_eval_vs_s1']:+.4f} eval_mean_tokens={r['eval_mean_tokens']:.2f} eval_p95={r['eval_p95_tokens']:.2f} abstain={r['eval_abstain_rate']:.4f}")
-    # también mostrar el mejor si se exige worst_eval_acc_drop <= max_acc_drop
+        print(f"  seed={r['seed']} eval_acc={r['eval_accuracy']:.4f} delta_acc={r['delta_acc_eval_vs_s1']:+.4f} eval_mean_tokens={r['eval_mean_tokens']:.2f} eval_p95={r['eval_p95_tokens']:.2f} p95_ratio={r['p95_ratio_eval_vs_s1']:.3f} abstain={r['eval_abstain_rate']:.4f}")
+    # robusto por accuracy
     robust = [c for c in feasible if c["worst_eval_acc_drop"] <= args.max_acc_drop]
-    print(f"# robust_pass_eval_all_seeds={len(robust)}")
+    print(f"# robust_pass_eval_acc_all_seeds={len(robust)}")
     if robust:
         b = sorted(robust, key=lambda c: c["mean_eval_mean_tokens"])[0]
         v,ta,tv,tab = b["config"]
-        print("## ROBUST (passes eval drop on all seeds)")
-        print(f"  config value_correct_tokens={v} t_accept={ta} t_verify={tv} t_abstain={tab} worst_eval_acc_drop={b['worst_eval_acc_drop']:.4f} mean_eval_mean_tokens={b['mean_eval_mean_tokens']:.2f}")
+        print("## ROBUST_ACC (passes eval acc drop on all seeds)")
+        print(f"  config value_correct_tokens={v} t_accept={ta} t_verify={tv} t_abstain={tab} worst_eval_acc_drop={b['worst_eval_acc_drop']:.4f} worst_p95_ratio={b['worst_p95_ratio']:.4f} p95_pass_all={b['p95_pass_all']} mean_eval_mean_tokens={b['mean_eval_mean_tokens']:.2f}")
     else:
-        print("## ROBUST: NONE (ninguna config factible en CAL pasa también el gate en EVAL en todas las semillas)")
+        print("## ROBUST_ACC: NONE")
+    # robusto por accuracy + p95 gate
+    robust_p95 = [c for c in robust if c["p95_pass_all"]]
+    print(f"# robust_pass_eval_acc_and_p95_all_seeds={len(robust_p95)}")
+    if robust_p95:
+        b = sorted(robust_p95, key=lambda c: c["mean_eval_mean_tokens"])[0]
+        v,ta,tv,tab = b["config"]
+        print("## ROBUST_ACC_P95 (passes eval acc + p95 gate on all seeds)")
+        print(f"  config value_correct_tokens={v} t_accept={ta} t_verify={tv} t_abstain={tab} worst_eval_acc_drop={b['worst_eval_acc_drop']:.4f} worst_p95_ratio={b['worst_p95_ratio']:.4f} mean_eval_mean_tokens={b['mean_eval_mean_tokens']:.2f}")
+    else:
+        print("## ROBUST_ACC_P95: NONE (ninguna config pasa acc+ p95 gate en EVAL en todas las semillas)")
     return 0
 
 
@@ -155,6 +175,7 @@ def main() -> int:
     ap.add_argument("--k-max", type=int, default=5)
     ap.add_argument("--verification-cost-tokens", type=int, default=20)
     ap.add_argument("--max-acc-drop", type=float, default=0.005)
+    ap.add_argument("--max-p95-ratio", type=float, default=1.20, help="gate p95: eval_p95 <= s1_eval_p95 * ratio")
     ap.add_argument("--out", default="results_h4/s3_sweep.csv")
     args = ap.parse_args()
 

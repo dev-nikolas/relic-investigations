@@ -1,0 +1,4 @@
+policy,n,correct,abstained,answered,accuracy,accuracy_answered,abstain_rate,mean_tokens,p50_tokens,p95_tokens,mean_latency_ms,p50_latency_ms,p95_latency_ms,mean_verification_tokens,actions
+S1_fixed_k=3,2000,1772,0,2000,0.886,0.886,0.0,194.543,192.0,270.0,194.33820117231397,190.79716732920258,273.0675979807565,0.0,{'fixed_k=3': 2000}
+S2_adaptive,2000,1774,0,2000,0.887,0.887,0.0,154.499,134.0,372.2499999999998,154.38870433184786,132.1981644974888,375.8059325043256,0.0,"{'verify': 1022, 'escalate': 547, 'accept': 431}"
+S3_cost_aware,2000,1578,118,1882,0.789,0.8384697130712009,0.059,68.5745,67.0,107.0,68.58477214477614,65.96996054379713,111.43835005293687,0.0,"{'accept_cost_stop': 1346, 'accept': 431, 'abstain_cost': 114, 'escalate': 101, 'verify': 8}"
