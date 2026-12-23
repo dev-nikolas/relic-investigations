@@ -19,3 +19,10 @@
 - Manguito (E): PLAN_MVP_I5_9400F_8GIB.md, revision harness D2 Flint/Ash, script test_package_evidence.py y resumen simulado empaquetado. Ejecucion real D1/D2 en HW objetivo sigue BLOQUEADA (sin target/mediciones reales).
 - Ember/Manguito: alcanzaron limite de uso OpenCode; no se reenvio el mismo trabajo bloqueado. Pendientes reasignados a bots disponibles cuando aplique.
 - Estado: evidencia principal es sintetica/protocolo/replay; NO VERIFICADA en hardware RELIC real. Proximo: ejecutar D1 en i5-9400F (techo memcpy + Q4) y D2 replay por-caso con taskset canonico + verificador determinista.
+
+## 2026-12-23 17:40 America/Bogota (continuidad - todos los bots)
+- Spark: entrego adaptador Ash v1 -> harness Manguito (script+nota) y ficha EXP D1 i5-9400F (bloqueos/gates). Consolidado.
+- Flint: agrego gate p95 al selector worst-case S3, re-corrio (0/126 pasan acc+p95; 30/126 solo accuracy; p95 ratio ~1.71-1.75) y publico H4_STATUS_FINAL + D1_i5-9400F_CHECKLIST. Commit propio dca4a0.
+- Ash: emitio go/no-go i5-9400F + estado H4 (INCONCLUSO; D1 microbench GO condicionado; D2/H4 NO-GO confirmatorio). Consolidado.
+- Ember/Manguito: limite de uso OpenCode previo; se intenta reencolar trabajo nuevo (no el mismo bloqueado) para comprobar si hay cupo.
+- Siguiente: adaptar/validar harness D2 con taskset canonico, cerrar paquete de reproducibilidad y mantener commits hasta 22:00.
