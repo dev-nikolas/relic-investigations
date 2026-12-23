@@ -37,3 +37,9 @@
 - Spark: indice maestro cycle-0 D1-D4 consolidado.
 - Ember/Manguito: fallaron por sobrecarga temporal de OpenCode (no limite de uso); sin archivos parciales. Se reencolan en los mismos hilos nuevos (iceman).
 - Flint/Ash/Spark reencolados con tareas siguientes.
+
+
+## 2026-12-23 18:00 America/Bogota
+- CYCLE1_HANDOFF.md y CYCLE1_DECISION_LOG.md creados/consolidados por el lider (fuente: artefactos existentes) por sobrecarga/filtro transitorio en bots.
+- Todos los bots reencolados; si entregan antes de 21:50, consolidar en commit adicional.
+
