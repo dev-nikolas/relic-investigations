@@ -48,3 +48,10 @@
 - Consolidados por lider (fallback por filtro/overload de proveedor): CYCLE1_HANDOFF_v2.md, CHECKLIST_EVIDENCIA_MINIMA.md, cycle-1-status-memo.md, agent-c-ash-sin-correcciones.md.
 - Bots reencolados con contexto resumido corto; seguir consolidando resultados hasta 21:50.
 
+
+## 2026-12-23 22:00 America/Bogota (cierre final - commit de consolidacion)
+- Revision del repo al cierre: HEAD `1c53908` sincronizado con `origin/master`; sin archivos nuevos sin commitear.
+- Hilos del laboratorio (Spark, Flint, Ash, Ember, Manguito): todos cerrados; sin entregables nuevos despues de las 18:25 America/Bogota. No se agregaron resultados al repo en esta pasada; nada inventado.
+- Estado final consolidado (ver `docs/cycle-0/cycle-1-status-memo.md` y `docs/cycle-0/CYCLE1_HANDOFF_v2.md`): D1 BLOQUEADO / NO VERIFICADO (pendiente corrida en HW real i5-9400F; gate Q4); D2 NO VERIFICADA (solo replay/simulacion, sin trazas reales); H4 INCONCLUSA (p95 gate 0/126 en worst-case); H-X1, H-X2 y H-X3 INCONCLUSAS. Evidencia principal sintetica/protocolo/replay.
+- Proximos pasos con gate: (1) correr D1 en i5-9400F con runbook; (2) D2 replay por-caso con taskset canonico y verificador real; (3) medir H-X3 (c_gen/c_ver por L) con pesos.
+- Automatizacion "RELIC investigations - final commit 22:00": objetivo cumplido; se pausa tras el push.
