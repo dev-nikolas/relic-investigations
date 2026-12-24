@@ -1,0 +1,9 @@
+﻿Rebuilt original test (test_kernels.c only) on 2026-12-23.
+Source: RELIC-project/tests/unit/ops/test_kernels.c (unchanged).
+Compiler: MSVC BuildTools 14.50.35717 (vcvars64) -> obj_win64/test_kernels.obj (2026-12-23 23:41:16 local timestamp on disk).
+Link: linked test_kernels.obj with existing build/obj_win64 library .obj files (no other tests, no cli/bench/diag/fuzz). No source modified.
+Exe: test_kernels_rebuilt.exe (429568 bytes) SHA256=409C6FC5CDF8C7357FB698A6166DFE2BB181B418FF352640C8E763BADEE2D2B2
+Run1 log SHA256=DA2A2B312A2E9B036AA343FF0EA87D4EB632BBA24795C30CD551FEF66D188EEC
+Run2 log SHA256=55E12B4265E7703B4C4B0FEBC88E1071C164F6CBB07357E7A7D47D3920FA5C69
+Result: EXIT=0, PASS. Q4_0 parity lines reported OK.
+Note: this does NOT reproduce the earlier reported pilot failure (ref=2.924886 avx=-0.000000). Cause remains NOT CONFIRMED.

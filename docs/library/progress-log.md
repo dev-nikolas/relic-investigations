@@ -32,3 +32,9 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 - **Why:** Prevents overclaiming novelty/causality, anchors D2 in published evaluation methods, and fixes a quantitative error that could mislead bandwidth reasoning.
 - **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/web-evidence.md`, `docs/cycle-0/local-evidence-2026-12-23/audit.md`, README math fix.
 - **Status:** external mechanism support = VERIFIED (source read). Equivalent public bug/fix = NOT FOUND. D2 local gate validated by those methods = NO. Original RELIC test causal fix = still NO.
+
+## 2026-12-23 - original test rebuilt and executed (test only)
+- **Advance:** Recompiled only `tests/unit/ops/test_kernels.c` (MSVC) and linked it against existing `build/obj_win64` library objects; no source modified. Executed on i7-6500U: EXIT=0, PASS (Q4_0 parity reported OK). Log+SHA256 saved.
+- **Why:** Tests whether the originally reported D1 failure reproduces in the original test on this machine/build.
+- **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/test_kernels_rebuilt.log`, `test_kernels_rebuilt_run2.log`, `test_kernels_rebuilt.meta.txt`.
+- **Status:** original test PASS on this machine/build. Earlier pilot failure (ref=2.924886 avx=-0.000000) NOT REPRODUCED here; root cause remains NOT CONFIRMED.

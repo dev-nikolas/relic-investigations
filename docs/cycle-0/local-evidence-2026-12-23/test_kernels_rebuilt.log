@@ -1,0 +1,7 @@
+=== TEST: KERNELS MATVEC TERNARIOS E INT8 (SCALAR VS AVX2) ===
+  - Backend activo detectado: X86_64_AVX2_FMA_F16C (256-bit SIMD)
+  - Max diff Ternario 2-bit (Scalar vs AVX2): 0.000000000e+00
+  - Q4_0_FP16 (18B) & Q4_0_FP16_4X4 (72B) Scalar/AVX2/2x4-Batch parity: OK
+  - Q4_0_FP16_4X4 (dtype=6) unaligned rows (1,2,3,5,7) canary guard: OK
+  - AVX2 FWHT Orthogonality & Outlier Dispersion (D=2048 & I=11008): OK
+[PASS] test_kernels completado.
