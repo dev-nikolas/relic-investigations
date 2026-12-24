@@ -1,0 +1,19 @@
+{
+  "command": "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\llama-bench.exe -m C:\\AI-dev\\models\\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf -ngl 0 -p 0 -n 8 -t 2,4 -r 3 -o json",
+  "utc": "2026-12-24T03:30:53.318686+00:00",
+  "sha256": {
+    "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\llama-bench.exe": "0b60c423deaf2e09c46a986ba467fab5d8cbab92c7e8325ee28a808350f63d3f",
+    "C:\\AI-dev\\models\\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "C:\\Users\\Nicolas Pachon\\.openmausbot\\task-workspaces\\e31efc63-42b8-4a4a-90df-3060fe1e6df0\\b8556d5e-a209-488e-99bb-4759d3b0997d\\medir.py": "693f75bd8fc09c9369b2925f0f4ff6c23abac2908b2c89c47833a107eda4ee13",
+    "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\ggml-base.dll": "56f7c87f47ea4d96db02d910d73dd5f79051c01eadca4846b5f3e6ddb521fba8",
+    "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\ggml-cpu.dll": "f61b3ebf7804f0a943eeb93ad482a5f5a6c076a70105ff9c2eee66fe53ebd5cb",
+    "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\ggml.dll": "bb85e5362c92cddf1f73602b950f3e4cf11820c01b4a9b572481ea3193bfb05a",
+    "C:\\AI-dev\\llama.cpp\\build\\bin\\Release\\llama.dll": "3ba9e8b01f93aa0d3985c5dec909e27de50c0af58ace6104c53f2ac07ba56746",
+    "tg8.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": "TG8 CPU. Solo valida medicion, sin prueba de calidad ni superioridad.",
+  "exit": "timeout",
+  "status": "NO VERIFICADO",
+  "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+}

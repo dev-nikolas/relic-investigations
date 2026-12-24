@@ -68,3 +68,10 @@
 - Ash: sin avance relevante; bloqueo #1 corrida reproducible en host real + correctitud Q4/TL2.
 - Ember: idea sonda cache/DRAM con PowerShell (no ejecutada).
 
+
+## 2026-12-23 22:45 America/Bogota (1 ciclo Astra, evidencia local real)
+- Spark: probe Q4 aislada compilada con Zig 0.14.1 en i7-6500U; con init de q8_blocks paso 20/20 (max abs 0.02116 < 0.08, AVX2-vs-batch 0). Control negativo reproduce salida AVX2 cero. Verificado en esta ejecucion aislada; NO prueba causa del piloto original ni rendimiento de modelo completo.
+- Ash: baseline memcpy real medido (msvcrt) en i7-6500U: mediana 7.096 GB/s (21 trials, 128MiB, SHA256 verificado), rango 0.991-8.819 GB/s. NO VERIFICA velocidad Q4.
+- Ember: sensibilidad umbral en binario test_kernels.exe existente (falla 0.01, pasa 0.08, timeout 0.04). NO VERIFICA fix.
+- Manguito/Flint: sonda/instalacion parcial sin cierre de D1/D2.
+

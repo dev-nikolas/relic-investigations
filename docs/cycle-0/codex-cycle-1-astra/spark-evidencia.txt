@@ -1,0 +1,11 @@
+﻿D1 | Intel Core i7-6500U | 23 dic 2026 | RELIC-project 3f3440e
+Prueba aislada del caso dtype 4 del banco, sin modificar el repositorio. Se sustituyo el despacho por llamadas directas a los kernels y deteccion CPUID local. Mismos datos en 20 procesos, 12 salidas por proceso. No son 240 entradas independientes.
+Con xv = {0}, 20/20 pasan. Maximo absoluto escalar frente a AVX2 y lote 0.0211634636 <= 0.08. AVX2 frente a lote 0 <= 0.0001. Todas finitas.
+Control inducido con puntero valido a bloques Q8 en cero, salida 1 prevista. Reproduce AVX2 cero. No prueba el contenido del puntero del piloto. No se midieron velocidad, modelo completo ni despacho original.
+Comandos de PowerShell en la carpeta de trabajo
+winget install --id zig.zig --exact --source winget --silent --accept-source-agreements --accept-package-agreements --disable-interactivity
+Zig 0.17.1, primer intento de descarga fallido, reintento con hash validado y extraccion iniciada. Instalacion final sin confirmar al generar este informe. No usado en la prueba.
+python -m pip install --target .\compiler ziglang==0.14.1 --disable-pip-version-check --retries 0 --timeout 25
+Salida 0. SHA256 zig.exe 1DDF230367E07738C4A769EAE66C1DB7469E37BD520E81C86356453D0DB2B9FD
+python verify.py .\compiler\ziglang\zig.exe
+Salida 0. Requiere el checkout local bajo Desktop/Proyectos/RELIC-project. El script extrae la prueba original y aplica en memoria la inicializacion del parche.

@@ -1,0 +1,5 @@
+i7-6500U | D1 NO VERIFICADO
+git 10feb1dcb2e0f0a683236191dcdd6eba441f5526
+source C:\Users\Nicolas Pachon\.openmausbot\task-workspaces\ed0da38d-31a5-4972-9e3d-51fe77ceb994\b81092a2-617c-4ab8-8d5c-257e32816cf7\repo\docs\cycle-0\d1_bench.c
+SHA256 A477780F83A38FC02E21E2B1F3317AB4C06204F0761F343B4AFCE9C20856AA56
+Instalacion en D1.log. Sin resultado confirmado al cierre. Sin medicion Q4 ni validacion AVX2.

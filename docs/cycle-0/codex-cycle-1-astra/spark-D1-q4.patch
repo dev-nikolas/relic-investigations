@@ -1,0 +1,23 @@
+D1 | RELIC-project 3f3440e | i7-6500U | 2026-12-23
+El banco deja xv.q8_blocks indeterminado (include/relic_tensor.h:65).
+matvec_q4_0_avx2.c consulta ese puntero antes de cuantizar float_x.
+Inicializar xv garantiza un puntero nulo en las cuatro iteraciones.
+Aplicar con git apply. Reconstruir el banco con AVX2 y confirmar esa ruta.
+En la i7 ejecutar 20 procesos, 1 hilo, mismos datos y opciones.
+Aceptar la correccion numerica solo con 20/20 controles de 12 salidas
+finitas, max |ref-avx| y |ref-bat| <= 0.08 y max |avx-bat| <= 1e-4.
+Rechazar si falla cualquiera. Sin confirmar AVX2, resultado inconcluso.
+Causa del piloto y mejora de rendimiento NO VERIFICADAS. Sin recompilar.
+
+diff --git a/tests/integration/test_q4_0_bench.c b/tests/integration/test_q4_0_bench.c
+--- a/tests/integration/test_q4_0_bench.c
++++ b/tests/integration/test_q4_0_bench.c
+@@ -99,7 +99,7 @@
+     for (int i = 0; i < 4 * 64; i++) Xb[i] = sinf((float)i * 0.13f);
+     float y_ref[4 * 3] = {0}, y_avx[4 * 3] = {0}, y_bat[4 * 3] = {0};
+     for (int t = 0; t < 4; t++) {
+-        RelicQuantizedVec xv;
++        RelicQuantizedVec xv = {0};
+         xv.size = 64; xv.quant_x = NULL; xv.float_x = Xb + t * 64; xv.scale_x = 1.0f;
+         extern void relic_matvec_q4_0_scalar(const RelicTernaryMatrix*, const RelicQuantizedVec*, float*);
+         relic_matvec_q4_0_scalar(&W, &xv, y_ref + t * 3);

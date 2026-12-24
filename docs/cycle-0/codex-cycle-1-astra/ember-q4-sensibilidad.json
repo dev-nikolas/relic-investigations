@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-23T22:32:50.490831-05:00",
+  "original": "C:\\Users\\Nicolas Pachon\\Desktop\\Proyectos\\RELIC-project\\bin\\test_kernels.exe",
+  "sha256_original": "b6019c1ddc21dc100301e5d5aed2241241bb9207c19fd4b79b283ee14c7f44ff",
+  "equipo": "i7-6500U",
+  "metodo": "Python subprocess.run de copias temporales desde raiz de RELIC-project. Sustituir unico float32 LE 0.08 en offset 306808 por cada umbral. Resumen transcrito de consola tras timeout. Hashes de copias reconstruidos en memoria.",
+  "fallo": "Assertion failed: fabsf(y6_sc[i] - y6_av[i]) < 0.08f (literal constante en el mensaje)",
+  "resultados": [
+    {
+      "umbral": 0.08,
+      "sha256_reconstruido": "b6019c1ddc21dc100301e5d5aed2241241bb9207c19fd4b79b283ee14c7f44ff",
+      "resultado": 0
+    },
+    {
+      "umbral": 0.0,
+      "sha256_reconstruido": "0e4503963d27e624a0722e219277376b99adbbbc0a1ea1dffa28f76e6575f1cd",
+      "resultado": 3221226505
+    },
+    {
+      "umbral": 1e-05,
+      "sha256_reconstruido": "2f6ef475a7661b15d5599d6fa022181be66690f9ca7d775c7b3708ab5c2733e0",
+      "resultado": 3221226505
+    },
+    {
+      "umbral": 0.001,
+      "sha256_reconstruido": "2b5eebe8470e051d32cf357c787c43accefb39174f2f67a9e96688ed09218b35",
+      "resultado": 3221226505
+    },
+    {
+      "umbral": 0.01,
+      "sha256_reconstruido": "19d76172da0f0147f2ea64701a9c6736fbcff767b902fd35c3a6606cc58b641b",
+      "resultado": 3221226505
+    },
+    {
+      "umbral": 0.04,
+      "sha256_reconstruido": "56a2cfd449b1bdba271c9f306b1fa24484482c5ada7216f180f5900806c014e0",
+      "resultado": "timeout 5s"
+    }
+  ],
+  "conclusion": "Comparacion activa. Falla a 0.01 y pasa a 0.08. D1 NO VERIFICADO. Sin resultado a 0.04."
+}
