@@ -60,3 +60,11 @@
 - Corrida real en CPU local i7-6500U (2C/4T, 32GB) del simulador D2 (datos sinteticos, ejecucion real): seed 42 n=2000 vcost=20. Resultados guardados en docs/cycle-0/flint/results_h4_real_i7-6500U/.
 - Sin compilador C en esta maquina (no clang/gcc/cl) => D1 microbench C no compilado aqui.
 
+
+## 2026-12-23 22:25 America/Bogota (1 ciclo Codex GPT-5.6-Luna medium)
+- 1 ciclo ejecutado (5 bots). Sin avance validado nuevo.
+- Spark: propuso candidate-first para D2 (COLM 2025) como idea NO VERIFICADA.
+- Flint/Manguito: plan/runbook para D1 en i7-6500U con LLVM (bloqueado por falta de compilador).
+- Ash: sin avance relevante; bloqueo #1 corrida reproducible en host real + correctitud Q4/TL2.
+- Ember: idea sonda cache/DRAM con PowerShell (no ejecutada).
+
