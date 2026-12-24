@@ -38,3 +38,9 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 - **Why:** Tests whether the originally reported D1 failure reproduces in the original test on this machine/build.
 - **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/test_kernels_rebuilt.log`, `test_kernels_rebuilt_run2.log`, `test_kernels_rebuilt.meta.txt`.
 - **Status:** original test PASS on this machine/build. Earlier pilot failure (ref=2.924886 avx=-0.000000) NOT REPRODUCED here; root cause remains NOT CONFIRMED.
+
+## 2026-12-23 - D1 integration test reproduced and fixed in temp verification
+- **Advance:** Built and ran the original `tests/integration/test_q4_0_bench.c` (unmodified source) against existing library objects. It crashed with access violation (0xC0000005) before part 1 output. A temp-compiled copy with only `RelicQuantizedVec xv = {0};` passed part 1: `[OK] Q4_0xQ8_0 avx2 == batch_avx2 ...` then stopped only because the 3B model file was absent (part 2).
+- **Why:** Confirms the concrete failure mode (uninitialized `q8_blocks` pointer) and confirms the one-line initialization fixes that failure mode.
+- **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`, `spark-D1-q4.patch`.
+- **Status:** VERIFIED for this test/failure mode on this machine/build. Original project source NOT modified. End-to-end model performance/quality still NOT MEASURED.

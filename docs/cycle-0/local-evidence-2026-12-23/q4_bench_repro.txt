@@ -1,0 +1,13 @@
+﻿Original integration test: tests/integration/test_q4_0_bench.c (RELIC-project, unmodified)
+Built with MSVC BuildTools 14.50.35717, linked against existing build/obj_win64 library objects. No source modified.
+
+Unmodified test run:
+  EXIT = -1073741819 (0xC0000005 access violation)
+  stdout/stderr: empty (crashed before output)
+
+Temp-patched copy (only change: RelicQuantizedVec xv = {0}; compiled from temp copy, project source NOT modified) run:
+  [OK] Q4_0xQ8_0 avx2 == batch_avx2 (diff < 1e-4) and matches fp32 scalar within Q8_0 tolerance
+  [FAIL] Cannot load models/base_qwen2.5_coder_3b.relic (expected: model file not present)
+  EXIT = 1
+
+Conclusion (verified on this machine/build): uninitialized RelicQuantizedVec.xv leaves q8_blocks pointer indeterminate; AVX2 Q4 path can dereference it, causing crash or wrong result. Initializing to {0} fixes part 1. This confirms the failure mode for this test. Original project source was not modified.

@@ -49,9 +49,9 @@ H4 (synthetic, NOT validated): 0/126 configs passed acc+p95 gate (`p95 <= 1.20 *
 ![D1 memcpy baseline on i7-6500U](docs/cycle-0/assets/d1-memcpy-baseline-i7-6500u.svg)
 
 - **Memcpy baseline (real, i7-6500U, 128 MiB, 21 trials, SHA256-verified):** median **7.096 GB/s**, min 0.991, max 8.819 (`docs/cycle-0/local-evidence-2026-12-23/memcpy_baseline.log`).
-- **Q4 probe isolated fix candidate (real execution):** compiling an isolated probe with `q8_blocks` initialized gave **20/20 PASS** (max abs scalar-vs-AVX2 0.02116 < 0.08, AVX2-vs-batch 0). Negative control (q8 zero) reproduced AVX2=0 symptom. Evidence: `docs/cycle-0/local-evidence-2026-12-23/`.
+- **Q4 failure mode reproduced + fix verified (test-only, temp build):** original `tests/integration/test_q4_0_bench.c` (unmodified source) crashed with access violation (0xC0000005) on this i7-6500U when built against existing library objects. A temp-compiled copy with only `RelicQuantizedVec xv = {0};` passed part 1 (`[OK] Q4_0xQ8_0 avx2 == batch_avx2 ...`), then stopped only because the 3B model file was absent. Evidence: `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`. Original RELIC source not modified.
 
-- **Original test (only test recompiled, no source changes):** `tests/unit/ops/test_kernels.c` recompiled with MSVC and linked against existing `build/obj_win64` library objects. Rebuilt test on this i7-6500U: **EXIT=0, PASS** (Q4_0 parity reported OK). Evidence: `docs/cycle-0/local-evidence-2026-12-23/test_kernels_rebuilt*.{log,meta.txt}`. This does **not** reproduce the earlier reported pilot failure (`ref=2.924886 avx=-0.000000`); root cause remains unconfirmed.
+- **Original unit test (only test recompiled, no source changes):** `tests/unit/ops/test_kernels.c` recompiled with MSVC and linked against existing `build/obj_win64` library objects. Rebuilt test on this i7-6500U: **EXIT=0, PASS** (Q4_0 parity reported OK). Evidence: `docs/cycle-0/local-evidence-2026-12-23/test_kernels_rebuilt*.{log,meta.txt}`. This test does not show the earlier reported pilot failure on this build.
   - Proves: uninitialized `q8_blocks` can reproduce this failure mode in the isolated probe.
   - Does **not** prove yet: the original RELIC pilot failure root cause or full-model speedup (needs rebuild/run of original test).
 
