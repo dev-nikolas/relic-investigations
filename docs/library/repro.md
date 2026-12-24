@@ -1,4 +1,4 @@
-# Reproduction Notes
+﻿# Reproduction Notes
 
 ## Local machine used for verified local evidence
 
@@ -8,7 +8,7 @@
 
 ## 1) Memory-copy baseline (VERIFIED local)
 
-Evidence: `docs/cycle-0/local-evidence-2026-12-23/ash_memcpy.log`
+Evidence: `docs/cycle-0/local-evidence-2026-12-23/memcpy_baseline.log`
 
 Method (PowerShell/.NET):
 - 128 MiB buffer, 21 trials
@@ -55,3 +55,4 @@ Method:
 
 Result:
 - Run completed locally; data is synthetic (not real RELIC traces).
+

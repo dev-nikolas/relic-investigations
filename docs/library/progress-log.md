@@ -26,3 +26,9 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 - what advanced,
 - why the change was made,
 - what remains blocked/unverified.
+
+## 2026-12-23 - external evidence check + honest audit (local docs update)
+- **Advance:** External sources were read and recorded (llama.cpp AVX2 Q4?Q8 accumulator/scale mechanism; no equivalent public report for the exact uninitialized-block-to-zero case; ToolComp and ?-bench as D2 evaluation methods). An honest audit consolidated what is demonstrated vs. hypothetical and corrected a README footprint math error (0.5625 GB per 1B weights, not 4.5 GB).
+- **Why:** Prevents overclaiming novelty/causality, anchors D2 in published evaluation methods, and fixes a quantitative error that could mislead bandwidth reasoning.
+- **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/web-evidence.md`, `docs/cycle-0/local-evidence-2026-12-23/audit.md`, README math fix.
+- **Status:** external mechanism support = VERIFIED (source read). Equivalent public bug/fix = NOT FOUND. D2 local gate validated by those methods = NO. Original RELIC test causal fix = still NO.
