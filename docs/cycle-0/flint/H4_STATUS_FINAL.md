@@ -1,4 +1,4 @@
-# H4 — Estado final (Flint / Agente B)
+# H4 — Estado final (Track B / Agente B)
 
 Fecha: 2026-12-23 (America/Bogota)  
 Estado: **INCONCLUSA (sintético) + resultado negativo útil**. NO validada en RELIC real / HW objetivo.
@@ -33,4 +33,4 @@ Artefactos (crudos): `results_h4/h4_all_seed{42,123,999}_v{0,20}_*.csv|.txt`, `r
 - Ejecutar D1 en i5-9400F (y/o i7-6600U/ARMv8-A) y medir BW/bytes por token reales; conectar M/B con la política.
 - Medir p95/TTFT/TPOT reales (no proxy).
 - Repetir con gate p95 como criterio de aceptación preregistrado y selección peor-caso.
-- Revisión crítica independiente de Ash (ya solicitada en paquete; no sustituida aquí).
+- Revisión crítica independiente de Track C (ya solicitada en paquete; no sustituida aquí).

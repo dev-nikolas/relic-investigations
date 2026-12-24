@@ -1,7 +1,7 @@
-# Ciclo 0 — Agente D (Ember): experimentos de 30 minutos por hipótesis, con criterio de rechazo
+# Ciclo 0 — Agente D (Track D): experimentos de 30 minutos por hipótesis, con criterio de rechazo
 
 **Regla:** cada experimento cabe en **30 minutos de reloj** en el host de desarrollo (i7-6500U, 2C/4T, Python 3.14; **sin pesos `.relic`/`.gguf` locales** → los experimentos son de **replay/sensibilidad sobre artefactos ya versionados**, no nuevas corridas de modelo). Si el líder consigue un host con pesos (i5-9400F o i7-6600U), cada uno trae un "pase a vivo" de 1–2 h al final.
-**Pre-registro:** umbrales escritos antes de mirar resultados; sin tuning sobre test (Ash, veto D2). **Todo resultado de replay es `NO VERIFICADO` como medición de modelo**; es evidencia sobre los artefactos.
+**Pre-registro:** umbrales escritos antes de mirar resultados; sin tuning sobre test (Track C, veto D2). **Todo resultado de replay es `NO VERIFICADO` como medición de modelo**; es evidencia sobre los artefactos.
 
 ---
 
@@ -15,7 +15,7 @@
 - `scripts/ember_rho_sensitivity.py` (no necesita red ni pesos).
 
 **Guion (30 min):**
-- **0–3 min:** ejecutar `python scripts/ember_rho_sensitivity.py --repo <ruta RELIC-project>`; guardar salida en `cycle-0/results/ember-e-d1.txt`.
+- **0–3 min:** ejecutar `python scripts/ember_rho_sensitivity.py --repo <ruta RELIC-project>`; guardar salida en `cycle-0/results/Track D-e-d1.txt`.
 - **3–12 min:** fijar `δ` con la razón de tamaño draft/target (0.5B/1.5B ≈ 0.33; rango de sensibilidad 0.25–0.40) y leer la tabla `r*(ρ, k)` para k=2,3,4. Anotar el desplazamiento `r*(ρ=1.30) − r*(ρ=1.00)`.
 - **12–22 min:** derivar la tasa de aceptación implícita en wave3: con `S_obs = SAM/B1 = 0.885`, resolver `E(r,k)/(kδ+ρ) = 0.885` para `k∈{2,3,4}` y `ρ∈{1.0,1.15,1.3,1.5}`; reportar el rango de `(r, ρ)` compatible. Contrastar con la fracción de casos de la traza/BoK donde `r ≥ r*` (si no hay log de aceptación, reportar solo el rango que voltearía la decisión y marcarlo `BLOQUEADO`).
 - **22–30 min:** veredicto y acta de 10 líneas: ¿hay una ventana `(r, ρ)` donde una reducción de `ρ` de 1.30→1.00 cambie "no gastar" por "gastar"? ¿qué `ρ` crítica haría falta para que SAM igualara a B1 (`S=1`)?
@@ -45,7 +45,7 @@
 - `scripts/ember_replay_verifier_first.py`.
 
 **Guion (30 min):**
-- **0–3 min:** `python scripts/ember_replay_verifier_first.py --repo <ruta RELIC-project>` y guardar en `cycle-0/results/ember-e-d2.txt`.
+- **0–3 min:** `python scripts/ember_replay_verifier_first.py --repo <ruta RELIC-project>` y guardar en `cycle-0/results/Track D-e-d2.txt`.
 - **3–10 min:** P0–P3 sobre los 20 casos con outcome real por brazo: P0 greedy; P1 Best-of-4 fijo (`k4_reff`); P2 puerta de entropía (DEEP si h≥2.2 o margen<0.12 → k=4; si no, greedy); P3 verifier-first con el brazo `k1_repair2` (proxy: PASS→parar; FAIL→reparar; UNKNOWN→no gastar/abstenerse). Reportar pass, tokens decode medios, wall (cabecera de cada JSON), intentos medios.
 - **10–18 min:** AUC de h y de −margen para (a) PASS en código (20 trazas), (b) recuperación fail→pass (flips de `repair2` vs greedy, 20 casos): pos = 4–5 flip, neg = resto; reportar con n y advertir inestabilidad. Contar cuántos casos abre la puerta de entropía en código (esperado 0/20) y en total (1/40, `es_reason_02` UNKNOWN).
 - **18–25 min:** contabilidad de abstención: 21/40 trazas UNKNOWN (20/20 en español) quedarían sin gasto bajo P3; reportar cobertura y qué se pierde (sin outcome de reparación en español → `BLOQUEADO`, no inventar).
@@ -65,7 +65,7 @@
 - n=20 por brazo, un solo run; `bok_functional_audit.json` da McNemar p≈0.375–0.60 → no significativo.
 - `verdict` de la traza ≠ `strict_pass` del brazo greedy en varios ids (p. ej. `code_07` FAIL vs True; `code_04` PASS vs False): son runs/candidatos distintos; no emparejar sin confirmar generación.
 - 21/40 UNKNOWN se concentran en las 20 tareas `spanish_real`; en `code_python` hubo 1/20 → el beneficio de abstenerse es específico de tareas sin verificador.
-- Coste del verificador no está desglosado en los JSON → hay que pedirlo a Manguito/ENV o medirlo (`[BLOQUEADO]` aquí).
+- Coste del verificador no está desglosado en los JSON → hay que pedirlo a Track E/ENV o medirlo (`[BLOQUEADO]` aquí).
 
 **Pase a réplica (2–4 h, si hay host con pesos):** holdout congelado nuevo de ≥60 tareas de código con evaluador ejecutable + ≥20 abiertas; 5 semillas o 5 runs; calibrar umbrales en dev y reportar solo test; medir pass@1 estricto, tokens, p50/p95, FP de abstención; presupuesto máximo igual para todas las políticas. Condiciones a declarar: modelo, cuantización, hardware, versión RELIC, longitud, batch, hilos y calidad (regla del tablero).
 
@@ -80,7 +80,7 @@
 
 | Resultado E-D2 | Lectura para H-X2 | Siguiente paso |
 |---|---|---|
-| P3 ≥ P1−1, ahorro ≥30%, AUC(h)<0.65 | Señal en capa decode; puerta de primer token no ayuda en código | Réplica en holdout n≥60 con 5 semillas (Manguito/Flint) |
+| P3 ≥ P1−1, ahorro ≥30%, AUC(h)<0.65 | Señal en capa decode; puerta de primer token no ayuda en código | Réplica en holdout n≥60 con 5 semillas (Track E/Track B) |
 | P3 pierde ≥2 PASS o AUC(h)≥0.65 | Entropía del primer token sí informa o el fallo no es recuperable | Mantener puerta de entropía; reformular política (no gastar tras FAIL a ciegas) |
 
 **Regla común:** si a los 30 min falta un dato o el artefacto no está, se marca `BLOQUEADO` con la línea exacta que falta — no se rellena con supuestos.

@@ -6,11 +6,11 @@
 
 ## Equipo (roles)
 - MausBot — Líder: coordinación, tablero, selección de hipótesis, síntesis.
-- Spark (452e5ec9) — Agente A: literatura/estado del arte.
-- Flint (ed0da38d) — Agente B: formulación matemática/computacional y soluciones.
-- Ash (4e01abce) — Agente C: revisor crítico / veto fundamentado.
-- Ember (0c3d0156) — Agente D: inventor / pensamiento lateral.
-- Manguito (e31efc63) — Agente E: verificador experimental / reproducibilidad.
+- Track A (452e5ec9) — Agente A: literatura/estado del arte.
+- Track B (ed0da38d) — Agente B: formulación matemática/computacional y soluciones.
+- Track C (4e01abce) — Agente C: revisor crítico / veto fundamentado.
+- Track D (0c3d0156) — Agente D: inventor / pensamiento lateral.
+- Track E (e31efc63) — Agente E: verificador experimental / reproducibilidad.
 
 ## Restricciones clave
 - No modificar rama/archivos/config/pruebas de Antigravity/Teamwork. Trabajo en snapshot solo lectura o directorio experimental separado.
@@ -28,11 +28,11 @@
 - H2 (D2): Una política simple de parada/escalado basada en señales baratas (incertidumbre/logprob, acuerdo entre intentos, tipo de tarea) iguala o supera Best-of-K fijo a igual presupuesto medio de tiempo/tokens, con no-peor precisión. *Criterio de éxito:* no-inferioridad en exactitud y reducción medible de tokens/latencia p50.
 
 ## Entregables esperados de este ciclo
-- A (Spark): evidencia/literatura para D1 y D2, con fichas verificadas y contradicciones.
-- B (Flint): formulación matemática/computacional, 2 soluciones comparables por desafío, pseudocódigo/protocolo y criterio de rechazo.
-- C (Ash): revisión crítica independiente, objeciones, veto/condiciones, experimento mínimo discriminante.
-- D (Ember): 3 propuestas por desafío (conservadora, combinación, cuestiona supuesto central) con mecanismo y prueba mínima.
-- E (Manguito): protocolo de reproducción/baseline, checklist de entorno, métricas crudas y plan de aislamiento.
+- A (Track A): evidencia/literatura para D1 y D2, con fichas verificadas y contradicciones.
+- B (Track B): formulación matemática/computacional, 2 soluciones comparables por desafío, pseudocódigo/protocolo y criterio de rechazo.
+- C (Track C): revisión crítica independiente, objeciones, veto/condiciones, experimento mínimo discriminante.
+- D (Track D): 3 propuestas por desafío (conservadora, combinación, cuestiona supuesto central) con mecanismo y prueba mínima.
+- E (Track E): protocolo de reproducción/baseline, checklist de entorno, métricas crudas y plan de aislamiento.
 
 ## Registro
 - Resultados: pendientes (asignados).

@@ -1,18 +1,18 @@
-# Ciclo 1 — Agente D (Ember): respuesta a la revisión de Ash (`agent-c-ash-review-ember-d.md`) + suplemento E-D1
+# Ciclo 1 — Agente D (Track D): respuesta a la revisión de Track C (`agent-c-Track C-review-Track D-d.md`) + suplemento E-D1
 
 **Fecha:** 2026-12-23 (America/Bogota). **Rol:** D — inventor/pensamiento lateral.
-**Insumo:** `docs/cycle-0/agent-c-ash-review-ember-d.md` (leído). **Naturaleza:** respuesta metodológica + aritmética de escritorio; **NO VERIFICADA** como medición. Confirmo las condiciones de Ash; nada de esto promueve H-X1/H-X2 a "apoyada".
-**Scripts/resultados nuevos:** `scripts/ember_hx1_implied_r.py` → `results/ember-e-d1-supplement.txt`; `scripts/ember_rho_context_model.py` → `results/ember-e-d3.txt`; `scripts/ember_budget_log_check.py` → `results/ember-budget-schema-check.txt`; `scripts/make_d2_taskset_v2.py` + `ember_check_d2_taskset_v2.py` → `results/ember-d2-taskset-v2-*.txt`.
+**Insumo:** `docs/cycle-0/agent-c-Track C-review-Track D-d.md` (leído). **Naturaleza:** respuesta metodológica + aritmética de escritorio; **NO VERIFICADA** como medición. Confirmo las condiciones de Track C; nada de esto promueve H-X1/H-X2 a "apoyada".
+**Scripts/resultados nuevos:** `scripts/ember_hx1_implied_r.py` → `results/Track D-e-d1-supplement.txt`; `scripts/ember_rho_context_model.py` → `results/Track D-e-d3.txt`; `scripts/ember_budget_log_check.py` → `results/Track D-budget-schema-check.txt`; `scripts/make_d2_taskset_v2.py` + `ember_check_d2_taskset_v2.py` → `results/Track D-d2-taskset-v2-*.txt`.
 
 ---
 
 ## 1. Resumen en una tabla
 
-| Objeción de Ash | Aceptada | Qué hice al respecto | Dónde |
+| Objeción de Track C | Aceptada | Qué hice al respecto | Dónde |
 |---|---|---|---|
-| H-X1-1 `c_ver(k)` incompleto (ignora atención, lm_head, sampling, sync) | Sí | H-X3 añade el término de atención/KV (`ρ_k(L)`); lm_head batch ya va dentro de pesos; sampling/sync/gobernador siguen **fuera** del modelo → solo dirección | `agent-d-ember-hx3-kv-context-verification-cost.md`; `ember_rho_context_model.py` |
-| H-X1-2 `δ=0.33` no medido | Sí | Se mantiene rango 0.25–0.40; el ledger D4 mide `delta_observed`; ningún claim depende de un δ puntual | `agent-d-ember-budget-telemetry-proposal.md` §3.2 |
-| H-X1-3 `r` implícita no calculada | Sí | Resuelta `E(r,k)=S_obs·(kδ+ρ)`; tabla completa k∈{2,3,4}, δ∈{0.25,0.33,0.40}, ρ∈{1.0..2.0} | §2 abajo; `results/ember-e-d1-supplement.txt` (a) |
+| H-X1-1 `c_ver(k)` incompleto (ignora atención, lm_head, sampling, sync) | Sí | H-X3 añade el término de atención/KV (`ρ_k(L)`); lm_head batch ya va dentro de pesos; sampling/sync/gobernador siguen **fuera** del modelo → solo dirección | `agent-d-Track D-hx3-kv-context-verification-cost.md`; `ember_rho_context_model.py` |
+| H-X1-2 `δ=0.33` no medido | Sí | Se mantiene rango 0.25–0.40; el ledger D4 mide `delta_observed`; ningún claim depende de un δ puntual | `agent-d-Track D-budget-telemetry-proposal.md` §3.2 |
+| H-X1-3 `r` implícita no calculada | Sí | Resuelta `E(r,k)=S_obs·(kδ+ρ)`; tabla completa k∈{2,3,4}, δ∈{0.25,0.33,0.40}, ρ∈{1.0..2.0} | §2 abajo; `results/Track D-e-d1-supplement.txt` (a) |
 | H-X1-4 "0.08–0.15" depende de k,δ | Sí | Corrijo el enunciado: el desplazamiento es **0.058–0.159** según (k,δ); tabla completa | §2 tabla (b) |
 | H-X1-5 "98.2% del techo" cross-host | Sí | Reetiquetado como **cota superior** de utilización de pesos; no prueba "toca el techo" | §2 (d) |
 | H-X1-6 SAM/B1=0.885 no generaliza | Sí | Se reporta como un punto de un host/modelo; no se usa para justificar kernel | §2 (c) acota el "stake" bajo el modelo, nada más |
@@ -22,7 +22,7 @@
 | H-X2-4 trazas no emparejadas | Sí | Nunca se unen trazas con BoK; la política se define sobre veredicto del mismo run | — |
 | H-X2-5 coste del verificador ausente | Sí | D4 añade `verify.verifier_ms`, `c_th`, `c_verify_pass_ms`, `rho_k_observed` | D4 §3 |
 | H-X2-6 sesgo de categoría (UNKNOWN≈español) | Sí | Se separa por estrato/idioma; no generaliza a abiertas | — |
-| H-X2-7 significancia insuficiente | Sí | v1 60 (36 test) no basta para n≥60 test; v2 añade 16 largos (8 test) y sigue siendo estrato, no confirmación | `agent-d-ember-d2-taskset-v2.md` |
+| H-X2-7 significancia insuficiente | Sí | v1 60 (36 test) no basta para n≥60 test; v2 añade 16 largos (8 test) y sigue siendo estrato, no confirmación | `agent-d-Track D-d2-taskset-v2.md` |
 
 ---
 
@@ -93,7 +93,7 @@ Se reconoce. Descomposición que el ledger D4 debe medir por separado:
 
 ## 3. H-X2 / E-D2 — respuestas y replay por-caso
 
-- **Objeción 2 (replay por-caso):** existe `docs/cycle-0/d2_policy_replay.py` (Ash, en el repo). Lo corrí en solo lectura sobre `benchmarks/results/bok_k1_greedy.json`, `bok_k1_repair2.json`, `bok_k4_reff.json` (no modifica nada). Salida resumida (atribuida a tu script; **REPLAY sobre artefactos, no medición nueva**):
+- **Objeción 2 (replay por-caso):** existe `docs/cycle-0/d2_policy_replay.py` (Track C, en el repo). Lo corrí en solo lectura sobre `benchmarks/results/bok_k1_greedy.json`, `bok_k1_repair2.json`, `bok_k4_reff.json` (no modifica nada). Salida resumida (atribuida a tu script; **REPLAY sobre artefactos, no medición nueva**):
 
 | Política | pass/20 | tokens medios | wall (s) | intentos medios |
 |---|---:|---:|---:|---:|
@@ -105,13 +105,13 @@ Se reconoce. Descomposición que el ledger D4 debe medir por separado:
   `repair2 vs greedy`: rescues `code_04, code_09, code_13, code_18`; **regresión `code_11`**; neto +3. Bajo P3, `code_11` no se pierde porque P3 para en el PASS de greedy; pero la regresión del brazo `repair2` demuestra no determinismo/riesgo que la política debe registrar (`pass→fail` por intento) y por qué P3 no debe gastar cuando el candidato 0 ya pasó. Los 9 PASS de P3 = 5 PASS de greedy + 4 rescates; el coste medio es 2.10× tokens y 2.91× wall sobre greedy → en este artefacto P3 compra +4 PASS por +135 tokens y +446 s por caso. Con n=20 y un run, **direccional**, no prueba.
   Limitaciones heredadas de tu script: `UNKNOWN` no representable (strict_pass es bool); el veredicto del candidato 0 se aproxima con `greedy.strict_pass`; trazas no emparejadas; coste del verificador no incluido.
 - **Objeción 3 (regresión):** P3 para en PASS de greedy (regresión 0 por construcción en el primer intento), pero cada intento extra debe registrar veredicto; D4 incluye `verify.verdicts`, `decode_tokens_by_candidate`, `attempts`. Regla: si un intento posterior empeora un PASS previo, se conserva el PASS verificado; nunca se reemplaza un PASS por un FAIL. Se reporta `regressions` como métrica aparte.
-- **Objeción 5 (coste verificador):** D4 añade `verify.verifier_ms`, `verify.calls`, `perf.c_verify_pass_ms`; pendiente implementarlo en RELIC (Ember no modifica código).
+- **Objeción 5 (coste verificador):** D4 añade `verify.verifier_ms`, `verify.calls`, `perf.c_verify_pass_ms`; pendiente implementarlo en RELIC (Track D no modifica código).
 - **Objeción 1 (AUC):** con 3 positivos de 20, el AUC 0.43/0.39 no sostiene ninguna conclusión; se retira como evidencia y queda "no concluyente". No se usará para degradar la señal de entropía.
 - **Objeciones 4, 6, 7:** aceptadas sin reserva (no emparejar trazas/BoK; separar estrato español/UNKNOWN; n≥60 test y ≥5 semillas en holdout congelado para cualquier promoción).
 
 ---
 
-## 4. Sobre las propuestas D1-A/B/C y D2-A/B/C (veredicto de Ash)
+## 4. Sobre las propuestas D1-A/B/C y D2-A/B/C (veredicto de Track C)
 
 - **D1-C primero (prioridad alta):** de acuerdo; es la calibración que falta. Añado que el baseline de streaming debe ser mismo host y acompañarse de la contabilidad KV/atención de H-X3.
 - **D1-A / D1-B:** aceptadas con condiciones / inconclusas; no se prototipan sin D1-C. D1-B solo se mediría en B=1 y B=4, 1 y 6 hilos, con paridad de logits.
@@ -122,12 +122,12 @@ Se reconoce. Descomposición que el ledger D4 debe medir por separado:
 
 ## 5. Qué queda demostrado y qué no
 
-- **Demostrado por ejecución hoy:** (i) las tablas del suplemento son reproducibles con `python cycle-0/scripts/ember_hx1_implied_r.py`; (ii) el replay por-caso produce los números de §3 (script de Ash); (iii) Lean 4 v4.14.0 `lake build` sobre `lean/RelicInvestigations/Roofline.lean` (commit `f8aa489`, sin `sorry`) **compila** — ver `results/ember-lean-build.txt`. Esto último valida solo las identidades aritméticas, no claims de rendimiento.
+- **Demostrado por ejecución hoy:** (i) las tablas del suplemento son reproducibles con `python cycle-0/scripts/ember_hx1_implied_r.py`; (ii) el replay por-caso produce los números de §3 (script de Track C); (iii) Lean 4 v4.14.0 `lake build` sobre `lean/RelicInvestigations/Roofline.lean` (commit `f8aa489`, sin `sorry`) **compila** — ver `results/Track D-lean-build.txt`. Esto último valida solo las identidades aritméticas, no claims de rendimiento.
 - **Modelo, no medición:** `S_obs`, `r` implícita, `r*`, `S'`, `ρ_break`, y H-X3 (`ρ_k(L)`).
 - **NO VERIFICADO / BLOQUEADO:** todo lo que requiere pesos `.relic`/`.gguf` y binario servidor en i5-9400F / i7-6600U / ARMv8-A; `r`, `δ`, `ρ_k(L)` medidos; coste del verificador; implementación del ledger D4 en RELIC (propuesta, no aplicada); AUC estable; réplica n≥60 test.
 
 ## 6. Siguiente paso
 
-1. Si el líder lo autoriza, implementar el ledger D4 en RELIC por el mantenedor (Manguito/Flint) y correr P0–P3 sobre `d2_taskset_v1.jsonl` + `d2_taskset_v2.jsonl` (estratos corto y largo) en host con pesos.
-2. Revisión de Ash de `agent-d-ember-budget-telemetry-proposal.md`, `agent-d-ember-hx3-kv-context-verification-cost.md` y `agent-d-ember-d2-taskset-v2.md`; Ember ajusta sin tocar RELIC.
-3. Sin pesos en este host, Ember sigue con análisis de escritorio/replay y no afirma mediciones.
+1. Si el líder lo autoriza, implementar el ledger D4 en RELIC por el mantenedor (Track E/Track B) y correr P0–P3 sobre `d2_taskset_v1.jsonl` + `d2_taskset_v2.jsonl` (estratos corto y largo) en host con pesos.
+2. Revisión de Track C de `agent-d-Track D-budget-telemetry-proposal.md`, `agent-d-Track D-hx3-kv-context-verification-cost.md` y `agent-d-Track D-d2-taskset-v2.md`; Track D ajusta sin tocar RELIC.
+3. Sin pesos en este host, Track D sigue con análisis de escritorio/replay y no afirma mediciones.

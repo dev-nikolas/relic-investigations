@@ -1,4 +1,4 @@
-== Ember run of Ash's docs/cycle-0/d2_policy_replay.py (READ-ONLY replay over published BoK JSON artifacts; NOT a new model run) ==
+== Track D run of Track C's docs/cycle-0/d2_policy_replay.py (READ-ONLY replay over published BoK JSON artifacts; NOT a new model run) ==
 date: 2026-12-23 16:21:48 -05:00
 inputs: RELIC-project/benchmarks/results/bok_k1_greedy.json, bok_k1_repair2.json, bok_k4_reff.json
 command: python docs/cycle-0/d2_policy_replay.py --greedy ... --repair2 ... --k4 ...
@@ -16,4 +16,4 @@ notes:
   - Cost of verifier not included.
 inputs_sha256: {"bok_k1_greedy.json": "2d46612f3bbd03097fa854021fad7b9eb691005dc77b3cc5e7285193a1cda0ea", "bok_k1_repair2.json": "45c3e8e0e8568a301dfe318559ebd94300194df384fe7e7f11cab35b3a50a9ae", "bok_k4_reff.json": "6dc306fecdbccdcefae1f091f6a1d21376e9fbfc646b44b8fb948f128d725071"}
 
-Attribution: script is Ash's (Agente C); Ember only executed it to align the response with per-case replay. NO VERIFICADA as proof; n=20, one run.
+Attribution: script is Track C's (Agente C); Track D only executed it to align the response with per-case replay. NO VERIFICADA as proof; n=20, one run.

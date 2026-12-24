@@ -1,7 +1,7 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — Evidencia focalizada KV-cache cuantizado en CPU (2025–2026)
+# RELIC — Agente A (Track A) / Ciclo 1 — Evidencia focalizada KV-cache cuantizado en CPU (2025–2026)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A)  
+**Autor:** Track A (Agente A)  
 **Estado:** lectura de metadatos/abstracts verificados por arXiv (HTTP 200). **NO** leí PDFs completos ni repliqué resultados. Todo claim de rendimiento queda NO VERIFICADO en RELIC.
 
 ## 1) Fuentes verificadas (arXiv)

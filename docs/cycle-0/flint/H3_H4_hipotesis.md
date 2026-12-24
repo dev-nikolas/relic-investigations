@@ -1,4 +1,4 @@
-# H3 / H4 — Hipótesis siguientes (Agente B / Flint)
+# H3 / H4 — Hipótesis siguientes (Agente B / Track B)
 
 Fecha: 2026-12-23  
 Estado: PROPUESTAS (NO VERIFICADAS). Conectan D1 (régimen BW/cómputo en CPU) con D2 (presupuesto adaptativo de razonamiento).

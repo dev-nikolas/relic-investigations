@@ -1,6 +1,6 @@
 # Plan de ejecución mínimo viable — i5-9400F, 8 GiB, sin GPU
 
-**Para:** MausBot (líder) y operador de la máquina objetivo. **Autor:** Manguito (Agente E). **Fecha:** 2026-12-23.
+**Para:** MausBot (líder) y operador de la máquina objetivo. **Autor:** Track E (Agente E). **Fecha:** 2026-12-23.
 **Alcance:** qué correr primero en un i5-9400F real de 8 GiB, cuánto tarda, qué artefacto produce cada paso y cuándo detenerse. Deriva de `CHECKLIST_EJECUTABLE.md`; los comandos son los ya validados en el snapshot aislado.
 
 ## 0. Qué puede y qué NO puede cerrar este MVP
@@ -29,7 +29,7 @@
   1. `snapshot_manifest/snapshot.tar` (`sha256=ccac4b41a1f4485a36b7d1df987489ce1f7b5ac8734e75e1d1170c6666a5756f`, commit `3f3440e`) **o** el checkout `RELIC-project` en `3f3440e1fc89cafe53acd34ef51c80869e887c03` (solo lectura).
   2. Este paquete de trabajo (docs + `protocol/` + `raw/`).
   3. Para D2: `llama-server` + `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` (`1,117,320,768 B`, `sha256=cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`) **o** un `.relic` legítimo + servidor RELIC (bloqueado hoy).
-  4. **Suite D2:** test sellado por el líder con hash publicado antes de ejecutar. `manguito_smoke_v1.json` solo sirve para humo de 12 ítems; `d2_taskset_v1.jsonl` de Ash/Spark es público y requiere adaptador (ver `REVISION_HARNESS_D2_FLINT_ASH.md`), por lo que con él el resultado es **piloto no confirmatorio**.
+  4. **Suite D2:** test sellado por el líder con hash publicado antes de ejecutar. `Track E_smoke_v1.json` solo sirve para humo de 12 ítems; `d2_taskset_v1.jsonl` de Track C/Track A es público y requiere adaptador (ver `REVISION_HARNESS_D2_Track B_ASH.md`), por lo que con él el resultado es **piloto no confirmatorio**.
 
 ## 2. Orden de ejecución (primero lo barato y lo que bloquea)
 
@@ -50,8 +50,8 @@ Tiempos del piloto usados como referencia: build de 174 fuentes core + 13 CLI en
 
 ```bash
 # Variables (ajustar LAB al directorio donde se descomprimió este paquete)
-export LAB="$HOME/manguito_mvp"
-export EXP="/tmp/manguito_relic_i5"
+export LAB="$HOME/Track E_mvp"
+export EXP="/tmp/Track E_relic_i5"
 export RUN="i5_9400f_$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$EXP" "$LAB/raw/runs/$RUN/env"
 
@@ -157,7 +157,7 @@ llama-bench -m "$MODEL_GGUF" -ngl 0 -p 128 -n 32 -t 6 -r 2 --no-warmup -o json \
 # 3.4 Humo real del arnés con la suite mínima (2 ítems, 1 semilla, no es resultado)
 python3 "$LAB/protocol/d2/d2_eval.py" \
   --base-url http://127.0.0.1:8080/v1 --model "$MODEL_ID" \
-  --suite "$LAB/protocol/d2/manguito_smoke_v1.json" \
+  --suite "$LAB/protocol/d2/Track E_smoke_v1.json" \
   --suite-sha256 a47102da1d7c4024ed3823b80b9419066f5aa4d5def87a252adcf2a9788c4610 \
   --policy greedy --seeds 1 --limit 2 --max-total-tokens 96 --time-limit-s 60 \
   --out "$LAB/raw/runs/$RUN/d2/smoke_real.jsonl"

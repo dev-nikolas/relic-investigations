@@ -1,4 +1,4 @@
-# RELIC — Ash: bloqueo prioritario (un ciclo)
+# RELIC — Track C: bloqueo prioritario (un ciclo)
 
 **Repositorio:** `github.com/dev-nikolas/relic-investigations` (`docs/cycle-0`).  
 **Veredicto:** **sin avance relevante; hallazgos no verificados**.
@@ -12,12 +12,12 @@ smokes sintéticos y resultados cross-host solo sirven para priorizar.
 
 ## Evidencia
 
-- `agent-c-ash-review-v2.md:10`: no hubo benchmark, build ni ejecución de RELIC;
+- `agent-c-Track C-review-v2.md:10`: no hubo benchmark, build ni ejecución de RELIC;
   todo el rendimiento queda **NO VERIFICADO**.
-- `agent-c-ash-review-ember-d.md:76`: D1-C (medir el techo real primero) es
+- `agent-c-Track C-review-Track D-d.md:76`: D1-C (medir el techo real primero) es
   prioridad alta; sin el mismo host/modelo/quant/hilos/longitud, D1-A/B no se
   interpretan.
-- `agent-a-spark-agenda-ciclo1.md:29-31`: los gates obligatorios son host
+- `agent-a-Track A-agenda-ciclo1.md:29-31`: los gates obligatorios son host
   confirmado, corrección Q4/TL2 y baseline de ancho de banda medido.
 
 ## Criterio de aceptación

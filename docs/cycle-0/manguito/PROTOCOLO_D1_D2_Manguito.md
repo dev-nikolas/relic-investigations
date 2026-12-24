@@ -1,6 +1,6 @@
 # Protocolo de baseline y reproducción — D1 y D2
 
-**Autor:** Manguito (Agente E — Verificador experimental y de reproducibilidad, RELIC)  
+**Autor:** Track E (Agente E — Verificador experimental y de reproducibilidad, RELIC)  
 **Fecha:** 2026-12-23 (America/Bogota)  
 **Snapshot de referencia:** RELIC-project `main` @ `3f3440e1fc89cafe53acd34ef51c80869e887c03` (árbol `02cbf9208f7f034706d4e7d74c006522b84ee6cc`, `snapshot.tar` sha256 `ccac4b41a1f4485a36b7d1df987489ce1f7b5ac8734e75e1d1170c6666a5756f`)  
 **Regla:** nada de este documento se ejecutó sobre la rama de Antigravity/Teamwork ni sobre RELIC Zero. Todo el código del snapshot se compiló en una copia aislada en WSL; los pesos/modelos y binarios de terceros se leyeron de rutas externas sin escribir en ellas.
@@ -24,7 +24,7 @@
 ### 1.1 Regla de oro
 - El checkout fuente se trata como **solo lectura**. No se hace `git checkout`, `build`, `make test`, ni se ejecuta nada que escriba en `RELIC-project/`.
 - No se toca la rama/archivos/config/pruebas de Antigravity/Teamwork ni `RELIC Zero` ni sus checkpoints.
-- Todo artefacto (objetos, binarios, logs, CSV/JSONL, scripts propios) vive bajo esta carpeta de trabajo de Manguito, nunca dentro del repo fuente ni del repo público clonado.
+- Todo artefacto (objetos, binarios, logs, CSV/JSONL, scripts propios) vive bajo esta carpeta de trabajo de Track E, nunca dentro del repo fuente ni del repo público clonado.
 
 ### 1.2 Crear el snapshot (comando ejecutable)
 ```bash
@@ -33,7 +33,7 @@ export GIT_OPTIONAL_LOCKS=0
 bash protocol/scripts/01_snapshot.sh \
   "/mnt/c/Users/Nicolas Pachon/Desktop/Proyectos/RELIC-project" \
   3f3440e1fc89cafe53acd34ef51c80869e887c03 \
-  /tmp/manguito_relic/exp \
+  /tmp/Track E_relic/exp \
   "$PWD/snapshot_manifest"
 ```
 Salida esperada (obtenida): `commit=3f3440e... tree=02cbf920... files=549 bytes=11306585 archive_sha256=ccac4b41...`; el script copia `snapshot.tar`, `.sha256` y `manifest.json` a `snapshot_manifest/` y deja el snapshot extraído en `chmod -R a-w` (solo lectura). Para compilar se copia a `build_copy/` y se hace `chmod -R u+w` allí; el snapshot original no se modifica.
@@ -45,8 +45,8 @@ Salida esperada (obtenida): `commit=3f3440e... tree=02cbf920... files=549 bytes=
 
 ### 1.4 Estructura de carpetas experimental (contrato)
 ```
-47d1a719-.../                       # carpeta de trabajo de Manguito
-├── PROTOCOLO_D1_D2_Manguito.md     # este documento
+47d1a719-.../                       # carpeta de trabajo de Track E
+├── PROTOCOLO_D1_D2_Track E.md     # este documento
 ├── CHECKLIST_EJECUTABLE.md         # comandos paso a paso y árbol de logs
 ├── REVISION_REPRODUCIBILIDAD_B.md  # revisión de S1/S2 de B
 ├── ENVIRONMENT_FINGERPRINT.md
@@ -54,7 +54,7 @@ Salida esperada (obtenida): `commit=3f3440e... tree=02cbf920... files=549 bytes=
 │   ├── d1/microbench_d1.c          # barrido working-set + pico FMA (propio)
 │   ├── d2/d2_eval.py               # arnés de políticas D2
 │   ├── d2/mock_server.py           # servidor simulado (solo prueba de mecanismo)
-│   ├── d2/manguito_smoke_v1.json   # suite humo 12 casos (NO científica)
+│   ├── d2/Track E_smoke_v1.json   # suite humo 12 casos (NO científica)
 │   ├── scripts/{01_snapshot.sh,02_build_snapshot.py,make_d1_csv.py,summarize.py,run_mock_smoke.py,validate_results.py}
 │   └── resultados_schema.json
 ├── snapshot_manifest/{snapshot.tar,snapshot.tar.sha256,manifest.json}
@@ -123,13 +123,13 @@ Salida esperada (obtenida): `commit=3f3440e... tree=02cbf920... files=549 bytes=
 ```powershell
 # 0) Snapshot y build aislado (WSL) — ver CHECKLIST_EJECUTABLE.md
 wsl -d Ubuntu -- python3 /tmp/02_build_snapshot.py \
-  /tmp/manguito_relic/exp/snapshot /tmp/manguito_relic/build /tmp/manguito_relic/logs
+  /tmp/Track E_relic/exp/snapshot /tmp/Track E_relic/build /tmp/Track E_relic/logs
 # 1) DRAM 512 MiB, 1T y 2T
-wsl -d Ubuntu -- /tmp/manguito_relic/build/bench_dram_read_bw 512 11 1
-wsl -d Ubuntu -- /tmp/manguito_relic/build/bench_dram_read_bw 512 11 2
+wsl -d Ubuntu -- /tmp/Track E_relic/build/bench_dram_read_bw 512 11 1
+wsl -d Ubuntu -- /tmp/Track E_relic/build/bench_dram_read_bw 512 11 2
 # 2) Microbench propio (31 reps)
-wsl -d Ubuntu -- gcc -O3 -mavx2 -mfma /tmp/manguito_relic/microbench_d1.c -o /tmp/manguito_relic/microbench_d1 -lm
-wsl -d Ubuntu -- /tmp/manguito_relic/microbench_d1 31
+wsl -d Ubuntu -- gcc -O3 -mavx2 -mfma /tmp/Track E_relic/microbench_d1.c -o /tmp/Track E_relic/microbench_d1 -lm
+wsl -d Ubuntu -- /tmp/Track E_relic/microbench_d1 31
 # 3) llama.cpp baseline externo (Windows; salida UTF-8, evitar redireccion UTF-16 de PS5)
 & 'C:\AI-dev\llama.cpp\build\bin\Release\llama-bench.exe' `
   -m 'C:\AI-dev\models\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf' `
@@ -207,7 +207,7 @@ Todas usan el mismo modelo, cuantización, hardware, plantilla de prompt, `max_t
 ### 4.2 Tareas congeladas y separación dev/test
 - **Test primario del lab**: `RELIC-project/benchmarks/frozen_suite_v1.json` (40 casos: 20 `python_exec`, 8 `strict_int`, 7 `strict_json`, 5 `strict_exact_case`), `suite_id=relic_frozen_suite_v1`, `frozen_date=2026-11-19`, `sha256=f264289c70ac97934b1f278ea161289aad8057c4c96e7597b5baa0f1b6f2397f`. Sus reglas prohíben ajustar prompts/equivalencias/hiperparámetros mirando fallos de esta suite: **no usarla para calibrar `tau_low`** ni para iterar prompting.
 - **Dev/calibración**: el líder debe sellar un conjunto separado (p. ej. 20–40 casos del mismo esquema, hash publicado antes de medir) para calibrar `tau_low`/`tau_high` y decidir K. Se debe reportar el hash del dev set y cuántos puntos se probaron.
-- **Suite humo de ingeniería**: `protocol/d2/manguito_smoke_v1.json`, 12 casos cerrados (4 aritméticos, 4 JSON, 4 exactos), `sha256=a47102da1d7c...` (hash completo en `protocol/d2/manguito_smoke_v1.json.sha256`). Sirve **solo** para probar el arnés; no es evidencia científica ni test final. El test final debe ser una suite sellada por el líder (idealmente holdout no visto por A/B/C/D/E).
+- **Suite humo de ingeniería**: `protocol/d2/Track E_smoke_v1.json`, 12 casos cerrados (4 aritméticos, 4 JSON, 4 exactos), `sha256=a47102da1d7c...` (hash completo en `protocol/d2/Track E_smoke_v1.json.sha256`). Sirve **solo** para probar el arnés; no es evidencia científica ni test final. El test final debe ser una suite sellada por el líder (idealmente holdout no visto por A/B/C/D/E).
 - `python_exec` ejecuta código del modelo: `d2_eval.py` lo bloquea por defecto (`code_exec_disabled`). Solo habilitar con `--allow-code-exec` dentro de contenedor/VM desechable, sin red, usuario sin privilegios, timeout 5 s y cuota de memoria; si no hay sandbox, esas 20 tareas van a un bloque separado y se reportan como no evaluadas, no se eliminan en silencio.
 
 ### 4.3 Verificador, ground truth y falsos positivos
@@ -227,7 +227,7 @@ Todas usan el mismo modelo, cuantización, hardware, plantilla de prompt, `max_t
 # Servidor local de ejemplo (llama.cpp o RELIC, mismo modelo/pesos/hilos):
 # llama-server -m <modelo.gguf> -t <hilos> --port 8080 --jinja (u otra via soportada)
 # RELIC server segun su CLI/README (solo tras tener .relic real)
-WS=...; SUITE=$WS/protocol/d2/manguito_smoke_v1.json   # o frozen_suite_v1.json para test final
+WS=...; SUITE=$WS/protocol/d2/Track E_smoke_v1.json   # o frozen_suite_v1.json para test final
 python protocol/d2/d2_eval.py --base-url http://127.0.0.1:8080/v1 --model <id> \
   --suite "$SUITE" --suite-sha256 <hash> --policy greedy --seeds 1,2,3,4,5 --policy-idx 0 \
   --max-total-tokens 256 --time-limit-s 120 --out raw/runs/run01/d2_greedy.jsonl
@@ -241,7 +241,7 @@ python protocol/scripts/summarize.py d2 raw/runs/run01/d2_*.jsonl \
 `tau_low` es un parámetro de calibración en dev; el valor 0.5 es solo un default de ingeniería, **no calibrado**. Igualdad de presupuesto: Best-of-K y adaptive reciben el mismo `B` total, mismo `K`, mismo `time_limit_s`; además se compara a igual presupuesto medio (si adaptive gasta menos, reportar ambos: igual máximo y tokens medios emparejados).
 
 ### 4.6 Validación de mecanismo del arnés (simulada; NO evidencia científica)
-`protocol/scripts/run_mock_smoke.py` levanta `mock_server.py` y ejecuta la suite humo (12 casos) con 5 semillas, `B_tok=72`, `K∈{2,3}`. El mock es determinista y sin estado entre peticiones: con T=0 falla los 4 ítems “difíciles” (2×hard_a, 2×hard_b); con muestreo, hard_a acierta desde el intento 1 y hard_b desde el intento 2 (el mock lee la cabecera `X-Manguito-Attempt`, que los servidores reales ignoran). Resultado regenerado en `raw/simulated/summary_simulated.md`:
+`protocol/scripts/run_mock_smoke.py` levanta `mock_server.py` y ejecuta la suite humo (12 casos) con 5 semillas, `B_tok=72`, `K∈{2,3}`. El mock es determinista y sin estado entre peticiones: con T=0 falla los 4 ítems “difíciles” (2×hard_a, 2×hard_b); con muestreo, hard_a acierta desde el intento 1 y hard_b desde el intento 2 (el mock lee la cabecera `X-Track E-Attempt`, que los servidores reales ignoran). Resultado regenerado en `raw/simulated/summary_simulated.md`:
 
 | Política | n runs | Exactitud (media±sd) | Cobertura | FP/respondidas | Tokens medios | Latencia p50 (s) | Latencia p95 (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -290,7 +290,7 @@ Columnas: `run_id, engine, engine_version, model, quant, host_tag, target_hw, wo
 4. Columnas 6T de `test_tl2_veclut` inválidas en host de 4 vCPU (sobresuscripción); se conservan marcadas.
 5. Ruido de host: otros agentes en la misma máquina; `llama-bench` tg64 con muestras 0.423–1.672 tok/s (t=2); DRAM 2T p50 varió 5.53–8.51 GB/s entre ejecuciones. Solo exploratorio.
 6. `make` no está instalado en WSL; se sustituyó por un builder Python que replica flags y deja todo fuera del snapshot.
-7. **Cambios de otros en el checkout fuente, posteriores al snapshot:** al cierre (21:10Z) `git status` de `RELIC-project` mostró 8 archivos modificados y 1 PDF sin seguimiento con mtime 20:38:52Z–21:04:33Z (después del snapshot de 20:37:48Z), ajenos a Manguito; `HEAD` sigue en `3f3440e` y hay un solo worktree. No se tocaron ni revirtieron. El snapshot y todo lo compilado salen de `git archive` del commit, no del working tree; si esos cambios se comprometen, corresponderán a otro commit y deben evaluarse por separado.
+7. **Cambios de otros en el checkout fuente, posteriores al snapshot:** al cierre (21:10Z) `git status` de `RELIC-project` mostró 8 archivos modificados y 1 PDF sin seguimiento con mtime 20:38:52Z–21:04:33Z (después del snapshot de 20:37:48Z), ajenos a Track E; `HEAD` sigue en `3f3440e` y hay un solo worktree. No se tocaron ni revirtieron. El snapshot y todo lo compilado salen de `git archive` del commit, no del working tree; si esos cambios se comprometen, corresponderán a otro commit y deben evaluarse por separado.
 
 ---
 
@@ -311,19 +311,19 @@ Detalle en `REVISION_REPRODUCIBILIDAD_B.md`. En breve:
 | Host silencioso (sin otros agentes) | entorno | invalida latencias finas | reservar ventana exclusiva, matar cargas, verificar carga y varianza |
 | Contadores de DRAM/LLC (`perf`/PCM) | herramienta/permisos | tráfico real no medido | habilitar `perf` en Linux nativo o usar herramienta de Intel; si no, reportar solo cota lógica |
 | Arena de ejecución para `python_exec` | seguridad | 20/40 tareas del test sin evaluar | contenedor/VM desechable sin red y sin secretos, límites de CPU/memoria/tiempo |
-| Dev set sellado y test final sellado | datos | sin calibración honesta de D2 | líder congela y publica hashes antes de ejecutar; Manguito no los usa para ajustar |
+| Dev set sellado y test final sellado | datos | sin calibración honesta de D2 | líder congela y publica hashes antes de ejecutar; Track E no los usa para ajustar |
 | Corrección del fallo `test_q4_0_bench` | código/tests (dueño) | invalida cifras Q4 en este host | diagnosticar en copia aislada; no modificar el test para forzar PASS |
 
 ---
 
 ## 9. Entregables de este turno
-- `PROTOCOLO_D1_D2_Manguito.md` (este archivo)
+- `PROTOCOLO_D1_D2_Track E.md` (este archivo)
 - `CHECKLIST_EJECUTABLE.md` (comandos paso a paso, gates y estado actual)
 - `REVISION_REPRODUCIBILIDAD_B.md` (matriz S1/S2 de B: necesidad → soporte → evidencia → faltante → veredicto)
 - `ENVIRONMENT_FINGERPRINT.md`, `raw/README.md` (inventario de crudos, hashes, comandos y veredictos), `MANIFEST_SHA256.txt` (hashes de todos los entregables)
 - `protocol/scripts/{01_snapshot.sh,02_build_snapshot.py,make_d1_csv.py,summarize.py,run_mock_smoke.py,validate_results.py}`
 - `protocol/d1/microbench_d1.c`
-- `protocol/d2/{d2_eval.py,mock_server.py,manguito_smoke_v1.json,manguito_smoke_v1.json.sha256}`
+- `protocol/d2/{d2_eval.py,mock_server.py,Track E_smoke_v1.json,Track E_smoke_v1.json.sha256}`
 - `protocol/resultados_schema.json`
 - `raw/pilot/*` (crudos D1, `d1_canonical.csv`, `summary_d1.md/json`, `failures.jsonl`)
 - `raw/simulated/*` (crudos D2 simulados + resumen; solo mecanismo)

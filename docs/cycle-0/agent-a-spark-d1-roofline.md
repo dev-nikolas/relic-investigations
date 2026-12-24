@@ -1,7 +1,7 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — D1 techo de hardware + roofline Q4 (hipotético)
+# RELIC — Agente A (Track A) / Ciclo 1 — D1 techo de hardware + roofline Q4 (hipotético)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A, literatura/estado del arte)  
+**Autor:** Track A (Agente A, literatura/estado del arte)  
 **Estado:** entrega incremental (ítem 1 de la cola). No toca Antigravity/Teamwork ni RELIC Zero.  
 **Uso:** insumo para líder/B/C/D/E. No es medición local.
 

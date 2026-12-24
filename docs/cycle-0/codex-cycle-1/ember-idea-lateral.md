@@ -22,7 +22,7 @@ que todavía caben en LLC para afirmar “DRAM-bound”.
 - Si la pasada caliente cae >15 % o p95/mediana >1.20, declarar el host
   inestable y no promover D1/H-X1 con una sola corrida.
 
-**Costo:** 10–15 minutos, cero descarga, cero uso de OpenAI, sin cambiar RELIC.
+**Costo:** 10–15 minutos, cero descarga, cero uso de external provider, sin cambiar RELIC.
 Produce una señal real de la máquina, pero no valida por sí sola ningún kernel ni
 ninguna hipótesis de rendimiento.
 

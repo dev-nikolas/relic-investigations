@@ -1,8 +1,8 @@
-# RELIC — Ciclo 0/1 / Agente C (Ash) — Veredicto corto: `H4_STATUS_FINAL.md` + `D1_i5-9400F_CHECKLIST.md`
+# RELIC — Ciclo 0/1 / Agente C (Track C) — Veredicto corto: `H4_STATUS_FINAL.md` + `D1_i5-9400F_CHECKLIST.md`
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Revisado (repo local):** `C:\Users\Nicolas Pachon\AppData\Local\Temp\opencode\relic-investigations\docs\cycle-0\flint\H4_STATUS_FINAL.md` (2810 B), `docs/cycle-0/flint\D1_i5-9400F_CHECKLIST.md` (2293 B).  
-**Base de contraste:** artefactos Flint s3/worst-case/EXP/RUN_ON y revisión Manguito `REVISION_HARNESS_D2_FLINT_ASH.md` (ya revisados; P3 Ash mal contabilizado, S2 Flint sin verificador real). No ejecuté nada.
+**Revisado (repo local):** `C:\Users\Nicolas Pachon\AppData\Local\Temp\opencode\relic-investigations\docs\cycle-0\Track B\H4_STATUS_FINAL.md` (2810 B), `docs/cycle-0/Track B\D1_i5-9400F_CHECKLIST.md` (2293 B).  
+**Base de contraste:** artefactos Track B s3/worst-case/EXP/RUN_ON y revisión Track E `REVISION_HARNESS_D2_Track B_ASH.md` (ya revisados; P3 Track C mal contabilizado, S2 Track B sin verificador real). No ejecuté nada.
 
 ## Veredicto por ítem
 
@@ -34,7 +34,7 @@
 
 ## 3 correcciones máximas (prioridad)
 1. **H4: fijar regla de promoción explícita (bloqueante).** Agregar: "NO PROMOVER mientras `max_p95_ratio <= 1.20` falle en worst-case across-seeds (actual: 0/126). Gate de cierre = accuracy no-regresión + p95 dentro de gate + costo verificador real, en 3+ semillas preregistradas; si falla cualquiera => INCONCLUSO/NEGATIVO para promoción". 
-2. **H4: etiquetar evidencia y anular soportes contaminados.** Marcar S1/S2/S3 como **SIMULADO (confianza gaussiana, no logprobs/verificador/latencia real)** y añadir: "Replay P3 de Ash no cuenta como evidencia de ahorro (subconteo de coste: 353.25 tok/858.93 s/2.90 intentos real vs 257.85/679.5/2.15 reportado; ver `manguito/REVISION_HARNESS_D2_FLINT_ASH.md`). S2 no implementa verificador real."
+2. **H4: etiquetar evidencia y anular soportes contaminados.** Marcar S1/S2/S3 como **SIMULADO (confianza gaussiana, no logprobs/verificador/latencia real)** y añadir: "Replay P3 de Track C no cuenta como evidencia de ahorro (subconteo de coste: 353.25 tok/858.93 s/2.90 intentos real vs 257.85/679.5/2.15 reportado; ver `Track E/REVISION_HARNESS_D2_Track B_ASH.md`). S2 no implementa verificador real."
 3. **D1 checklist: cerrar validez/repro.** Agregar ítems obligatorios: hash SHA256 de fuente+binarios+flags+compilador; warmup y descarte preregistrado; reportar mediana/p95/CV por tamaño; registrar governor/freq/temperatura/carga; alinear nombres de binarios en build/run; y nota de invalidez: "si Q4 test falla => NO publicar cifras Q4; si working set <= L3 => NO concluir H1 (solo observación de cache), se requiere M bytes/token real + K_mem/perf en host objetivo".
 
 **No verificado/bloqueado:** no hay corrida real i5-9400F, no hay trazas/logprobs reales, no hay `.relic`/modelo real. No se tocó Antigravity/Teamwork/RELIC Zero.

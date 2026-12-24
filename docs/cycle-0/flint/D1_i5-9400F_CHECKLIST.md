@@ -16,7 +16,7 @@ gcc --version
 
 ## Build (3 variantes)
 ```sh
-cd relic_lab/flint
+cd relic_lab/Track B
 mkdir -p results_d1
 gcc   -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_gcc.exe   d1_tl2_microbench.c -lm
 clang -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_clang.exe d1_tl2_microbench.c -lm

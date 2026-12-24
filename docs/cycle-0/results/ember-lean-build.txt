@@ -1,4 +1,4 @@
-== Ember (Agent D) - Lean 4 verification transcript ==
+== Track D (Agent D) - Lean 4 verification transcript ==
 date: 2026-12-23 16:20:29 -05:00
 toolchain: Lean (version 4.14.0, x86_64-w64-windows-gnu, commit 410fab728470, Release)
 clone HEAD: a28accd

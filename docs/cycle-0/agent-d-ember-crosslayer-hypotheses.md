@@ -1,8 +1,8 @@
-# Ciclo 0 — Agente D (Ember): revisión de A/B/C y 2 hipótesis cross-layer
+# Ciclo 0 — Agente D (Track D): revisión de A/B/C y 2 hipótesis cross-layer
 
 **Rol:** Agente D — inventor / pensamiento lateral.
 **Fecha:** 2026-12-23 (America/Bogota).
-**Base revisada:** repo `dev-nikolas/relic-investigations` @ `f8aa489` (`docs/cycle-0/agent-a-spark-literature.md`, `agent-b-flint-formulation.md`, `agent-c-ash-critical-review.md`, `board.md`). RELIC leído en solo lectura @ `3f3440e`.
+**Base revisada:** repo `dev-nikolas/relic-investigations` @ `f8aa489` (`docs/cycle-0/agent-a-Track A-literature.md`, `agent-b-Track B-formulation.md`, `agent-c-Track C-critical-review.md`, `board.md`). RELIC leído en solo lectura @ `3f3440e`.
 **Estado:** hipótesis nuevas, **NO VERIFICADAS**. Cualquier número de artefactos del repo (wave3, dram_bw, trazas, BoK) es dato de terceros reproducido aquí como cálculo de escritorio, no medición propia. Etiquetas: `[LEÍDO]` código de RELIC; `[ARTEFACTO]` JSON/traza del repo, no re-medido; `[CÁLCULO]` aritmética sobre artefactos; `[BLOQUEADO]` sin medio para comprobarlo.
 
 ---
@@ -11,9 +11,9 @@
 
 | Agente | Aporte principal | Hueco que explotamos |
 |---|---|---|
-| **A (Spark)** | RegLUT: el cuello es *dónde se acumulan* las sumas parciales (spills fuera de L1), no "LUT vs multiply"; T-MAC/BitNet eliminan dequant; Intel 2-bit cerca de roofline; ISA decide. D2: el óptimo de test-time compute depende de la dificultad (Snell 2408.03314); SC es más eficiente que GenRM a presupuestos prácticos (Singhi 2504.01005); los modelos no racionan bien presupuesto global (Fan 2608.07968); spec decoding separa proponer/verificar (Leviathan 2211.17192). | A compara mecanismos dentro de D1 y dentro de D2 por separado; **no conecta** el coste de verificar (D2) con el régimen batch/caché del kernel (D1), ni la calibración de la señal de dificultad (D2) con la cuantización que produce los logits (D1). |
-| **B (Flint)** | D1: roofline con `BW_eff(W)` (L1/L2/L3/DRAM), `B_total = B_w+B_x+B_y+B_lut`, S1 microbench de 3 peldaños, S2 ablación 2-kernels + techo memcpy, `K_block`; umbrales 0.70/0.40·BW_stream. D2: política `π(s) → {ACCEPT, GENERATE_MORE, VERIFY, ABSTAIN, STOP}`, coste `C = n_gen·c_gen + n_ver·c_ver + c_fixed`, S1 gate por NLL medio + verificador, S2 presupuesto adaptativo; no-inferioridad Δacc ≥ −1.0 pp y ≥10% tokens/p50; ablación obligatoria sin verificador. | Trata `c_gen` y `c_ver` como constantes de la política, no como **salidas del kernel**; su S1 usa `mean NLL` de la respuesta generada, pero RELIC hoy decide DEEP/REFLEX con **entropía del primer token** (`relic_governor_select_reasoning_mode`), que es otra capa y otra señal. No hay prueba de que la señal barata esté donde se cree. |
-| **C (Ash)** | S1–S9: no conflactar formato/layout/fase; el espacio de causas incluye unpack/LUT/TLB/sync/Amdahl; baseline 61–63% no comparable sin condiciones; S8: la señal de parada puede costar más que lo ahorrado; S9: parar por erre res repetido puede cortar casos recuperables; controles: presupuesto medio e igual máximo, ≥5 semillas, contar coste del verificador, reportar p95, abstención, FP y cobertura; VETO-V1..V6 (microbench no representativo, tuning sobre test, etc.). | Exige justo lo que la literatura de A y la formulación de B no garantizan en hardware modesto: que el coste de verificar y la calibración de la señal **se midan en el mismo régimen** donde se decide. Sus objeciones son el criterio de rechazo de las dos hipótesis. |
+| **A (Track A)** | RegLUT: el cuello es *dónde se acumulan* las sumas parciales (spills fuera de L1), no "LUT vs multiply"; T-MAC/BitNet eliminan dequant; Intel 2-bit cerca de roofline; ISA decide. D2: el óptimo de test-time compute depende de la dificultad (Snell 2408.03314); SC es más eficiente que GenRM a presupuestos prácticos (Singhi 2504.01005); los modelos no racionan bien presupuesto global (Fan 2608.07968); spec decoding separa proponer/verificar (Leviathan 2211.17192). | A compara mecanismos dentro de D1 y dentro de D2 por separado; **no conecta** el coste de verificar (D2) con el régimen batch/caché del kernel (D1), ni la calibración de la señal de dificultad (D2) con la cuantización que produce los logits (D1). |
+| **B (Track B)** | D1: roofline con `BW_eff(W)` (L1/L2/L3/DRAM), `B_total = B_w+B_x+B_y+B_lut`, S1 microbench de 3 peldaños, S2 ablación 2-kernels + techo memcpy, `K_block`; umbrales 0.70/0.40·BW_stream. D2: política `π(s) → {ACCEPT, GENERATE_MORE, VERIFY, ABSTAIN, STOP}`, coste `C = n_gen·c_gen + n_ver·c_ver + c_fixed`, S1 gate por NLL medio + verificador, S2 presupuesto adaptativo; no-inferioridad Δacc ≥ −1.0 pp y ≥10% tokens/p50; ablación obligatoria sin verificador. | Trata `c_gen` y `c_ver` como constantes de la política, no como **salidas del kernel**; su S1 usa `mean NLL` de la respuesta generada, pero RELIC hoy decide DEEP/REFLEX con **entropía del primer token** (`relic_governor_select_reasoning_mode`), que es otra capa y otra señal. No hay prueba de que la señal barata esté donde se cree. |
+| **C (Track C)** | S1–S9: no conflactar formato/layout/fase; el espacio de causas incluye unpack/LUT/TLB/sync/Amdahl; baseline 61–63% no comparable sin condiciones; S8: la señal de parada puede costar más que lo ahorrado; S9: parar por erre res repetido puede cortar casos recuperables; controles: presupuesto medio e igual máximo, ≥5 semillas, contar coste del verificador, reportar p95, abstención, FP y cobertura; VETO-V1..V6 (microbench no representativo, tuning sobre test, etc.). | Exige justo lo que la literatura de A y la formulación de B no garantizan en hardware modesto: que el coste de verificar y la calibración de la señal **se midan en el mismo régimen** donde se decide. Sus objeciones son el criterio de rechazo de las dos hipótesis. |
 
 **Hueco común:** A, B y C analizan D1 y D2 como capas separadas. En RELIC, D2 no es un planificador abstracto: corre sobre los logits y los kernels de D1. Las dos hipótesis siguientes ponen esa interfaz como objeto de estudio.
 
@@ -33,7 +33,7 @@ Con la tasa de aceptación del draft `r`, `k` tokens especulados y una pasada de
 - coste por paso: `k·c_d + c_ver(k)`; `S = E(r,k) / (k·δ + ρ_k)` respecto de `c_gen` por token.
 - La especulación paga si `E(r,k) > k·δ + ρ_k`. El umbral de aceptación crítica `r*_k` sube con `ρ_k` y `δ`.
 
-`ρ_k` depende de D1: si el kernel batch lee los pesos una vez y el cuello es DRAM, `ρ_k ≈ 1 + ε`; si el kernel batch re-lee superbloques (auditoría: Q4_4x4 lee cada superbloque de 72 B **dos veces**, −30–45% prefill `[AUDITORÍA, NO VERIFICADO]`), o si TL2 usa XMM de 128 bits con `_mm_setr_epi8/_epi16` y ramas por grupo `[LEÍDO: matvec_tl2_avx2.c]`, `ρ_k` se infla y `r*_k` sube. En decode puro (`B=1`) `ρ` no existe; en prefill/verify (`B=k+1`) manda el kernel batch. El mismo layout, por tanto, se comporta distinto según fase (coincide con Ash S1).
+`ρ_k` depende de D1: si el kernel batch lee los pesos una vez y el cuello es DRAM, `ρ_k ≈ 1 + ε`; si el kernel batch re-lee superbloques (auditoría: Q4_4x4 lee cada superbloque de 72 B **dos veces**, −30–45% prefill `[AUDITORÍA, NO VERIFICADO]`), o si TL2 usa XMM de 128 bits con `_mm_setr_epi8/_epi16` y ramas por grupo `[LEÍDO: matvec_tl2_avx2.c]`, `ρ_k` se infla y `r*_k` sube. En decode puro (`B=1`) `ρ` no existe; en prefill/verify (`B=k+1`) manda el kernel batch. El mismo layout, por tanto, se comporta distinto según fase (coincide con Track C S1).
 
 ### Conexiones
 - **A:** RegLUT (el límite está en acumulación/spills, no en LUT vs multiply) → `ρ_k` no es solo "bytes": es dónde se acumulan las sumas al crecer el batch; T-MAC/BitNet → formato más simple y regular reduce trabajo de unpack en la pasada de verificación.
@@ -62,7 +62,7 @@ En el mismo host, mismo modelo/cuantización/versión: cambiar el régimen batch
 - Coste de la prueba: 30 min de escritorio; 1–2 h si se corre end-to-end en hardware con pesos. **No** requiere cambiar RELIC.
 
 ### Estado
-`NO VERIFICADA` (con soporte aritmético parcial `[CÁLCULO]` y artefactos de otro host). Diseño de experimento de 30 min en `agent-d-ember-30min-experiments.md` (E-D1).
+`NO VERIFICADA` (con soporte aritmético parcial `[CÁLCULO]` y artefactos de otro host). Diseño de experimento de 30 min en `agent-d-Track D-30min-experiments.md` (E-D1).
 
 ---
 
@@ -73,14 +73,14 @@ En tareas de código con verificador determinista, la entropía/margen del **pri
 
 ### Mecanismo causal
 - La entropía del primer token mide la ambigüedad del **primer** paso de un modelo pequeño, antes de ver la respuesta; en código el primer token suele ser casi determinista (medianas de las trazas: entropía 0.0072 bits, margen top2 9.18), mientras el fallo de corrección ocurre en el cuerpo de la respuesta (larga, con estructura y ejecución). Es un problema de **posición y de capa**: la capa prefill no contiene la información que la capa decode sí produce.
-- El verificador determinista (`relic_agent_verify_code_block` → PASS/FAIL/UNKNOWN) se ejecuta tras el candidato 0 y su coste ya se paga para saber si parar; usar su fallo como disparador de gasto tiene coste marginal 0. (Coste del verificador en sí debe contarse, Ash S8.)
+- El verificador determinista (`relic_agent_verify_code_block` → PASS/FAIL/UNKNOWN) se ejecuta tras el candidato 0 y su coste ya se paga para saber si parar; usar su fallo como disparador de gasto tiene coste marginal 0. (Coste del verificador en sí debe contarse, Track C S8.)
 - En cambio, cuando el verificador es UNKNOWN (p. ej. tareas en español de las trazas: 20/20), no hay señal de fallo y gastar más candidatos no tiene criterio de selección → valor esperado ≈ 0 con coste lineal (coincide con D2-C).
 
 ### Conexiones
 - **A:** Snell (la asignación óptima depende de dificultad — pero medir la dificultad es el problema); Fan 2026 (los modelos no racionan el presupuesto → política externa); Singhi 2025 (verificación/SC bajo presupuesto → aquí el verificador es simbólico, no generativo, y más barato); Leviathan (señal de aceptación/rechazo ya calculada).
 - **B:** S1 usa `mean NLL` de la respuesta **generada** + verificador; su puerta es post-candidato, no pre-candidato. H-X2 comparte espíritu y lo lleva a "el fallo verificado es la única señal que importa cuando existe". S2 presupuesto adaptativo.
 - **C:** S8 (coste del verificador), S9 (parar en errores repetidos puede cortar recuperables: por eso FAIL → reintento con tope, no parada inmediata ni repetición ciega), veto de tuning sobre test (calibrar umbrales en dev).
-- **D:** D2-A (UNKNOWN ≠ aceptar), D2-C (solo gastar donde el verificador discrimina), D2-B (rechazo del draft como señal gratis en spec), y Ash S1 (el límite cambia por fase prefill/decode → la señal también).
+- **D:** D2-A (UNKNOWN ≠ aceptar), D2-C (solo gastar donde el verificador discrimina), D2-B (rechazo del draft como señal gratis en spec), y Track C S1 (el límite cambia por fase prefill/decode → la señal también).
 - **RELIC `[LEÍDO]`:** `server_stream_decode.c` llama a `relic_governor_select_reasoning_mode(scratch->logits, V, force_reflex, 2.2f, NULL, NULL)` **al inicio del stream**, con los logits del primer token; regla DEEP si `h ≥ 2.2 bits` o `margin < 0.12`; `server_stream_direct_bok.c` ya recibe el veredicto del verificador tras cada candidato (0=PASS corta, 1=UNKNOWN aborta tomando el actual, otro falla y sigue).
 
 ### Evidencia existente (artefactos, no re-medidos)
@@ -111,11 +111,11 @@ Sobre holdout congelado de código con verificador (n≥60, ≥5 semillas o runs
 - El proxy verifier-first se apoya en brazos BoK (`repair2`, `retry2`) generados en condiciones no documentadas; no permite concluir producto sin re-medición.
 - Las trazas y los BoK **no están emparejados por generación**: `verdict` de la traza difiere de `strict_pass` del brazo greedy en varios ids (p. ej. `code_07`: traza FAIL, greedy True; `code_04`: traza PASS, greedy False) → probablemente otro run/candidato o logits de otro paso. Por eso el replay usa `strict_pass` por brazo y las trazas solo para la distribución de h/margen; no asumir que `verdict` = veredicto del candidato 0.
 - 21/40 UNKNOWN se concentran en las 20 tareas en español (sesgo de categoría, no tasa universal); en código el UNKNOWN fue 1/20.
-- El ahorro depende de la tasa de FAIL recuperable (en BoK: 3–5 flips de 20) y de que el coste del verificador se cuente (Ash S8). Calidad = pass@1 estricto del evaluador congelado, no "longitud de respuesta".
+- El ahorro depende de la tasa de FAIL recuperable (en BoK: 3–5 flips de 20) y de que el coste del verificador se cuente (Track C S8). Calidad = pass@1 estricto del evaluador congelado, no "longitud de respuesta".
 - Coste de la prueba: 30 min de replay Python (script listo: `scripts/ember_replay_verifier_first.py`). Para confirmación: ≥5 semillas y n≥60 → 2–4 h en hardware con modelo; hoy `[BLOQUEADO]` en este host (sin pesos).
 
 ### Estado
-`NO VERIFICADA` con evidencia direccional `[ARTEFACTO]`/`[CÁLCULO]`. Diseño de 30 min en `agent-d-ember-30min-experiments.md` (E-D2).
+`NO VERIFICADA` con evidencia direccional `[ARTEFACTO]`/`[CÁLCULO]`. Diseño de 30 min en `agent-d-Track D-30min-experiments.md` (E-D2).
 
 ---
 

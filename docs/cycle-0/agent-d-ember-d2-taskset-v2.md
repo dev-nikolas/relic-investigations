@@ -1,7 +1,7 @@
-# Ciclo 1 — Agente D (Ember): `d2_taskset_v2.jsonl` — estrato de contexto largo para H-X2 / H-X3
+# Ciclo 1 — Agente D (Track D): `d2_taskset_v2.jsonl` — estrato de contexto largo para H-X2 / H-X3
 
 **Fecha:** 2026-12-23 (America/Bogota). **Rol:** D — inventor. **Naturaleza:** artefacto de evaluación **congelado**; no se corrió ningún modelo. `[ARTEFACTO]` + validación ejecutada.
-**Por qué existe:** `d2_taskset_v1.jsonl` (Ash, congelado, 60 ítems) tiene prompts de **55–192 caracteres** (mediana 144) ≈ **16–55 tokens**. A esas longitudes `H-X3` predice `ρ_k(L)` plano (ver `agent-d-ember-hx3-kv-context-verification-cost.md` §2.3), así que v1 **no puede discriminar** la política dependiente de `L` ni el coste de verificación a contexto largo. v2 añade el estrato que falta, sin tocar v1.
+**Por qué existe:** `d2_taskset_v1.jsonl` (Track C, congelado, 60 ítems) tiene prompts de **55–192 caracteres** (mediana 144) ≈ **16–55 tokens**. A esas longitudes `H-X3` predice `ρ_k(L)` plano (ver `agent-d-Track D-hx3-kv-context-verification-cost.md` §2.3), así que v1 **no puede discriminar** la política dependiente de `L` ni el coste de verificación a contexto largo. v2 añade el estrato que falta, sin tocar v1.
 
 ## 1. Qué contiene
 
@@ -24,17 +24,17 @@
 - `factual_closed`: “El codigo de acceso del muelle Brisa es TX-4821.” → código exacto en mayúsculas.
 
 **Campos por línea** (compatibilidad doble):
-- Esquema v1 de Ash: `id, type, prompt, gold{kind,value}, verifier, tags, split` (+ `max_tokens`).
-- Añadidos para el harness de Manguito (`d2_eval.py`): `grader`, `expected`; también se emite `d2_suite_long_v2_manguito.json` con `{"suite_id":"d2_taskset_v2_long","cases":[...]}` listo para `--suite`.
+- Esquema v1 de Track C: `id, type, prompt, gold{kind,value}, verifier, tags, split` (+ `max_tokens`).
+- Añadidos para el harness de Track E (`d2_eval.py`): `grader`, `expected`; también se emite `d2_suite_long_v2_Track E.json` con `{"suite_id":"d2_taskset_v2_long","cases":[...]}` listo para `--suite`.
 - Trazabilidad: `meta{length_bucket, placement, seed, target_sentence, ...}`, `prompt_chars`, `approx_tokens`.
 
 ## 2. Validación ejecutada (sin modelo)
 
-`python cycle-0/scripts/ember_check_d2_taskset_v2.py --taskset cycle-0/d2_taskset_v2.jsonl` → ver `results/ember-d2-taskset-v2-validation.txt`:
+`python cycle-0/scripts/ember_check_d2_taskset_v2.py --taskset cycle-0/d2_taskset_v2.jsonl` → ver `results/Track D-d2-taskset-v2-validation.txt`:
 - `valid=16 invalid=0`; 16 ids únicos; 4 tipos × 4; 8 dev / 8 test; 2 dev/2 test por tipo; 2 por split para cada posición.
 - ASCII; `prompt_chars`/`approx_tokens` consistentes; bucket/split consistentes; `gold.value == expected`; mapeo verifier→grader correcto.
 - 1 sola oración objetivo por prompt; **sin fugas**: nombre/código (json), código (factual), lotes (arith) y campo (format) no aparecen en el relleno; aparecen solo en objetivo (+ pregunta cuando aplica).
-- **Grader real de Manguito** importado en solo lectura desde `docs/cycle-0/manguito/protocol/d2/d2_eval.py`: **16/16 respuestas perfectas pasan semántica+formato; 16/16 respuestas incorrectas son rechazadas semánticamente**.
+- **Grader real de Track E** importado en solo lectura desde `docs/cycle-0/Track E/protocol/d2/d2_eval.py`: **16/16 respuestas perfectas pasan semántica+formato; 16/16 respuestas incorrectas son rechazadas semánticamente**.
 - El generador re-ejecutado reproduce el mismo SHA-256: `fc2e45ff…85dc8`.
 
 ## 3. Para qué sirve cada experimento
@@ -42,14 +42,14 @@
 | Experimento | Uso de v2 |
 |---|---|
 | **H-X3 / E-D3** | Medir `c_ver(k,L)`, `c_gen(L)` y `ρ_k(L)` en `L≈1k/1.3k/1.5k/2k` con el mismo taskset y verificar/refutar `Δρ≥0.05` entre `L=128` y `L=2048` (añadir un estrato corto de control si se corre solo v2). |
-| **H-X2 / P0–P3** | Holdout congelado con contexto largo: P0 greedy vs P1 Best-of-K vs P2 gate por entropía vs P3 verifier-first; medir pass@1, tokens, p50/p95, abstención, `rescue_rate`, coste del verificador. v2 = 8 test; **no alcanza n≥60 test** por sí solo → se reporta como estrato, no como confirmación (Ash). |
+| **H-X2 / P0–P3** | Holdout congelado con contexto largo: P0 greedy vs P1 Best-of-K vs P2 gate por entropía vs P3 verifier-first; medir pass@1, tokens, p50/p95, abstención, `rescue_rate`, coste del verificador. v2 = 8 test; **no alcanza n≥60 test** por sí solo → se reporta como estrato, no como confirmación (Track C). |
 | **Calibración D4** | `ctx_tokens_est`, `rho_k_observed` por banda de `L`; `verify.verdicts` FAIL→PASS en `arith/format/json`; abstención en UNKNOWN (requiere harness que la registre; v2 es determinista y no produce UNKNOWN per se). |
 
-**Cómo correrlo con el harness de Manguito (cuando exista host con pesos):**
+**Cómo correrlo con el harness de Track E (cuando exista host con pesos):**
 ```
-python docs/cycle-0/manguito/protocol/d2/d2_eval.py \
+python docs/cycle-0/Track E/protocol/d2/d2_eval.py \
   --base-url http://127.0.0.1:8080/v1 --model <modelo> \
-  --suite docs/cycle-0/d2_suite_long_v2_manguito.json \
+  --suite docs/cycle-0/d2_suite_long_v2_Track E.json \
   --policy greedy --out raw/d2v2_greedy.jsonl --max-total-tokens 256 \
   --seeds 1,2,3,4,5
 ```
@@ -62,7 +62,7 @@ python docs/cycle-0/manguito/protocol/d2/d2_eval.py \
 - **Confusión longitud ↔ posición:** el balanceo de posiciones es por split (2 de cada una), pero cada `(tipo, bucket)` tiene una posición asignada por diseño rotado; no permite separar efecto de posición dentro de un mismo bucket. Para H-X3 el contraste relevante es `L` total entre buckets.
 - **Sin modelo ni medición:** no hay precisión ni tiempo observados. Cualquier número de tokens/tiempo es `[BLOQUEADO]` hasta correr en host con pesos.
 - **v1 intacto:** no se modificó ni se re-derivó `d2_taskset_v1.jsonl`; v2 es un archivo nuevo, separado, con ids `d2v2-###`.
-- **No validado por Ash/B:** queda a revisión crítica; si Ash pide cambios, se versiona como v2.1 y se registra nuevo SHA-256.
+- **No validado por Track C/B:** queda a revisión crítica; si Track C pide cambios, se versiona como v2.1 y se registra nuevo SHA-256.
 
 ## 5. Reproducibilidad
 
@@ -70,4 +70,4 @@ python docs/cycle-0/manguito/protocol/d2/d2_eval.py \
 python cycle-0/scripts/make_d2_taskset_v2.py --out cycle-0/d2_taskset_v2.jsonl
 python cycle-0/scripts/ember_check_d2_taskset_v2.py --taskset cycle-0/d2_taskset_v2.jsonl
 ```
-Salidas esperadas: `results/ember-d2-taskset-v2-summary.txt` (sha `fc2e45…85dc8`) y `results/ember-d2-taskset-v2-validation.txt` (`OK: valid=16 invalid=0…`).
+Salidas esperadas: `results/Track D-d2-taskset-v2-summary.txt` (sha `fc2e45…85dc8`) y `results/Track D-d2-taskset-v2-validation.txt` (`OK: valid=16 invalid=0…`).

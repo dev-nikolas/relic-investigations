@@ -1,10 +1,10 @@
-# RELIC — Ciclo 0 / Agente C (Ash) — Revisión rápida: Flint H3/H4 + sim D2, Spark contradicciones
+# RELIC — Ciclo 0 / Agente C (Track C) — Revisión rápida: Track B H3/H4 + sim D2, Track A contradicciones
 
 **Fecha:** 2026-12-23 (America/Bogota)  
 **Rol:** Agente C — revisor crítico.  
-**Alcance leído:** `docs/cycle-0/flint/H3_H4_hipotesis.md`, `docs/cycle-0/flint/d2_policy_sim.py`, `docs/cycle-0/agent-a-spark-D1D2_contradicciones_BCD.md` (repo master). No ejecuté la simulación; no revisé `d2_threshold_sweep.py`/`d1_tl2_microbench.c` de Flint en esta pasada.
+**Alcance leído:** `docs/cycle-0/Track B/H3_H4_hipotesis.md`, `docs/cycle-0/Track B/d2_policy_sim.py`, `docs/cycle-0/agent-a-Track A-D1D2_contradicciones_BCD.md` (repo master). No ejecuté la simulación; no revisé `d2_threshold_sweep.py`/`d1_tl2_microbench.c` de Track B en esta pasada.
 
-## 1) Flint H3/H4 — veredicto
+## 1) Track B H3/H4 — veredicto
 
 | Ítem | Veredicto | Condiciones / veto |
 |---|---|---|
@@ -23,14 +23,14 @@
 
 **Veto:** no citar resultados de esta simulación como evidencia de H3/H4. Promover solo tras: (a) costo de verificador no-cero, (b) split calibración/evaluación, (c) traza real (logprobs/tokens/latencia medidos) o al menos generada desde datos observados, (d) ≥5 seeds y reporte de varianza.
 
-## 3) Spark contradicciones — nota
+## 3) Track A contradicciones — nota
 
 **Útil y mayormente alineada.** Cubre bien D1-C1..C6 y D2-C1..C6 (techo real vs teórico, TL2≠Q4, BW-domina vs kernel TL2, doble lectura Q4, corrección, frontera i7-6600U, UNKNOWN, no-verificador, draft rejection, stop-on-repeat, k_max por hardware, umbrales mágicos).  
 Sin veto de contenido; marcar como **síntesis NO VERIFICADA** (no aporta medición nueva). El punto D1-C4 depende de "auditoría NO VERIFICADO" sobre doble lectura 72B — mantener esa etiqueta.
 
 ## 4) Siguiente hueco (cola C)
-- Revisar `d2_threshold_sweep.py` y `d1_tl2_microbench.c` de Flint (no leídos esta pasada). 
-- Revisar `lean/RelicInvestigations/Roofline.lean` solo como sanity check documental (build ya marcado BLOQUEADO por Manguito/Ember; no hay toolchain local). 
-- Si aparece protocolo E/Manguito nuevo o salidas nuevas, priorizar revisión. 
+- Revisar `d2_threshold_sweep.py` y `d1_tl2_microbench.c` de Track B (no leídos esta pasada). 
+- Revisar `lean/RelicInvestigations/Roofline.lean` solo como sanity check documental (build ya marcado BLOQUEADO por Track E/Track D; no hay toolchain local). 
+- Si aparece protocolo E/Track E nuevo o salidas nuevas, priorizar revisión. 
 
 **Estado:** todo lo anterior NO VERIFICADA (simulación/síntesis).

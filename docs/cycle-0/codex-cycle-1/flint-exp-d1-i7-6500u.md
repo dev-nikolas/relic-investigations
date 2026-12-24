@@ -1,6 +1,6 @@
 # Experimento de un ciclo — D1 en i7-6500U
 
-**Decisión:** ejecutar el microbenchmark C99 aislado de `docs/cycle-0/flint/d1_tl2_microbench.c` en el i7-6500U real. Es el experimento más barato que puede desbloquear evidencia local de D1; no requiere OpenAI ni datos del modelo.
+**Decisión:** ejecutar el microbenchmark C99 aislado de `docs/cycle-0/Track B/d1_tl2_microbench.c` en el i7-6500U real. Es el experimento más barato que puede desbloquear evidencia local de D1; no requiere external provider ni datos del modelo.
 
 ## Pregunta y alcance
 
@@ -10,7 +10,7 @@ Esto valida únicamente el diagnóstico de techo de tráfico (`memcpy` vs dot vs
 
 ## Protocolo reproducible
 
-Desde `docs/cycle-0/flint` en una copia experimental:
+Desde `docs/cycle-0/Track B` en una copia experimental:
 
 ```powershell
 # Solo si clang no existe; registrar la versión instalada.

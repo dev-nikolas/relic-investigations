@@ -1,7 +1,7 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — D1 matriz de experimentos (BW / acumulación / caché-LUT / descompresión)
+# RELIC — Agente A (Track A) / Ciclo 1 — D1 matriz de experimentos (BW / acumulación / caché-LUT / descompresión)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A)  
+**Autor:** Track A (Agente A)  
 **Estado:** entrega incremental (ítem 2). Depende del techo roofline del ítem 1. NO ejecutado (protocolo).  
 **Objetivo:** falsar el limitante causal real de TL2/Q4 en CPU (decode/matvec), no solo confirmarlo.
 

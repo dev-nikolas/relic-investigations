@@ -1,7 +1,7 @@
 # Ficha EXP D1 — i5-9400F (8 GiB, sin GPU)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Base:** `docs/cycle-0/manguito/PLAN_MVP_I5_9400F_8GIB.md` (Manguito, 2026-12-23) + `CHECKLIST_EJECUTABLE.md`.  
+**Base:** `docs/cycle-0/Track E/PLAN_MVP_I5_9400F_8GIB.md` (Track E, 2026-12-23) + `CHECKLIST_EJECUTABLE.md`.  
 **Estado:** ficha de ejecución. **NO VERIFICADA** (no se ejecutó en i5-9400F en esta entrega; no hay mediciones).
 
 ## Objetivo
@@ -16,8 +16,8 @@ Medir en host i5-9400F real (6C/6T físicos, AVX2/FMA, 8 GiB, sin GPU) el techo 
 
 ### Etapa 0 — huella y snapshot
 ```bash
-export LAB="$HOME/manguito_mvp"
-export EXP="/tmp/manguito_relic_i5"
+export LAB="$HOME/Track E_mvp"
+export EXP="/tmp/Track E_relic_i5"
 export RUN="i5_9400f_$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$EXP" "$LAB/raw/runs/$RUN/env"
 uptime > "$LAB/raw/runs/$RUN/env/load.txt"

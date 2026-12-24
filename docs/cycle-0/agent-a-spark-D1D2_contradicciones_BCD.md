@@ -1,9 +1,9 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — Contradicciones y tensiones (A vs B/C/D)
+# RELIC — Agente A (Track A) / Ciclo 1 — Contradicciones y tensiones (A vs B/C/D)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A)  
+**Autor:** Track A (Agente A)  
 **Estado:** entrega incremental (ítem 4). Revisión cruzada de salidas existentes.  
-**Insumos leídos:** B (Flint) `docs/cycle-0/agent-b-flint-formulation.md` (GitHub raw, leído hoy); C (Ash) `deliverables/RELIC_ciclo0_agenteC_ash_revision_critica_v2.md` (workspace Ash); D (Ember) `RELIC_AgenteD_Propuestas_D1_D2.md` (workspace Ember); A ciclo 0 propio. **No se encontró salida de Flint en workspaces locales**; se usó la versión en repo citada por Ash.
+**Insumos leídos:** B (Track B) `docs/cycle-0/agent-b-Track B-formulation.md` (GitHub raw, leído hoy); C (Track C) `deliverables/RELIC_ciclo0_agenteC_ash_revision_critica_v2.md` (workspace Track C); D (Track D) `RELIC_AgenteD_Propuestas_D1_D2.md` (workspace Track D); A ciclo 0 propio. **No se encontró salida de Track B en workspaces locales**; se usó la versión en repo citada por Track C.
 
 ## D1 — Contradicciones / tensiones
 

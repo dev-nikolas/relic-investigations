@@ -1,6 +1,6 @@
 # Checklist ejecutable — D1 (cuello TL2/Q4 en CPU) y D2 (presupuesto adaptativo)
 
-**Para:** MausBot (líder) y quien ejecute en hardware real. **Autor:** Manguito (Agente E). **Fecha:** 2026-12-23.
+**Para:** MausBot (líder) y quien ejecute en hardware real. **Autor:** Track E (Agente E). **Fecha:** 2026-12-23.
 **Regla:** cada casilla se marca solo con evidencia cruda guardada y hash. Lo no ejecutado queda `[ ]` con motivo `BLOQUEADO` / `NO VERIFICADO`. No se modifica RELIC-project, Antigravity/Teamwork, RELIC Zero ni `frozen_suite_v1.json`.
 
 Leyenda de estado: `[x]` hecho en el piloto (con salvedad indicada), `[ ]` pendiente, `[B]` bloqueado por algo faltante.
@@ -11,7 +11,7 @@ Variables (WSL/Linux; en Windows nativo usar rutas equivalentes):
 ```bash
 export WS="/mnt/c/Users/Nicolas Pachon/.openmausbot/task-workspaces/e31efc63-42b8-4a4a-90df-3060fe1e6df0/47d1a719-a804-4d97-8bee-9a4ed7168c4d"
 export SRC="/mnt/c/Users/Nicolas Pachon/Desktop/Proyectos/RELIC-project"
-export EXP="/tmp/manguito_relic"
+export EXP="/tmp/Track E_relic"
 export RUN="run_$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$WS/raw/runs/$RUN/env"
 ```
@@ -36,12 +36,12 @@ mkdir -p "$WS/raw/runs/$RUN/env"
   python3 "$WS/protocol/scripts/02_build_snapshot.py" "$EXP/build_copy" "$EXP/build" "$EXP/logs"
   ```
   Sin `make` en WSL se usa este builder (replica flags de `tools/_build_release_normal.py`; `AVX2` solo en `*_avx2.c`). Con `make` disponible, ejecutar `make all` y las pruebas dentro de `$EXP/build_copy`, nunca en `$SRC`. Guardar `gcc --version` y hashes de binarios (`sha256sum "$EXP/build/"* > raw/runs/$RUN/env/binaries.sha256`).
-- [ ] **0.5 Comprobar que el repo fuente no tiene nada atribuible a Manguito**:
+- [ ] **0.5 Comprobar que el repo fuente no tiene nada atribuible a Track E**:
   ```bash
   GIT_OPTIONAL_LOCKS=0 git -C "$SRC" status --porcelain   # anotar salida; NO revertir cambios ajenos
   GIT_OPTIONAL_LOCKS=0 git -C "$SRC" rev-parse HEAD        # 3f3440e1...
   ```
-  **Piloto:** snapshot/build OK; al tomar el snapshot (20:37:48Z) el árbol estaba limpio. En la verificación de cierre (21:10Z) aparecieron 8 archivos modificados y 1 PDF sin seguimiento con mtime 20:38:52Z–21:04:33Z, **ajenos a Manguito** (probable trabajo concurrente de Antigravity/Teamwork; lista completa en `ENVIRONMENT_FINGERPRINT.md`); `HEAD` sigue en `3f3440e`, un solo worktree. No se tocaron ni revirtieron. El snapshot es `git archive` del commit, por lo que no incluye cambios de working tree.
+  **Piloto:** snapshot/build OK; al tomar el snapshot (20:37:48Z) el árbol estaba limpio. En la verificación de cierre (21:10Z) aparecieron 8 archivos modificados y 1 PDF sin seguimiento con mtime 20:38:52Z–21:04:33Z, **ajenos a Track E** (probable trabajo concurrente de Antigravity/Teamwork; lista completa en `ENVIRONMENT_FINGERPRINT.md`); `HEAD` sigue en `3f3440e`, un solo worktree. No se tocaron ni revirtieron. El snapshot es `git archive` del commit, por lo que no incluye cambios de working tree.
 
 ---
 
@@ -110,7 +110,7 @@ D1 se declara **VERIFICADA** solo si: gate de corrección PASS; hay número end-
 ## 2. D2 — Presupuesto adaptativo de razonamiento (arnés listo; ejecución real BLOQUEADA)
 
 ### 2.1 Prerrequisitos
-- [ ] Servidor local OpenAI-compatible con modelo real (RELIC server o `llama-server`), mismo modelo/cuantización/hilos para todas las políticas; registrar URL, versión y `sha256` de pesos. `[B]`
+- [ ] Servidor local external provider-compatible con modelo real (RELIC server o `llama-server`), mismo modelo/cuantización/hilos para todas las políticas; registrar URL, versión y `sha256` de pesos. `[B]`
 - [ ] **Dev set sellado** por el líder (≥20–40 casos del esquema de la suite, con ground truth) y **test set sellado** distinto. Publicar hashes antes de ejecutar. No calibrar con `frozen_suite_v1` (su regla lo prohíbe) ni reutilizar la suite humo como test científico.
 - [ ] **Arena para `python_exec`**: contenedor/VM desechable sin red, usuario sin privilegios, timeout 5 s, cuota de memoria. Sin arena, esas 20 tareas se reportan como **no evaluadas** y no se cuentan como acierto ni fallo. `[B]`
 - [ ] Confirmar que `frozen_suite_v1.json` conserva su hash: `sha256 = f264289c70ac97934b1f278ea161289aad8057c4c96e7597b5baa0f1b6f2397f`.
@@ -166,7 +166,7 @@ python "$WS/protocol/scripts/summarize.py" d2 "$OUT"/d2_*.jsonl \
 
 ## 3. Cierre de campaña
 
-- [ ] Comprobar de nuevo que no haya cambios atribuibles a Manguito en `$SRC` ni worktrees nuevos (`git status --porcelain`, `git worktree list`). Si hay cambios de otros agentes, **documentarlos sin revertirlos**; registrar también que RELIC Zero no se tocó.
+- [ ] Comprobar de nuevo que no haya cambios atribuibles a Track E en `$SRC` ni worktrees nuevos (`git status --porcelain`, `git worktree list`). Si hay cambios de otros agentes, **documentarlos sin revertirlos**; registrar también que RELIC Zero no se tocó.
 - [ ] Generar hashes de todo lo nuevo: `sha256sum raw/runs/$RUN/**/* protocol/**/* > raw/runs/$RUN/MANIFEST_SHA256.txt` (y anotarlos en `raw/README.md`).
 - [ ] Copiar `failures.jsonl` del run y cualquier anomalía (caídas, timeouts, warnings de compilación, throttling térmico).
 - [ ] Entregar a MausBot: ruta del resumen, tabla de decisión H1/H2, lista de `NO VERIFICADO` con faltantes exactos, y qué se ejecutó realmente vs qué es piloto/simulado.

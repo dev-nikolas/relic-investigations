@@ -1,4 +1,4 @@
-# Agente D (Ember) — 6 propuestas para D1 y D2
+# Agente D (Track D) — 6 propuestas para D1 y D2
 
 **Estado:** hipótesis de trabajo, no implementadas ni medidas. Lectura read-only de RELIC en `3f3440e`.
 **Etiquetas:** `[LEÍDO]` = verificado en código de este commit; `[AUDITORÍA]`/`[README]` = dato del informe o README del repo, **NO VERIFICADO** por mí en hardware; `[BLOQUEADO]` = no comprobable con lo disponible.

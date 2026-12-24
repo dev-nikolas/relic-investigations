@@ -19,7 +19,7 @@ clang --version | Tee-Object -FilePath results_d1\toolchain_clang.txt
 
 ## 2) Build (gcc/clang, copia/paste)
 ```powershell
-cd relic_lab\flint
+cd relic_lab\Track B
 mkdir results_d1 -Force | Out-Null
 gcc -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_gcc.exe d1_tl2_microbench.c -lm
 clang -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_clang.exe d1_tl2_microbench.c -lm

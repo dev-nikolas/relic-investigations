@@ -1,6 +1,6 @@
-# Repro bundle — Flint (D1/D2/H3/H4)
+# Repro bundle — Track B (D1/D2/H3/H4)
 
-Paquete mínimo para reproducir/inspeccionar las entregas de Flint (Agente B).  
+Paquete mínimo para reproducir/inspeccionar las entregas de Track B (Agente B).  
 Estado global: **sintético / NO validado en HW objetivo**.
 
 ## Archivos mínimos
@@ -16,7 +16,7 @@ Docs / preregistro:
 - `REPRODUCE.md` — comandos de reproducción.
 - `D1_build_run.md` — compilación gcc/clang/MSVC para D1.
 - `RUN_ON_i5-9400F.md` — qué falta para correr en i5-9400F (comandos concretos).
-- `NOTAS_ASH_MANGUITO_INTEGRADAS.md` — coste verificador / split cal-eval / schema integrados.
+- `NOTAS_ASH_Track E_INTEGRADAS.md` — coste verificador / split cal-eval / schema integrados.
 - `experiment_ficha_template.yaml` / `experiment_ficha_format.md` — formato de ficha.
 - `H3_H4_hipotesis.md` — hipótesis H3/H4.
 - `EXP-20261223-H3-budget-by-regime.yaml` / `EXP-20261223-H4-verify-before-escalate.yaml`.

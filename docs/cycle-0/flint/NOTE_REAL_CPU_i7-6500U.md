@@ -5,7 +5,7 @@ CPU local (real): Intel Core i7-6500U @ 2.50GHz (2C/4T, L3 4MB), 32GB RAM, Windo
 
 ## Qué se corrió (real en esta CPU)
 - `d2_policy_sim.py --seed 42 --n 2000 --policy all --verification-cost-tokens 20` (D2/H4, sintético).
-- Artefactos: `docs/cycle-0/flint/results_h4_real_i7-6500U/` (`summary_seed42_v20.csv`, `decisions_seed42_v20.csv`, `run_seed42_v20.txt`, `RUN_ENV.md`).
+- Artefactos: `docs/cycle-0/Track B/results_h4_real_i7-6500U/` (`summary_seed42_v20.csv`, `decisions_seed42_v20.csv`, `run_seed42_v20.txt`, `RUN_ENV.md`).
 
 ## Comparación vs resultados previos (seed 42, vcost=20)
 Comparado contra `results_h4/h4_all_seed42_v20_summary.csv` (mismo seed/config):
@@ -27,7 +27,7 @@ Comparado contra `results_h4/h4_all_seed42_v20_summary.csv` (mismo seed/config):
    ```powershell
    clang --version   # o gcc --version / cl
    ```
-2. Compilar y correr 3 corridas (desde `relic_lab/flint/`):
+2. Compilar y correr 3 corridas (desde `relic_lab/Track B/`):
    ```powershell
    mkdir results_d1_real_i7-6500U -Force | Out-Null
    clang -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_clang.exe d1_tl2_microbench.c -lm

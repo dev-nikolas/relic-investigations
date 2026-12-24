@@ -1,4 +1,4 @@
-# Huella de entorno — Manguito (Agente E), 2026-12-23 (America/Bogota)
+# Huella de entorno — Track E (Agente E), 2026-12-23 (America/Bogota)
 
 ## Host donde se ejecutó el piloto (NO es hardware objetivo)
 
@@ -24,8 +24,8 @@
 
 - Repo fuente: `C:\Users\Nicolas Pachon\Desktop\Proyectos\RELIC-project`
 - Rama: `main`; HEAD y commit del snapshot: `3f3440e1fc89cafe53acd34ef51c80869e887c03` ("feat: implement LM head shortlist support and add CPU capability verification docs", 2026-12-23 13:18:36 -0500)
-- Árbol: `02cbf9208f7f034706d4e7d74c006522b84ee6cc`; un solo worktree (el principal); no se creó ninguno. `git status --porcelain` estaba vacío cuando se tomó el snapshot (20:37:48Z). **Aviso de cierre (21:10Z):** al volver a comprobar el checkout, el árbol de trabajo mostraba 8 archivos modificados y 1 PDF sin seguimiento, con mtime 20:38:52Z–21:04:33Z, posteriores al snapshot y **ajenos a Manguito** (probable trabajo concurrente de Antigravity/Teamwork): `.github/workflows/ci_quality_gate.yml`, `Makefile`, `include/relic_fabric.h`, `src/model/load/gguf_mmap_internal.h`, `src/model/load/gguf_mmap_loader.c`, `src/model/load/gguf_mmap_loader.h`, `tests/unit/model/test_gguf_parse_dense.c`, `tools/build_win.ps1` y `docs/RELIC_Industrial_Military_Audit_2026.pdf`. `HEAD` sigue en `3f3440e`; no se revirtió, editó ni borró nada de eso. El snapshot se generó con `git archive` del commit, así que contiene el árbol comprometido y no esos cambios sin commitear; la copia de compilación salió del snapshot, no del working tree.
-- Snapshot: `git archive` → `snapshot_manifest/snapshot.tar` (11,786,240 B), `sha256=ccac4b41a1f4485a36b7d1df987489ce1f7b5ac8734e75e1d1170c6666a5756f`, 549 archivos, 11,306,585 B extraídos; copia de trabajo en `/tmp/manguito_relic/build_copy` (WSL) para compilar; snapshot sellado `a-w`.
+- Árbol: `02cbf9208f7f034706d4e7d74c006522b84ee6cc`; un solo worktree (el principal); no se creó ninguno. `git status --porcelain` estaba vacío cuando se tomó el snapshot (20:37:48Z). **Aviso de cierre (21:10Z):** al volver a comprobar el checkout, el árbol de trabajo mostraba 8 archivos modificados y 1 PDF sin seguimiento, con mtime 20:38:52Z–21:04:33Z, posteriores al snapshot y **ajenos a Track E** (probable trabajo concurrente de Antigravity/Teamwork): `.github/workflows/ci_quality_gate.yml`, `Makefile`, `include/relic_fabric.h`, `src/model/load/gguf_mmap_internal.h`, `src/model/load/gguf_mmap_loader.c`, `src/model/load/gguf_mmap_loader.h`, `tests/unit/model/test_gguf_parse_dense.c`, `tools/build_win.ps1` y `docs/RELIC_Industrial_Military_Audit_2026.pdf`. `HEAD` sigue en `3f3440e`; no se revirtió, editó ni borró nada de eso. El snapshot se generó con `git archive` del commit, así que contiene el árbol comprometido y no esos cambios sin commitear; la copia de compilación salió del snapshot, no del working tree.
+- Snapshot: `git archive` → `snapshot_manifest/snapshot.tar` (11,786,240 B), `sha256=ccac4b41a1f4485a36b7d1df987489ce1f7b5ac8734e75e1d1170c6666a5756f`, 549 archivos, 11,306,585 B extraídos; copia de trabajo en `/tmp/Track E_relic/build_copy` (WSL) para compilar; snapshot sellado `a-w`.
 - Pesos reales `.relic` en `RELIC-project/models/`: **ausentes**; solo `metadata.json`/`settings.json` y `models/relic/golden_parity.bin` (0.61 MB). `models/qwen-*` no contienen pesos.
 - Binarios preexistentes en el repo (`build/release_normal/`): no se usaron como evidencia; se recompiló desde el snapshot.
 
@@ -39,7 +39,7 @@
 ## Repo público del laboratorio
 
 - `https://github.com/dev-nikolas/relic-investigations`, clonado en `external/relic-investigations` (solo lectura), commit `f8aa489` (2026-12-23 15:45:32 -0500).
-- Documentos revisados para la revisión de reproducibilidad: `docs/cycle-0/agent-b-flint-formulation.md`, `docs/cycle-0/agent-c-ash-critical-review.md`, `docs/cycle-0/board.md`.
+- Documentos revisados para la revisión de reproducibilidad: `docs/cycle-0/agent-b-Track B-formulation.md`, `docs/cycle-0/agent-c-Track C-critical-review.md`, `docs/cycle-0/board.md`.
 
 ## Observaciones de ruido
 

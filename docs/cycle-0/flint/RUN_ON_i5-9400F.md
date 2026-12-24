@@ -23,7 +23,7 @@ Guardar salida en `results_d1/hw_info.txt`. Confirmar que **no** se asume AVX-51
 ## 2) Compilar D1 (gcc/clang)
 
 ```sh
-cd relic_lab/flint
+cd relic_lab/Track B
 gcc --version
 gcc -std=c99 -O2 -Wall -Wextra -pedantic -march=native -o d1_bench d1_tl2_microbench.c -lm
 # opcional comparar:

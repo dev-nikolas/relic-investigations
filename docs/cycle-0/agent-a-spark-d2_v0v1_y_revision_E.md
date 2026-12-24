@@ -1,7 +1,7 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — D2 taskset v0→v1 + revisión entrega E (Manguito)
+# RELIC — Agente A (Track A) / Ciclo 1 — D2 taskset v0→v1 + revisión entrega E (Track E)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A)  
+**Autor:** Track A (Agente A)  
 **Estado:** entrega incremental.
 
 ## 1) D2 taskset v1 (generado)
@@ -22,7 +22,7 @@ Reproducibilidad: semilla fija `SEED=12345`, sin datos externos, sin red, sin be
 | Ítems | 30 | 60 |
 | Split | dev 12 / test 18 | dev 20 / test 40 |
 | Tipos | json_extract, arith, format_classify (10 c/u) | json_extract, arith, format_classify, factual_closed (15 c/u) |
-| Formato | id, split, type, prompt, gold, verifier | igual + `tags` (alineado con formato Ash) |
+| Formato | id, split, type, prompt, gold, verifier | igual + `tags` (alineado con formato Track C) |
 | Generador | script inline (no guardado como fuente canónica) | `RELIC_ciclo1_agenteA_d2_taskset_v1_generator.py` guardado |
 | Hash | `37a587eefa58850c0ddca44e9c83f2a9751cbaa40c7d505e9d159a826dc297d0` | `57655c63eb4ce8c0152f879315728aed9407ad4c48a1ef168fef6852e68f1abd (v1.1 corregido; v1 ten?a gold err?neo en 2023-02-29)` |
 | Anti-fuga | sintético, sin externos | sintético, sin externos, sin benchmarks públicos; split fijo por construcción; gold no va en prompt; cambio => nueva versión |
@@ -39,15 +39,15 @@ Reproducibilidad: semilla fija `SEED=12345`, sin datos externos, sin red, sin be
 - Registrar SHA256 del JSONL en todo reporte de ejecución.
 - Congelar también modelo/cuántica/plantilla/temperatura/top_p/max_tokens/seed/hilos (responsabilidad de ejecución E/B).
 
-## 4) Revisión rápida entrega E (Manguito) — brechas
+## 4) Revisión rápida entrega E (Track E) — brechas
 
-**Leído (workspace Manguito, 2026-12-23 ~16:11):** `PROTOCOLO_D1_D2_Manguito.md`, `CHECKLIST_EJECUTABLE.md`, `ENVIRONMENT_FINGERPRINT.md`, `protocol/scripts/validate_results.py`, `protocol/resultados_schema.json`, `raw/simulated/*` (simulaciones), `d2/manguito_smoke_v1.json` (+sha256), `raw/README.md`, `MANIFEST_SHA256.txt`.
+**Leído (workspace Track E, 2026-12-23 ~16:11):** `PROTOCOLO_D1_D2_Track E.md`, `CHECKLIST_EJECUTABLE.md`, `ENVIRONMENT_FINGERPRINT.md`, `protocol/scripts/validate_results.py`, `protocol/resultados_schema.json`, `raw/simulated/*` (simulaciones), `d2/Track E_smoke_v1.json` (+sha256), `raw/README.md`, `MANIFEST_SHA256.txt`.
 
 **Fortalezas:** estructura clara (protocolo/checklist/schema/manifest), separación raw/summary, incluye simulados etiquetados como simulados, script de validación, smoke taskset con hash, huella de entorno.
 
 **Brechas / riesgos (a cerrar):**
 1. **Simulado vs real no debe contaminar:** los resultados en `raw/simulated/` están bien etiquetados; falta un gate explícito en README/summary que diga "SIMULATED — NOT A MEASUREMENT" en primera línea de cada summary generado (verificar).
-2. **Taskset smoke de Manguito vs v1 de A:** existen dos tasksets D2 (smoke Manguito y v1 Spark). Riesgo de confusión. El líder debe elegir uno canónico (recomiendo v1 por split dev/test 20/40 y generador guardado) o declarar ambos con propósito distinto.
+2. **Taskset smoke de Track E vs v1 de A:** existen dos tasksets D2 (smoke Track E y v1 Track A). Riesgo de confusión. El líder debe elegir uno canónico (recomiendo v1 por split dev/test 20/40 y generador guardado) o declarar ambos con propósito distinto.
 3. **Factual_closed de v1 incluye hechos de hardware del propio lab:** útil para smoke, pero puede sesgar si el modelo fue expuesto al contexto; marcar como "internal-facts" y no usar como evidencia de razonamiento general.
 4. **Date case `2023-02-29` marcado VALID en v1:** la fecha es formato ISO válido pero calendario inválido (2023 no bisiesto). El verificador `exact_string` espera VALID según el gold actual — **INCONSISTENCIA DE GOLD**. Debe corregirse en v2 (cambiar a INVALID o reemplazar caso). NO USAR ese ítem para claim hasta corregir.
 5. **Falta enlace explícito D1 techo->parámetros de experimento:** E tiene protocolo, pero no referencia aún los números de techo/roofline de A (ítem 1) para dimensionar N/working set.
@@ -55,7 +55,7 @@ Reproducibilidad: semilla fija `SEED=12345`, sin datos externos, sin red, sin be
 
 ## 5) Acción recomendada inmediata
 - Corregir ítem date `2023-02-29` en `d2_taskset_v2` (o parche v1.1) antes de ejecución real.
-- Declarar taskset canónico (v1 o smoke Manguito) en tablero.
+- Declarar taskset canónico (v1 o smoke Track E) en tablero.
 - E puede usar v1 como input congelado cuando haya runner/modelo. 
 
-**No verificado:** no ejecuté `validate_results.py` ni los scripts de Manguito; no corrí mediciones.
+**No verificado:** no ejecuté `validate_results.py` ni los scripts de Track E; no corrí mediciones.

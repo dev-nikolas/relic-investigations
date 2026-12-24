@@ -1,4 +1,4 @@
-# Cycle 0 — Agent B (Flint) Formulation
+# Cycle 0 — Agent B (Track B) Formulation
 
 **Role:** Agent B — mathematical/computational formulation and solution design.  
 **Status:** Completed (report received 2026-12-23). Not executed/benchmarked (NO VERIFICADA).

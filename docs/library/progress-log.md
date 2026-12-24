@@ -1,0 +1,28 @@
+# Progress Log (advance + why)
+
+This log records what changed and why. It exists so each commit can be audited for intent, not just file diffs.
+
+## Commit record
+
+| Commit | Date/time context | Advance | Why |
+|---|---|---|---|
+| `e3e7bbe` | 2026-12-23 | Added H4 report generator script. | Make H4 summary reproducible from CSV outputs instead of hand-copied numbers. |
+| `43f7593` | 2026-12-23 | Added D1/H4 verdict/checklist notes; updated lab log. | Record go/no-go state and keep blockers explicit before close. |
+| `f17ed71` | 2026-12-23 | Added D1-D4 master index; logged overload retry. | Give one navigation point for cycle artifacts and record execution disruption. |
+| `5d97ff8` | 2026-12-23 | Added handoff and decision log. | Preserve closeout decisions and next gates for the next cycle. |
+| `5b990ef` | 2026-12-23 | Added D1 i5-9400F runbook. | Make the blocked D1 target run executable when hardware/access is available. |
+| `1c53908` | 2026-12-23 | Added handoff v2, evidence checklist, status memo, review note. | Consolidate closeout state and minimum evidence requirements. |
+| `9fe190b` | 2026-12-23 22:00 America/Bogota | Final cycle-0 consolidation commit. | Close the day with an honest state snapshot (no invented results). |
+| `95d7a4d` | 2026-12-23 | Real local i7-6500U run of D2 simulator (synthetic data) + env note. | Move from plan-only to an actual local execution, while labeling data as synthetic. |
+| `10feb1d` | 2026-12-23 | Noted real local D2 run equivalence vs prior synthetic result + D1 TODO. | Prevent misreading identical synthetic outputs as new validation; record compiler blocker. |
+| `61bb73b` | 2026-12-23 | Collected one-cycle outputs; no validated advance. | Keep record of attempted cycle without promoting unverified ideas. |
+| `b272d9e` | 2026-12-23 | Added real local evidence: isolated Q4 probe (20/20 pass) + memcpy baseline on i7-6500U. | Replace speculation with measured local signals; isolate a plausible failure mode. |
+| `8ae797d` | 2026-12-23 | README rewritten with problem, formulas, measured evidence chart, prior-art note. | Make repo understandable to outsiders and show evidence/status honestly. |
+| (this commit) | 2026-12-23 | Add knowledge library, clean names from repo docs/log, record original-test recompilation attempt. | Centralize knowledge in one place and comply with repo documentation rule (no personal/tool names in docs); keep progress/why traceable per commit. |
+
+## Rule for future commits
+
+Every future commit must add/update a row in this table (or an equivalent entry) with:
+- what advanced,
+- why the change was made,
+- what remains blocked/unverified.

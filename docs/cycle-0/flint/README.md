@@ -1,4 +1,4 @@
-# Entregables Flint (Agente B) — D1/D2 + H3/H4
+# Entregables Track B (Agente B) — D1/D2 + H3/H4
 
 Estado: entregables incrementales en archivos. **No ejecutado en HW objetivo** (mediciones marcadas NO VERIFICADAS / pendientes). Sin cambios a Antigravity/Teamwork ni a RELIC Zero.
 
@@ -55,6 +55,6 @@ cc -std=c99 -O2 -Wall -Wextra -pedantic -lm -o d1_bench d1_tl2_microbench.c
 
 ## Texto de commit sugerido (para el líder)
 
-`lab(flint): add D1 microbench skeleton, D2 policy sim, experiment template, H3/H4`
+`lab(Track B): add D1 microbench skeleton, D2 policy sim, experiment template, H3/H4`
 
 Cuerpo: artefactos aislados (C99/Python stdlib). Sin cambios a RELIC/Antigravity. Resultados sintéticos/no verificados en HW objetivo; incluyen criterios de rechazo y split cal/eval.

@@ -1,4 +1,4 @@
-# Ciclo 1 — Agente D (Ember): H-X3 — "Verificar no cuesta lo mismo a cualquier contexto: la atención batch relee la KV-cache por cabeza y por posición"
+# Ciclo 1 — Agente D (Track D): H-X3 — "Verificar no cuesta lo mismo a cualquier contexto: la atención batch relee la KV-cache por cabeza y por posición"
 
 **Fecha:** 2026-12-23 (America/Bogota). **Rol:** D — inventor / pensamiento lateral.
 **Base:** RELIC leído en solo lectura @ `3f3440e`; repo `dev-nikolas/relic-investigations` @ `d60a902` (incluye A roofline/matriz, B formulación, C review v2 y `d2_taskset_v1.jsonl`).
@@ -26,7 +26,7 @@ Con tasa de aceptación `r`, `k` drafts, `δ = c_d/c_gen`, `ρ_k = c_ver(k)/c_ge
 
 ---
 
-## 2. Evidencia (escritorio; `scripts/ember_rho_context_model.py`, salida `results/ember-e-d3.txt`)
+## 2. Evidencia (escritorio; `scripts/ember_rho_context_model.py`, salida `results/Track D-e-d3.txt`)
 
 ### 2.1 Bytes de KV cargados por atención en una pasada `[MODELO]`
 
@@ -85,7 +85,7 @@ En el mismo host/modelo/cuantización/versión (registrar los 8 campos del table
 **Entradas (solo lectura):** `RELIC-project/benchmarks/results/dram_bw_and_manifest_baseline.json` (arquitectura 28/1536/12/2/128, 868,257,792 B activos, BW 13.762 GB/s i7-6500U), `wave3_speedup_and_roofline_audit.json` (B1 15.562 / SAM 13.767 / draft 10.164 tok/s i7-6600U), `docs/cycle-0/d2_taskset_v1.jsonl`; código `model_attn_gqa.c`, `model_prefill_attn.c`, `model_prefill_batch.c`, `model_attn.c`, `model_buffers_os.c`; `scripts/ember_rho_context_model.py`.
 
 **Guion:**
-- **0–3 min:** `python cycle-0/scripts/ember_rho_context_model.py > cycle-0/results/ember-e-d3.txt` (ya ejecutado; guarda la tabla).
+- **0–3 min:** `python cycle-0/scripts/ember_rho_context_model.py > cycle-0/results/Track D-e-d3.txt` (ya ejecutado; guarda la tabla).
 - **3–10 min:** verificar contra código los 4 hechos que sostienen el modelo: (a) `attn_prefill_heads_worker` itera `b→h→ti` y lee K/V por cabeza; (b) `relic_attn_decode_gqa_worker` itera `kv_h→ti` y sirve `kv_mul` cabezas; (c) KV int8 + 1 escala float por (capa,pos); (d) `verify_batch_logits` enruta a `prefill_batch_impl` y `can_batch` exige `start_pos+num_tokens≤max_pos`. Anotar discrepancias (si alguna cae, H-X3 se debilita).
 - **10–18 min:** medir en `d2_taskset_v1.jsonl` el rango de longitudes (55–192 chars; mediana 144; ≈16–55 tokens) y comprobar si algún ítem entra en la zona donde `q(L,4)≥0.05` (L≳120): **ninguno** → v1 no discrimina; anotar el estrato largo propuesto para v2.
 - **18–26 min:** con `α∈{0.15,0.30,0.50}` y `δ∈{0.25,0.33,0.40}`, escribir la ventana de `r` que se pierde al pasar `L=128→2048` (`Δr*=r*(2048)−r*(128)`) y la que recuperaría el layout agrupado; marcar qué celdas cruzan el umbral de 0.05.
@@ -93,7 +93,7 @@ En el mismo host/modelo/cuantización/versión (registrar los 8 campos del table
 
 **Métricas:** `bytes_KV_decode(L)`, `bytes_KV_verify(L,B)`, `q(L,B)`, `ρ_k(L;α)`, `r*_k(δ,ρ)`, `Δr*`, `L` de cruce, longitud de prompts v1.
 
-**Pase a vivo (1–2 h, host con pesos; p. ej. i5-9400F o i7-6600U):** mismo modelo/cuantización/versión/hilos; prompts largos sintéticos con `L∈{128, 512, 1024, 2048}` y `B=1` vs `B=4` (k=3); medir `c_gen(L)` (decode tok/s) y `c_ver(k,L)` (ms por pasada de verificación), 5 repeticiones, mediana/p95; calcular `ρ_3(L)`, `r` por `L` (aceptación del draft); probar variante agrupada de atención batch **fuera de RELIC** (o en fork del implementador; Ember no modifica RELIC); calidad = mismos ids en greedy/`deterministic_strict=1` + `max_abs_err` de logits. Coste: ~1–2 h. Reportar siempre los 8 campos: modelo, cuantización, hardware, versión, longitud, batch, hilos, calidad.
+**Pase a vivo (1–2 h, host con pesos; p. ej. i5-9400F o i7-6600U):** mismo modelo/cuantización/versión/hilos; prompts largos sintéticos con `L∈{128, 512, 1024, 2048}` y `B=1` vs `B=4` (k=3); medir `c_gen(L)` (decode tok/s) y `c_ver(k,L)` (ms por pasada de verificación), 5 repeticiones, mediana/p95; calcular `ρ_3(L)`, `r` por `L` (aceptación del draft); probar variante agrupada de atención batch **fuera de RELIC** (o en fork del implementador; Track D no modifica RELIC); calidad = mismos ids en greedy/`deterministic_strict=1` + `max_abs_err` de logits. Coste: ~1–2 h. Reportar siempre los 8 campos: modelo, cuantización, hardware, versión, longitud, batch, hilos, calidad.
 
 **Amenazas a la validez:**
 - `α` es parámetro (no medido); los bytes de KV pueden salir de L3/L2 y no de DRAM. El experimento mide tiempo, no supone α.
@@ -104,12 +104,12 @@ En el mismo host/modelo/cuantización/versión (registrar los 8 campos del table
 
 ## 6. Conexiones con A/B/C/D
 
-- **A (Spark):** su roofline/matriz modela pesos y capas `N×N` Q4 e **ignora KV-cache y atención** (nota 2.1 "se ignoran ... KV"); su H-CACHE/LUT habla de working set de pesos. H-X3 añade el otro working set que crece con `L` (KV int8, 14.2 KiB/token) y muestra que su layout/atención importa para D2. Literatura: el coste de verificación crece con contexto (Leviathan 2211.17192 asume `c` constante por token); aquí la no-constancia viene del kernel.
-- **B (Flint):** su `C = n_gen·c_gen + n_ver·c_ver` trata `c_ver` como constante de la política; H-X3 muestra que `c_ver = c_ver(k, L)` y que el presupuesto adaptativo S2 debe condicionar en `L` (y en `kv` heads del modelo). Su S1 con `mean NLL` no captura este término.
-- **C (Ash):** S1/S8/S9 y veto D2 exigen costes reales, no simulados, por régimen y con paridad; el diseño experimental de E-D3 nace de sus condiciones (mismos 8 campos, calidad definida, dev/test separado, `p95`, sin tuning sobre test). Su advertencia "no conflactar prefill/decode" se extiende: **tampoco conflactar batch-verify con decode-1** (mismo modelo, distinto layout de atención).
+- **A (Track A):** su roofline/matriz modela pesos y capas `N×N` Q4 e **ignora KV-cache y atención** (nota 2.1 "se ignoran ... KV"); su H-CACHE/LUT habla de working set de pesos. H-X3 añade el otro working set que crece con `L` (KV int8, 14.2 KiB/token) y muestra que su layout/atención importa para D2. Literatura: el coste de verificación crece con contexto (Leviathan 2211.17192 asume `c` constante por token); aquí la no-constancia viene del kernel.
+- **B (Track B):** su `C = n_gen·c_gen + n_ver·c_ver` trata `c_ver` como constante de la política; H-X3 muestra que `c_ver = c_ver(k, L)` y que el presupuesto adaptativo S2 debe condicionar en `L` (y en `kv` heads del modelo). Su S1 con `mean NLL` no captura este término.
+- **C (Track C):** S1/S8/S9 y veto D2 exigen costes reales, no simulados, por régimen y con paridad; el diseño experimental de E-D3 nace de sus condiciones (mismos 8 campos, calidad definida, dev/test separado, `p95`, sin tuning sobre test). Su advertencia "no conflactar prefill/decode" se extiende: **tampoco conflactar batch-verify con decode-1** (mismo modelo, distinto layout de atención).
 - **D previo / H-X1, H-X2:** D1-B propone row-split/tiling de pesos Q4_4x4; H-X3 añade el tiling de KV en la atención batch (misma filosofía de reutilización de datos en caché, otra estructura). D2-C/verifier-first: a `L` largo el precio de **cada** candidato extra sube (Best-of-K, retry, spec) mientras el verificador determinista (parseo/sandbox) no crece con `L` → la política verifier-first de H-X2 gana relativamente más a contexto largo; el presupuesto de D2 debe decrecer `k_max` con `L`.
 - **Rutas exactas `[LEÍDO]`:** `src/model/attn/model_attn_gqa.c:22-114` (decode agrupado), `src/model/prefill/model_prefill_attn.c:47-109` (batch head-outer), `src/model/prefill/model_prefill_batch.c:43-56,152-157,196-204`, `src/model/attn/model_attn.c:128-143`, `src/model/buffers/model_buffers_os.c:99-105`, `src/model/forward/model_forward.c:101-111`, `src/model/speculative/model_speculative.c:98`.
 
 ## 7. Estado
 
-**H-X3: NO VERIFICADA** (mecanismo `[LEÍDO]` + cuantificación `[MODELO]`; sin medición). Experimento de 30 min E-D3 definido y ejecutado en su parte de escritorio (`results/ember-e-d3.txt`); pase a vivo **BLOQUEADO** en este host (sin pesos ni binario servidor). Entregable siguiente relacionado: propuesta de telemetría/presupuesto `agent-d-ember-budget-telemetry-proposal.md` (incluye `c_ver_ms`, `c_gen_ms`, `rho_k` y `L` como campos para calibrar H-X3 con datos reales).
+**H-X3: NO VERIFICADA** (mecanismo `[LEÍDO]` + cuantificación `[MODELO]`; sin medición). Experimento de 30 min E-D3 definido y ejecutado en su parte de escritorio (`results/Track D-e-d3.txt`); pase a vivo **BLOQUEADO** en este host (sin pesos ni binario servidor). Entregable siguiente relacionado: propuesta de telemetría/presupuesto `agent-d-Track D-budget-telemetry-proposal.md` (incluye `c_ver_ms`, `c_gen_ms`, `rho_k` y `L` como campos para calibrar H-X3 con datos reales).

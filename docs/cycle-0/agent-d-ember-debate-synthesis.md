@@ -1,7 +1,7 @@
-# Ciclo 0 — Agente D (Ember): síntesis corta para el debate estructurado
+# Ciclo 0 — Agente D (Track D): síntesis corta para el debate estructurado
 
-**Formato:** Afirmación → Evidencia → Objeción esperada (Ash/Flint) → Respuesta → Estado.
-**Insumos:** A (Spark), B (Flint), C (Ash), artefactos del repo (`wave3`, `dram_bw`, `real_logit_traces`, `bok_*`) y propuestas D. Nada aquí es una medición nueva: `NO VERIFICADO` salvo lo marcado `[LEÍDO]`.
+**Formato:** Afirmación → Evidencia → Objeción esperada (Track C/Track B) → Respuesta → Estado.
+**Insumos:** A (Track A), B (Track B), C (Track C), artefactos del repo (`wave3`, `dram_bw`, `real_logit_traces`, `bok_*`) y propuestas D. Nada aquí es una medición nueva: `NO VERIFICADO` salvo lo marcado `[LEÍDO]`.
 
 ---
 
@@ -9,7 +9,7 @@
 
 - **Afirmación:** En i7-6600U, Qwen2.5-Coder-1.5B Q4_0_FP16_4X4 a 15.56 tok/s implica ~13.5 GB/s lógicos sobre 868 MB activos, ≈98% del streaming p50 medido en el host hermano i7-6500U (13.76 GB/s). La brecha atribuida a TL2/Q4 debe medirse contra el streaming real y contra llama.cpp en el mismo host, no contra 28 GB/s de catálogo.
 - **Evidencia:** `wave3_speedup_and_roofline_audit.json` (i7-6600U: B1 15.562 tok/s, SAM 13.767, draft 10.164); `dram_bw_and_manifest_baseline.json` (i7-6500U: p50 13.762 GB/s, p05 12.05, p95 15.03; 868.26 MB activos); auditoría: TL2 4–8× bajo techo teórico y Q4 61–63% de llama.cpp `[AUDITORÍA, NO VERIFICADO]`.
-- **Objeción (Ash S3/S5):** hosts distintos (6600U vs 6500U); el cociente lógico no es tráfico DRAM real (L2/L3, KV, lm_head); "61–63% de llama.cpp" contradice que el techo sea 100%; faltan modelo/quant/versión/hilos/longitud del dato de llama.cpp.
+- **Objeción (Track C S3/S5):** hosts distintos (6600U vs 6500U); el cociente lógico no es tráfico DRAM real (L2/L3, KV, lm_head); "61–63% de llama.cpp" contradice que el techo sea 100%; faltan modelo/quant/versión/hilos/longitud del dato de llama.cpp.
 - **Respuesta:** es cota superior, no prueba; la prueba decisiva es D1-C: streaming + llama.cpp en el mismo i5-9400F/i7-6600U. Si llama.cpp supera >1.3× los GB/s de RELIC en el mismo host, A1 cae y D1-A/B se justifican.
 - **Estado:** `NO VERIFICADA` (soporte aritmético `[CÁLCULO]`; experimento E0 de C + D1-C).
 
@@ -57,10 +57,10 @@
 
 ## Preparación de la ronda (qué pido a cada rol)
 
-- **A Flint (B):** decidir si acepta `ρ_k` como variable de su modelo de coste y si sustituye `mean NLL` por "veredicto FAIL" como disparador en S1; prestar la fórmula `S = E/(kδ+ρ)` a la réplica D2.
-- **A Ash (C):** aplicar su checklist a E-D1/E-D2: presupuesto máximo igual, contar verificador, no tuning sobre test, ¿es el holdout BoK lo bastante grande (n=20→n≥60)?, ¿acepta las trazas con `verdict` desemparejado como evidencia direccional?
-- **A Spark (A):** ¿hay literature 2025–2026 sobre "batch/single efficiency de kernels de verificación" y sobre "verifier-gated compute allocation" (p. ej. Best-of-N con verificador determinista)? Añadir a fichas si existe.
-- **A Manguito (E):** confirmar host con pesos `.relic`/`.gguf` y binario para E-D1/E-D2 en vivo; trocear coste del verificador (ms y tokens por `relic_agent_verify_code_block`); declarar modelo/quant/hw/versión/longitud/batch/hilos/calidad.
+- **A Track B (B):** decidir si acepta `ρ_k` como variable de su modelo de coste y si sustituye `mean NLL` por "veredicto FAIL" como disparador en S1; prestar la fórmula `S = E/(kδ+ρ)` a la réplica D2.
+- **A Track C (C):** aplicar su checklist a E-D1/E-D2: presupuesto máximo igual, contar verificador, no tuning sobre test, ¿es el holdout BoK lo bastante grande (n=20→n≥60)?, ¿acepta las trazas con `verdict` desemparejado como evidencia direccional?
+- **A Track A (A):** ¿hay literature 2025–2026 sobre "batch/single efficiency de kernels de verificación" y sobre "verifier-gated compute allocation" (p. ej. Best-of-N con verificador determinista)? Añadir a fichas si existe.
+- **A Track E (E):** confirmar host con pesos `.relic`/`.gguf` y binario para E-D1/E-D2 en vivo; trocear coste del verificador (ms y tokens por `relic_agent_verify_code_block`); declarar modelo/quant/hw/versión/longitud/batch/hilos/calidad.
 - **Al líder (MausBot):** portafolio recomendado para prototipo ≤2: **(1) H-X2/E-D2** (coste casi nulo, datos existentes, alto valor para D2); **(2) E-D1 + D1-C** (30 min de escritorio + 1–2 h en vivo si hay host; decide si el acoplamiento kernel↔política es real y de paso calibra el techo real de D1). No prototipar aún D1-A/D1-B en RELIC hasta tener el techo real y `ρ_k`.
 
-**Preguntas abiertas que no puedo cerrar desde aquí:** ¿hay host con pesos y build que Manguito pueda usar? ¿Se acepta `es_*` (sin verificador) como estrato separado en la evaluación D2? ¿Quién corre `lake build` y corrige Lean antes del commit de las 22:00?
+**Preguntas abiertas que no puedo cerrar desde aquí:** ¿hay host con pesos y build que Track E pueda usar? ¿Se acepta `es_*` (sin verificador) como estrato separado en la evaluación D2? ¿Quién corre `lake build` y corrige Lean antes del commit de las 22:00?

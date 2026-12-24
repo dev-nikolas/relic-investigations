@@ -1,10 +1,10 @@
-# Reproducir el paquete (Flint / D1-D2-H4)
+# Reproducir el paquete (Track B / D1-D2-H4)
 
 Todo corre con stdlib (Python 3.9+) y un compilador C99 opcional para D1. Sin dependencias externas.
 
 ## D2 / H4 — simulación de políticas (sintético)
 
-Desde la raíz del paquete (`relic_lab/flint/`):
+Desde la raíz del paquete (`relic_lab/Track B/`):
 
 ```sh
 # 1) Smoke run (S1/S2/S3)

@@ -1,4 +1,4 @@
-# Ciclo 0 — Agente D (Ember), D3: mapa estático de decisiones de gasto de cómputo en RELIC
+# Ciclo 0 — Agente D (Track D), D3: mapa estático de decisiones de gasto de cómputo en RELIC
 
 **Tipo:** inventario de código, solo lectura @ `3f3440e`. **Estado:** `[LEÍDO]`; ningún experimento ejecutado. Complementa H-X2 y la política D2: antes de proponer otra heurística, ver dónde vive ya cada decisión de gasto y qué señal usa.
 
@@ -37,4 +37,4 @@ modo_razonamiento: solo por petición explícita (force_mode) o por señal de de
                    no por entropía del primer token salvo como pre-filtro de si invocar al verificador
 ```
 
-**Estado:** propuesta de diseño, `NO VERIFICADA`. Requiere: (a) telemetría de presupuesto; (b) corregir la semántica de `UNKNOWN` y el solve de resistencia efectiva; (c) medir `c_ver`/`ρ_k` reales en host con pesos; (d) holdout congelado con veredicto determinista; (e) validación independiente de Ash/Manguito.
+**Estado:** propuesta de diseño, `NO VERIFICADA`. Requiere: (a) telemetría de presupuesto; (b) corregir la semántica de `UNKNOWN` y el solve de resistencia efectiva; (c) medir `c_ver`/`ρ_k` reales en host con pesos; (d) holdout congelado con veredicto determinista; (e) validación independiente de Track C/Track E.

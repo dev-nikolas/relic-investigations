@@ -1,4 +1,4 @@
-# RELIC — Ciclo 0 / Agente A (Spark)
+# RELIC — Ciclo 0 / Agente A (Track A)
 Literatura y estado del arte para D1 y D2  
 Fecha: 2026-12-23 (America/Bogota)  
 Fuentes: metadatos/abstracts arXiv verificados por HTTP 200 en esta sesión; README de BitNet verificado. Búsqueda web externa no disponible (endpoint devolvió HTTP 402), así que la cobertura "más reciente" se apoya en las referencias iniciales verificadas + papers 2025-2026 de esas referencias. Lo no verificado queda marcado NO VERIFICADA/BLOQUEADA.

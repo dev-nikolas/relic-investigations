@@ -1,8 +1,8 @@
-# Inventario de resultados crudos — Manguito (Agente E), 2026-12-23
+# Inventario de resultados crudos — Track E (Agente E), 2026-12-23
 
 **Advertencia de alcance:** todo lo de `raw/pilot/` y `raw/d1_*` se midió en un **host piloto** (Intel Core i7-6500U, 2c/4t, VM, L3 4 MiB, 31 GiB Windows / 15.3 GiB WSL, con otros agentes del laboratorio usando la misma máquina). **No** es i5-9400F, **no** es i7-6600U exacto, **no** es ARMv8-A y **no** tiene ~8 GiB: es evidencia de método y línea base externa, **no** veredicto de D1/D2. Todo lo de `raw/simulated/` lo produce un servidor simulado (`mock_server.py`): **no hay inferencia real**; solo valida el mecanismo del arnés.
 
-Nada de esto toca el checkout fuente (`RELIC-project`: `HEAD` en `3f3440e`, sin cambios atribuibles a Manguito) ni Antigravity/Teamwork ni RELIC Zero. Nota: en la verificación de cierre (21:10Z) el working tree del checkout fuente mostraba cambios de otros agentes posteriores al snapshot (ver `ENVIRONMENT_FINGERPRINT.md`); no se tocaron ni revirtieron, y el snapshot/copias de compilación salen de `git archive` del commit, no de ese working tree. Los crudos originales se conservan sin editar; los resúmenes son derivados.
+Nada de esto toca el checkout fuente (`RELIC-project`: `HEAD` en `3f3440e`, sin cambios atribuibles a Track E) ni Antigravity/Teamwork ni RELIC Zero. Nota: en la verificación de cierre (21:10Z) el working tree del checkout fuente mostraba cambios de otros agentes posteriores al snapshot (ver `ENVIRONMENT_FINGERPRINT.md`); no se tocaron ni revirtieron, y el snapshot/copias de compilación salen de `git archive` del commit, no de ese working tree. Los crudos originales se conservan sin editar; los resúmenes son derivados.
 
 ## 1. Inventario y hashes (SHA-256)
 
@@ -31,19 +31,19 @@ Nada de esto toca el checkout fuente (`RELIC-project`: `HEAD` en `3f3440e`, sin 
 
 Hashes del snapshot (en `snapshot_manifest/`): `snapshot.tar` `ccac4b41a1f4485a36b7d1df987489ce1f7b5ac8734e75e1d1170c6666a5756f` (11,786,240 B), `manifest.json` `09913482...e5877`. Commit `3f3440e1fc89cafe53acd34ef51c80869e887c03`, árbol `02cbf9208f7f034706d4e7d74c006522b84ee6cc`, 549 archivos, 11,306,585 B extraídos.
 
-Hashes de contrato D2: `protocol/d2/manguito_smoke_v1.json` `a47102da1d7c4024ed3823b80b9419066f5aa4d5def87a252adcf2a9788c4610` (suite humo, **no científica**); `frozen_suite_v1.json` (RELIC-project, solo lectura) `f264289c70ac97934b1f278ea161289aad8057c4c96e7597b5baa0f1b6f2397f`.
+Hashes de contrato D2: `protocol/d2/Track E_smoke_v1.json` `a47102da1d7c4024ed3823b80b9419066f5aa4d5def87a252adcf2a9788c4610` (suite humo, **no científica**); `frozen_suite_v1.json` (RELIC-project, solo lectura) `f264289c70ac97934b1f278ea161289aad8057c4c96e7597b5baa0f1b6f2397f`.
 
 ## 2. Comandos que produjeron estos crudos
 
 ```powershell
 # Snapshot + build + tests (WSL); el script de build vive en protocol/scripts/02_build_snapshot.py
-wsl -d Ubuntu -- python3 /tmp/manguito_relic/02_build_snapshot.py /tmp/manguito_relic/build_copy /tmp/manguito_relic/build /tmp/manguito_relic/logs
+wsl -d Ubuntu -- python3 /tmp/Track E_relic/02_build_snapshot.py /tmp/Track E_relic/build_copy /tmp/Track E_relic/build /tmp/Track E_relic/logs
 # DRAM 512 MiB (desde el binario compilado en el snapshot aislado)
-wsl -d Ubuntu -- /tmp/manguito_relic/build/bench_dram_read_bw 512 11 1
-wsl -d Ubuntu -- /tmp/manguito_relic/build/bench_dram_read_bw 512 11 2
+wsl -d Ubuntu -- /tmp/Track E_relic/build/bench_dram_read_bw 512 11 1
+wsl -d Ubuntu -- /tmp/Track E_relic/build/bench_dram_read_bw 512 11 2
 # Microbench propio M1 (fuente protocol/d1/microbench_d1.c)
-wsl -d Ubuntu -- gcc -O3 -mavx2 -mfma /tmp/manguito_relic/microbench_d1.c -o /tmp/manguito_relic/microbench_d1 -lm
-wsl -d Ubuntu -- /tmp/manguito_relic/microbench_d1 31
+wsl -d Ubuntu -- gcc -O3 -mavx2 -mfma /tmp/Track E_relic/microbench_d1.c -o /tmp/Track E_relic/microbench_d1 -lm
+wsl -d Ubuntu -- /tmp/Track E_relic/microbench_d1 31
 # llama.cpp comparador externo (Windows; salida capturada y convertida de UTF-16LE a UTF-8)
 & 'C:\AI-dev\llama.cpp\build\bin\Release\llama-bench.exe' -m 'C:\AI-dev\models\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf' -ngl 0 -p 512 -n 64 -t 2,4 -r 3 --no-warmup -o json
 # Normalización y resumen D1
@@ -60,5 +60,5 @@ Modelo GGUF del piloto: `C:\AI-dev\models\qwen2.5-coder-1.5b-instruct-q4_k_m.ggu
 - **`d1_dram_512_t1/t2.json`** son la *segunda* ejecución guardada (1T p50 4.136 GB/s, 2T 5.530). Una primera ejecución (no guardada como archivo) dio 1T 4.731 y 2T 8.505 GB/s p50: la dispersión entre ejecuciones es en sí un hallazgo de ruido del host.
 - **`llama-bench` tg64** tiene muestras muy dispersas (t=2: 0.423–1.672 tok/s; t=4: 0.802–2.858). No usar como línea base publicable; solo como demostración de formato y de que el host no es silencioso.
 - **`test_test_tl2_veclut.log`**: columnas 6T ejecutadas con 6 hilos sobre 4 vCPU → sobresuscripción; el CSV las marca `INVALIDO_host_4vCPU_6hilos_sobresuscribe`. Las celdas 1T son piloto sintético (no E2E).
-- **`raw/simulated/`** se regeneró tras hacer determinista el mock (cabecera `X-Manguito-Attempt`, sin contadores compartidos entre peticiones) y añadir tiempo de verificador, IC de Wilson y McNemar al resumen. `raw/simulated/summary_simulated.md` es la versión vigente.
+- **`raw/simulated/`** se regeneró tras hacer determinista el mock (cabecera `X-Track E-Attempt`, sin contadores compartidos entre peticiones) y añadir tiempo de verificador, IC de Wilson y McNemar al resumen. `raw/simulated/summary_simulated.md` es la versión vigente.
 - **No hay** en `raw/` ningún peso `.relic`, log de servidor RELIC real ni medición D2 real: no existen en este host (ver `PROTOCOLO §8`).

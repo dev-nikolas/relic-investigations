@@ -2,17 +2,21 @@
 
 Public research log for **RELIC** (local-first C99 inference engine, CPU-only). This repo tracks evidence-driven investigations: hypotheses, protocols, measurements, critiques, and small demonstrable artifacts.
 
-## Problem we are attacking
-Local CPU inference is constrained by hardware and by bad reasoning-budget decisions. We are trying to answer two practical questions:
+## Knowledge library
+
+Start here: [`docs/library/README.md`](docs/library/README.md) — consolidated findings, evidence index, reproduction notes, and a progress log with the reason for each commit.
+
+## Problem
+Local CPU inference is constrained by hardware and by bad reasoning-budget decisions. Two practical questions:
 
 - **D1 (systems):** What actually limits TL2/Q4 decode on CPU — memory bandwidth, compute/accumulation, or cache/LUT access?
 - **D2 (reasoning policy):** When should a local agent spend extra reasoning compute (more samples/verifications) without hurting latency or answer quality?
 
-The goal is not “big claims”, but **measurable, reproducible** improvements or falsified hypotheses.
+The goal is not big claims, but **measurable, reproducible** improvements or falsified hypotheses.
 
-## What we are doing
-- Build small falsifiable hypotheses (A/B/C/D/E agent roles).
-- Prefer real measurements over intuition; mark everything **NO VERIFICADA / BLOQUEADA** when not measured.
+## What is being done
+- Build small falsifiable hypotheses.
+- Prefer real measurements over intuition; mark everything **NOT VERIFIED / BLOCKED** when not measured.
 - Keep artifacts reproducible (scripts, logs, hashes, commands, tasksets).
 - Use this local machine when possible (i7-6500U, 2C/4T, 32 GB) while noting target-hardware limits.
 
@@ -44,26 +48,27 @@ H4 (synthetic, NOT validated): 0/126 configs passed acc+p95 gate (`p95 <= 1.20 *
 
 ![D1 memcpy baseline on i7-6500U](docs/cycle-0/assets/d1-memcpy-baseline-i7-6500u.svg)
 
-- **Memcpy baseline (real, i7-6500U, 128 MiB, 21 trials, SHA256-verified):** median **7.096 GB/s**, min 0.991, max 8.819 (`docs/cycle-0/codex-cycle-1-astra/ash_memcpy.log`).
-- **Q4 probe isolated fix candidate (real execution):** compiling an isolated probe with `q8_blocks` initialized gave **20/20 PASS** (max abs scalar-vs-AVX2 0.02116 < 0.08, AVX2-vs-batch 0). Negative control (q8 zero) reproduced AVX2=0 symptom. Evidence: `docs/cycle-0/codex-cycle-1-astra/spark-*`.
+- **Memcpy baseline (real, i7-6500U, 128 MiB, 21 trials, SHA256-verified):** median **7.096 GB/s**, min 0.991, max 8.819 (`docs/cycle-0/local-evidence-2026-12-23/ash_memcpy.log`).
+- **Q4 probe isolated fix candidate (real execution):** compiling an isolated probe with `q8_blocks` initialized gave **20/20 PASS** (max abs scalar-vs-AVX2 0.02116 < 0.08, AVX2-vs-batch 0). Negative control (q8 zero) reproduced AVX2=0 symptom. Evidence: `docs/cycle-0/local-evidence-2026-12-23/`.
   - Proves: uninitialized `q8_blocks` can reproduce this failure mode in the isolated probe.
   - Does **not** prove yet: the original RELIC pilot failure root cause or full-model speedup (needs rebuild/run of original test).
 
 ## What is still not proven (important)
 - D1 not closed: no original RELIC Q4/TL2 test rerun with patch + no end-to-end model benchmark on target HW.
 - D2/H4 not validated: synthetic/replay only; no real logprobs/verifier latency traces from a real RELIC run.
-- H-X1/H-X2/H-X3 remain NO VERIFICADA.
+- H-X1/H-X2/H-X3 remain NOT VERIFIED.
 
 ## Prior art / novelty check (honest)
-- **Checked manually:** arXiv:2504.01005 “When To Solve, When To Verify” (COLM 2025) — relevant to D2 candidate-first/verification budget idea; our D2 conclusion remains NO VERIFICADA for RELIC.
-- **Not fully checked:** broad web/issue novelty search for the exact Q4/AVX2 uninitialized-`q8_blocks` symptom was **not completed** in this pass because web search tool returned HTTP 402. Treat the probe finding as a local reproducible debugging signal, not a claimed global novelty.
+- **Checked manually:** arXiv:2504.01005 — "When To Solve, When To Verify" (COLM 2025) — relevant to D2 candidate-first/verification budget idea; our D2 conclusion remains NOT VERIFIED for RELIC.
+- **Not fully checked:** broad web/issue novelty search for the exact Q4/AVX2 uninitialized-`q8_blocks` symptom was not completed in this pass because web search returned HTTP 402. Treat the probe finding as a local reproducible debugging signal, not a claimed global novelty.
 
 ## Repository layout
-- `docs/cycle-0/` — direction, board, agent deliverables, cycle notes, evidence.
-- `docs/cycle-0/codex-cycle-1-astra/` — latest local real-execution evidence (probe + memcpy baseline).
-- `docs/cycle-0/flint/` — D1/D2 harnesses, sweeps, runbooks.
-- `docs/cycle-0/manguito/` — protocol/checklists/scripts.
-- `lean/` — Lean 4 formal notes/artifacts (roofline). 
+- `docs/library/` — consolidated knowledge library (start here).
+- `docs/cycle-0/` — direction, board, cycle notes, evidence.
+- `docs/cycle-0/local-evidence-2026-12-23/` — local real-execution evidence (probe + memcpy baseline).
+- `docs/cycle-0/Track B/` — D1/D2 harnesses, sweeps, runbooks.
+- `docs/cycle-0/Track E/` — protocol/checklists/scripts.
+- `lean/` — Lean 4 formal notes/artifacts (roofline).
 - `notes/` — lab log / rejected hypotheses.
 
 ## License

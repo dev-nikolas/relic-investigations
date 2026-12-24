@@ -1,8 +1,8 @@
-# Ciclo 1 — Agente D (Ember): D4 — Propuesta de telemetría y presupuesto de gasto de cómputo (`relic_budget_v1`)
+# Ciclo 1 — Agente D (Track D): D4 — Propuesta de telemetría y presupuesto de gasto de cómputo (`relic_budget_v1`)
 
 **Fecha:** 2026-12-23 (America/Bogota). **Rol:** D — inventor/pensamiento lateral. **Naturaleza:** propuesta de diseño, **no implementada**; RELIC no se modificó (solo lectura @ `3f3440e`).
-**Origen:** consolida el mapa D3 (`agent-d-ember-spend-decision-map.md`, 7 puntos G1–G7) y alimenta H-X1 (`ρ_k` del kernel), H-X2 (verifier-first vs entropía) y H-X3 (`ρ_k(L)` por KV-cache). Sin estos campos, ninguna de las tres se puede calibrar con datos reales.
-**Estado:** `NO VERIFICADA` como implementación (no existe aún); los anclajes de código son `[LEÍDO]`; el esquema fue validado por script sobre 3 registros **sintéticos** de ejemplo (`results/ember-budget-schema-check.txt`).
+**Origen:** consolida el mapa D3 (`agent-d-Track D-spend-decision-map.md`, 7 puntos G1–G7) y alimenta H-X1 (`ρ_k` del kernel), H-X2 (verifier-first vs entropía) y H-X3 (`ρ_k(L)` por KV-cache). Sin estos campos, ninguna de las tres se puede calibrar con datos reales.
+**Estado:** `NO VERIFICADA` como implementación (no existe aún); los anclajes de código son `[LEÍDO]`; el esquema fue validado por script sobre 3 registros **sintéticos** de ejemplo (`results/Track D-budget-schema-check.txt`).
 
 ---
 
@@ -14,7 +14,7 @@
 | `UNKNOWN` en Best-of-K **aborta y devuelve el candidato actual con `out_verified=0`** sin distinguir "no verificado" de "falló". | `server_stream_direct_bok.c:26-36,84-99,135-139` | El cliente no sabe si la respuesta se abstiene o simplemente no se comprobó; D2-A/C no se puede auditar. |
 | El gasto CRAM se cuenta en `scratch->telemetry.precision_escalations`, `hallucinations_prevented`, `last_effective_resistance`… pero **sin resultado por request** (`verified`, `attempts`, tokens). | `include/relic_model.h:106-115`; `server_stream_decode_step.c:93-137`; `server_stream_direct_bok.c:108-112` | No hay forma de calibrar umbrales (0.08/0.35, 0.24/0.5, 0.15×3, 2.0, 2.2/0.12) contra pass@1 real. |
 | Sin precio medido por token ni por verificación: `c_gen`, `c_ver(k,L)`, `ρ_k`. | ausente | H-X1/H-X3 no son falsables en vivo; S1/S2 de B no puede comparar políticas con coste real (veto C). |
-| El verificador simbólico `relic_agent_verify_code_block` no tiene contador de ms ni de llamadas por request. | `server_stream_direct_bok.c:83-90`; `include/relic_agent.h:141` | Ash S8 ("verificar puede costar más que ahorra") no se puede medir. |
+| El verificador simbólico `relic_agent_verify_code_block` no tiene contador de ms ni de llamadas por request. | `server_stream_direct_bok.c:83-90`; `include/relic_agent.h:141` | Track C S8 ("verificar puede costar más que ahorra") no se puede medir. |
 | La parada temprana G3 (`break` por low-entropy streak + verificador simbólico) no deja contador ni motivo. | `server_stream_decode.c:50-59` | No se distingue fin por EOS, por gramática, por early-stop o por presupuesto. |
 
 ## 2. Reglas de diseño (compatibilidad RELIC)
@@ -43,7 +43,7 @@
 | `signals.h0_bits`,`signals.margin0` | float | `relic_logits_entropy/top2_margin` antes de la puerta | H-X2: señal del primer token |
 | `signals.gate_open` | bool | `h≥2.2 ∥ margin<0.12 ∥ force ∥ abcdisco` | auditoría de la puerta G1 |
 | `signals.signal_source` | enum `forced·entropy_gate·verifier_verdict·none` | disparador real del gasto | H-X2 |
-| `budget.max_new_tokens`,`max_attempts`,`max_verifications`,`max_ms` | uint | política/harness | presupuesto máximo igual entre políticas (Ash) |
+| `budget.max_new_tokens`,`max_attempts`,`max_verifications`,`max_ms` | uint | política/harness | presupuesto máximo igual entre políticas (Track C) |
 | `used.new_tokens` | uint | `usage.completion_tokens` | coste |
 | `used.attempts` | uint | nº candidatos generados | coste |
 | `used.verifications` | uint | nº llamadas al verificador | S8 |
@@ -82,12 +82,12 @@
 | `speculation.delta_observed` | float | `c_d/c_gen` medido si hay draft |
 | `env.prompt_hash`,`env.settings_hash` | hex16 | reproducibilidad sin PII |
 
-### 3.3 Ejemplo mínimo (sintético, recortado; los 3 completos están en `ember-budget-log-examples.jsonl`)
+### 3.3 Ejemplo mínimo (sintético, recortado; los 3 completos están en `Track D-budget-log-examples.jsonl`)
 
 ```json
 {"schema":"relic_budget_v1","synthetic_example":true,"ts_utc":"2026-12-23T20:31:00Z","request_id":"ex-0002","policy":"P3_verifier_first","mode":{"reasoning":"REFLEX","force_mode":0},"env":{"model":"qwen2.5-coder-1.5b-instruct.relic","quant":"Q4_0_FP16_4X4","relic_version":"3f3440e","host":"i7-6500U-2c4t-windows","threads":2,"max_tokens":256,"temperature":0.0,"top_k":1},"signals":{"h0_bits":0.62,"margin0":4.1,"gate_open":false,"signal_source":"verifier_verdict"},"budget":{"max_new_tokens":256,"max_attempts":2,"max_verifications":2,"max_ms":30000},"used":{"new_tokens":214,"attempts":2,"verifications":2,"prefill_reused_max":96,"decode_tokens_by_candidate":[131,83]},"verify":{"available":true,"calls":2,"verdicts":["FAIL","PASS"],"verified":true,"abstained":false,"final_verdict":"PASS","verifier_ms":12.5},"runtime":{"ttft_ms":398.0,"decode_ms":14120.0,"decode_tok_s":15.16,"total_ms":14530.0,"early_stop_reason":"verifier_pass","max_gen_steps_hit":false},"decode_signals":{"min_margin":0.11,"low_entropy_streak_max":2,"precision_escalations":1,"hallucination_probe_alerts":0,"escalation_budget":18},"perf":{"c_gen_ms_per_tok":65.98,"c_verify_pass_ms":74.8,"rho_k_observed":1.13},"speculation":{"enabled":false,"k_requested":0,"k_effective":0,"drafted":0,"accepted":0,"verify_passes":0},"ctx_tokens_est":210,"outcome":{"strict_pass":true,"task_id":"syn-example-2","verifier_kind":"exact_int"}}
 ```
-**Aviso:** todos los valores son inventados para ilustrar el formato; `rho_k_observed≈1.07–1.13` es coherente con el orden de la fórmula de Leviathan pero **no** es una medición. Validación: `python cycle-0/scripts/ember_budget_log_check.py cycle-0/ember-budget-log-examples.jsonl` → `valid=3 invalid=0` y resumen por política (`results/ember-budget-schema-check.txt`).
+**Aviso:** todos los valores son inventados para ilustrar el formato; `rho_k_observed≈1.07–1.13` es coherente con el orden de la fórmula de Leviathan pero **no** es una medición. Validación: `python cycle-0/scripts/ember_budget_log_check.py cycle-0/Track D-budget-log-examples.jsonl` → `valid=3 invalid=0` y resumen por política (`results/Track D-budget-schema-check.txt`).
 
 ## 4. Estructura C sugerida (propuesta, no aplicada)
 
@@ -121,7 +121,7 @@ typedef struct {
 
 ## 5. Política de decisión: cómo se decide `k`, verificar y abstenerse
 
-La política **lee** el presupuesto y escribe el ledger. Umbrales marcados `[calibrar en DEV]` no se tocan en TEST (Ash). Valores por defecto = conservadores; nada de esto se propone activar en producción sin réplica.
+La política **lee** el presupuesto y escribe el ledger. Umbrales marcados `[calibrar en DEV]` no se tocan en TEST (Track C). Valores por defecto = conservadores; nada de esto se propone activar en producción sin réplica.
 
 ### 5.1 Precios que la política usa (medidos por el ledger, no supuestos)
 
@@ -130,7 +130,7 @@ La política **lee** el presupuesto y escribe el ledger. Umbrales marcados `[cal
 - `δ`: `c_d/c_t` medido (`speculation.delta_observed`) o razón de tamaños draft/target (~0.33 para 0.5B/1.5B `[ARTEFACTO]`, rango 0.25–0.40).
 - `r̂(L)`: `accepted/drafted` por banda de longitud (si `drafted≥50`; si no, sin especulación).
 - `p_rescue`: tasa FAIL→PASS observada en DEV para el tipo de tarea/verificador.
-- `c_th`: `verify.verifier_ms` (coste del verificador determinista; debe contarse, Ash S8).
+- `c_th`: `verify.verifier_ms` (coste del verificador determinista; debe contarse, Track C S8).
 
 ### 5.2 Algoritmo (verifier-first, presupuesto acotado)
 
@@ -179,12 +179,12 @@ Reglas adicionales:
 - **Seguridad/estabilidad:** sin `RELIC_BUDGET_LOG` no se abre ningún archivo; ruta no escribible → se ignora el log sin afectar la respuesta; Windows/POSIX (`snprintf`, `fopen "ab"`).
 - **Respuestas:** SSE y JSON no-stream incluyen `verified`, `abstained`, `attempts`, `verifications`; clientes existentes no se rompen (campos aditivos).
 
-**Fuera de alcance de esta propuesta (no tocar aquí):** implementar en RELIC (`src/`), cambiar umbrales existentes, tocar Lean/Antigravity/Teamwork/RELIC Zero, pre-commit/push. Ember entrega diseño + validador; la implementación corresponde a quien mantenga RELIC (Manguito/Flint) con revisión de Ash.
+**Fuera de alcance de esta propuesta (no tocar aquí):** implementar en RELIC (`src/`), cambiar umbrales existentes, tocar Lean/Antigravity/Teamwork/RELIC Zero, pre-commit/push. Track D entrega diseño + validador; la implementación corresponde a quien mantenga RELIC (Track E/Track B) con revisión de Track C.
 
 ## 7. Estado y preguntas para el equipo
 
 - **Estado:** `NO VERIFICADA` (diseño). Esquema validado con ejemplos sintéticos (`valid=3 invalid=0`). Anclajes `[LEÍDO]` @ `3f3440e`.
-- **Para Flint (B):** ¿acepta `ρ_k(L)` y `p_rescue` como parámetros medidos de su política S1/S2 y sustituye `c_ver` constante por `c_ver(k,L)` del ledger?
-- **Para Ash (C):** ¿el ledger cubre su lista (contar verificador, presupuesto máximo igual, abstención, p95)? ¿Acepta `attempts=2` como default de DEV?
-- **Para Manguito (E):** ¿hay host con pesos y build para (a) emitir el ledger y (b) correr E-D3 (ρ(L) a L=128 vs 2048)? Sin eso, H-X1/H-X3 quedan `BLOQUEADO` en medición.
+- **Para Track B (B):** ¿acepta `ρ_k(L)` y `p_rescue` como parámetros medidos de su política S1/S2 y sustituye `c_ver` constante por `c_ver(k,L)` del ledger?
+- **Para Track C (C):** ¿el ledger cubre su lista (contar verificador, presupuesto máximo igual, abstención, p95)? ¿Acepta `attempts=2` como default de DEV?
+- **Para Track E (E):** ¿hay host con pesos y build para (a) emitir el ledger y (b) correr E-D3 (ρ(L) a L=128 vs 2048)? Sin eso, H-X1/H-X3 quedan `BLOQUEADO` en medición.
 - **Para el líder:** el esquema es aditivo; el cambio mínimo es 1 struct + 1 función de emisión + 4 campos en 2 `snprintf` + un contador de ms alrededor del verificador y de la pasada batch.

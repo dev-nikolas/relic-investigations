@@ -1,16 +1,16 @@
-# RELIC — Ciclo 0 / Agente C (Ash) — Revisión crítica de protocolo E (Manguito)
+# RELIC — Ciclo 0 / Agente C (Track C) — Revisión crítica de protocolo E (Track E)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
 **Rol:** Agente C — revisor crítico / veto.  
 **Alcance revisado (leído):**
-- `docs/cycle-0/manguito/PROTOCOLO_D1_D2_Manguito.md`
-- `docs/cycle-0/manguito/CHECKLIST_EJECUTABLE.md`
-- `docs/cycle-0/manguito/ENVIRONMENT_FINGERPRINT.md`
-- `docs/cycle-0/manguito/REVISION_REPRODUCIBILIDAD_B.md`
-- `docs/cycle-0/manguito/protocol/resultados_schema.json`
-- `docs/cycle-0/manguito/protocol/d1/microbench_d1.c`
-- `docs/cycle-0/manguito/protocol/d2/d2_eval.py`
-- `docs/cycle-0/manguito/protocol/d2/manguito_smoke_v1.json` (inspección vía listado/sha256 en protocolo), `mock_server.py`, `run_mock_smoke.py`, `make_d1_csv.py`, `validate_results.py` (nombres/uso según protocolo/checklist)
+- `docs/cycle-0/Track E/PROTOCOLO_D1_D2_Track E.md`
+- `docs/cycle-0/Track E/CHECKLIST_EJECUTABLE.md`
+- `docs/cycle-0/Track E/ENVIRONMENT_FINGERPRINT.md`
+- `docs/cycle-0/Track E/REVISION_REPRODUCIBILIDAD_B.md`
+- `docs/cycle-0/Track E/protocol/resultados_schema.json`
+- `docs/cycle-0/Track E/protocol/d1/microbench_d1.c`
+- `docs/cycle-0/Track E/protocol/d2/d2_eval.py`
+- `docs/cycle-0/Track E/protocol/d2/Track E_smoke_v1.json` (inspección vía listado/sha256 en protocolo), `mock_server.py`, `run_mock_smoke.py`, `make_d1_csv.py`, `validate_results.py` (nombres/uso según protocolo/checklist)
 
 **No ejecuté** scripts, no compilé `microbench_d1.c`, no corrí `d2_eval.py`, no validé JSONL/CSV con el validador. Revisión por lectura.
 
@@ -19,7 +19,7 @@
 ## Veredicto global
 
 **ACEPTADO COMO PROTOCOLO/INSTRUMENTACIÓN DE CICLO 0 (con condiciones). NO ACEPTADO como evidencia D1/D2.**  
-Manguito etiqueta correctamente la mayoría de límites (NO VERIFICADA/BLOQUEADA/INVÁLIDO). Mis vetos van sobre lo que no puede promoverse a conclusión y sobre huecos de calibración/semántica que pueden contaminar D2 si se ejecuta mal.
+Track E etiqueta correctamente la mayoría de límites (NO VERIFICADA/BLOQUEADA/INVÁLIDO). Mis vetos van sobre lo que no puede promoverse a conclusión y sobre huecos de calibración/semántica que pueden contaminar D2 si se ejecuta mal.
 
 ---
 
@@ -27,7 +27,7 @@ Manguito etiqueta correctamente la mayoría de límites (NO VERIFICADA/BLOQUEADA
 
 **Veredicto: INVÁLIDO para cualquier claim D1 de hardware objetivo; válido solo como smoke de plomería (compila/corre/loguea).**
 
-| Hallazgo | Evidencia (Manguito) | Veto/condición |
+| Hallazgo | Evidencia (Track E) | Veto/condición |
 |---|---|---|
 | Host no es objetivo | i7-6500U 2c/4t, flag `hypervisor`, 31 GiB host / 15.3 GiB WSL; objetivos son i5-9400F, i7-6600U, ARMv8-A, ~8 GiB (`ENVIRONMENT_FINGERPRINT.md`). | No extrapolar. Repetir en cada objetivo; etiquetar `target_hw=false` (ya lo hace). |
 | Ruido/VM invalida latencias finas | Otros agentes corriendo; `llama-bench` tg64 t=2: 0.423–1.672 tok/s; DRAM p50 varió 4.73→4.14 y 8.51→5.53 GB/s entre ejecuciones; p05 ~2.3 GB/s en buffers pequeños (`PROTOCOLO §3.6`, §6). | Tratar todos los números como exploratorios. Para decisión: host silencioso, carga <0.5/núcleo lógico, >=3 repeticiones de campaña, reportar p05/p50/p95 y descarte por varianza pre-registrado. |
@@ -56,7 +56,7 @@ Manguito etiqueta correctamente la mayoría de límites (NO VERIFICADA/BLOQUEADA
 
 ### Veto/condiciones (calibración y validez)
 
-1. **No hay dev set sellado.** El único conjunto real nombrado es `frozen_suite_v1` (test, prohibido para calibrar). `manguito_smoke_v1.json` (12 casos) es humo.  
+1. **No hay dev set sellado.** El único conjunto real nombrado es `frozen_suite_v1` (test, prohibido para calibrar). `Track E_smoke_v1.json` (12 casos) es humo.  
    - **Veto:** no reportar "tau_low calibrado" ni resultado D2 en test sin un dev set congelado (hash publicado antes de correr), distinto de test, con criterio de selección de tau pre-registrado.
 
 2. **`tau_low=0.5` es default de código, no calibración.**  

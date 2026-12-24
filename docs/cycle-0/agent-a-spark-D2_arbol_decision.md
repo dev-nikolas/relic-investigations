@@ -1,7 +1,7 @@
-# RELIC — Agente A (Spark) / Ciclo 1 — D2 árbol de decisión práctico (escalar / verificar / abstenerse)
+# RELIC — Agente A (Track A) / Ciclo 1 — D2 árbol de decisión práctico (escalar / verificar / abstenerse)
 
 **Fecha:** 2026-12-23 (America/Bogota)  
-**Autor:** Spark (Agente A)  
+**Autor:** Track A (Agente A)  
 **Estado:** entrega incremental (ítem 3). Síntesis práctica basada en literatura verificada en ciclo 0 + restricciones RELIC. NO VALIDADA con benchmark local.  
 **Objetivo:** decidir cuándo gastar cómputo extra en razonamiento local sin dañar latencia ni precisión, en CPU modesta (i5-9400F / i7-6600U / ARMv8-A).
 

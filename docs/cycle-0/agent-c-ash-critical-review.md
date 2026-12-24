@@ -1,4 +1,4 @@
-# Cycle 0 — Agent C (Ash) Critical Review
+# Cycle 0 — Agent C (Track C) Critical Review
 
 **Role:** Agent C — critical reviewer / counterpoint.  
 **Status:** Completed (report received 2026-12-23). Independent review; not execution evidence.  
@@ -112,4 +112,4 @@
 - **RELIC constraints:** C99/min deps, no forbidden ISA assumptions, no Antigravity/Zero changes.
 - **Evidence status:** VALIDATED (limited) / REFUTED / INCONCLUSIVE / BLOCKED labeled.
 
-*Note: this capture includes the full text received from Ash in this cycle; if Ash produces a longer revision, it should replace this file.*
+*Note: this capture includes the full text received from Track C in this cycle; if Track C produces a longer revision, it should replace this file.*
