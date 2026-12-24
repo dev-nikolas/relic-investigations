@@ -55,3 +55,8 @@
 - Estado final consolidado (ver `docs/cycle-0/cycle-1-status-memo.md` y `docs/cycle-0/CYCLE1_HANDOFF_v2.md`): D1 BLOQUEADO / NO VERIFICADO (pendiente corrida en HW real i5-9400F; gate Q4); D2 NO VERIFICADA (solo replay/simulacion, sin trazas reales); H4 INCONCLUSA (p95 gate 0/126 en worst-case); H-X1, H-X2 y H-X3 INCONCLUSAS. Evidencia principal sintetica/protocolo/replay.
 - Proximos pasos con gate: (1) correr D1 en i5-9400F con runbook; (2) D2 replay por-caso con taskset canonico y verificador real; (3) medir H-X3 (c_gen/c_ver por L) con pesos.
 - Automatizacion "RELIC investigations - final commit 22:00": objetivo cumplido; se pausa tras el push.
+
+## 2026-12-23 22:00 America/Bogota (continuacion local)
+- Corrida real en CPU local i7-6500U (2C/4T, 32GB) del simulador D2 (datos sinteticos, ejecucion real): seed 42 n=2000 vcost=20. Resultados guardados en docs/cycle-0/flint/results_h4_real_i7-6500U/.
+- Sin compilador C en esta maquina (no clang/gcc/cl) => D1 microbench C no compilado aqui.
+
