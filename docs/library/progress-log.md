@@ -57,3 +57,9 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 - **Why:** Resolve the reproduced D1 failure mode (uninitialized q8_blocks causing AVX2 crash/invalid output).
 - **Evidence:** local run output (part 1 PASS); prior repro `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`.
 - **Status:** D1 integration-test crash cause fixed and verified for part 1. Part 2/end-to-end with real model still PENDING (model not available locally).
+
+## 2026-12-25 - D2 closure (synthetic NO-GO)
+- **Advance:** Team recomputed D2 gate on existing synthetic data: 0/126 configurations pass combined gate; simple selective-escalation variant also failed the gate (accuracy loss). D2 closure document added.
+- **Why:** Close D2 decision honestly for available evidence and prevent further overclaiming.
+- **Evidence:** `docs/library/d2-closure.md`, `docs/cycle-0/metrics/tasksets/d2_taskset_v1.jsonl`, `docs/cycle-0/Track B/results_*`, `docs/cycle-0/metrics/s3_worstcase_p95gate_*.csv`.
+- **Status:** CLOSED as NO-GO on synthetic data. NOT VALIDATED on real traces.
