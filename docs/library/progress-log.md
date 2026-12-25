@@ -51,3 +51,9 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 - **Evidence:** `docs/library/theory-d1-d2.md`, `docs/cycle-0/local-evidence-2026-12-23/roofline_q4.csv`, `roofline_q4.md`, `audit-d1-solution.md`, `q4_bench_repro.txt`, `src/ops/q4/matvec_q4_0_avx2.c` contract.
 - **Status:** D1 mechanism/ceiling = local theoretical+code-confirmed; D1 end-to-end speedup = NOT VERIFIED. D2 = theoretical/synthetic only.
 
+
+## 2026-12-25 - D1 integration test fix applied in RELIC source
+- **Advance:** Applied the one-line fix (`RelicQuantizedVec xv = {0};`) in `RELIC-project/tests/integration/test_q4_0_bench.c` (only that change). Recompiled only that test and ran it: part 1 PASS (`[OK] Q4_0xQ8_0 avx2 == batch_avx2 ...`). Part 2 did not run because the 3B model file is not present on this machine.
+- **Why:** Resolve the reproduced D1 failure mode (uninitialized q8_blocks causing AVX2 crash/invalid output).
+- **Evidence:** local run output (part 1 PASS); prior repro `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`.
+- **Status:** D1 integration-test crash cause fixed and verified for part 1. Part 2/end-to-end with real model still PENDING (model not available locally).
