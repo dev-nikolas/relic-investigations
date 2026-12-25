@@ -1,4 +1,4 @@
-# Progress Log (advance + why)
+﻿# Progress Log (advance + why)
 
 This log records what changed and why. It exists so each commit can be audited for intent, not just file diffs.
 
@@ -42,5 +42,12 @@ Every future commit must add/update a row in this table (or an equivalent entry)
 ## 2026-12-23 - D1 integration test reproduced and fixed in temp verification
 - **Advance:** Built and ran the original `tests/integration/test_q4_0_bench.c` (unmodified source) against existing library objects. It crashed with access violation (0xC0000005) before part 1 output. A temp-compiled copy with only `RelicQuantizedVec xv = {0};` passed part 1: `[OK] Q4_0xQ8_0 avx2 == batch_avx2 ...` then stopped only because the 3B model file was absent (part 2).
 - **Why:** Confirms the concrete failure mode (uninitialized `q8_blocks` pointer) and confirms the one-line initialization fixes that failure mode.
-- **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`, `spark-D1-q4.patch`.
+- **Evidence:** `docs/cycle-0/local-evidence-2026-12-23/q4_bench_repro.txt`, `d1-q4-init.patch`.
 - **Status:** VERIFIED for this test/failure mode on this machine/build. Original project source NOT modified. End-to-end model performance/quality still NOT MEASURED.
+
+## 2026-12-25 - theoretical consolidation pass (D1/D2)
+- **Advance:** Consolidated theoretical D1/D2 memo with code-confirmed Q4/q8_blocks contract, measured roofline ceiling table (1B/3B/7B/8B at 7.096 GB/s, Q4_0), and explicit verified-vs-not-verified status; added roofline CSV/MD and solution audit artifacts.
+- **Why:** Make the investigation state usable (formulas, ceilings, confirmed failure mode) without overclaiming end-to-end performance or D2 validation.
+- **Evidence:** `docs/library/theory-d1-d2.md`, `docs/cycle-0/local-evidence-2026-12-23/roofline_q4.csv`, `roofline_q4.md`, `audit-d1-solution.md`, `q4_bench_repro.txt`, `src/ops/q4/matvec_q4_0_avx2.c` contract.
+- **Status:** D1 mechanism/ceiling = local theoretical+code-confirmed; D1 end-to-end speedup = NOT VERIFIED. D2 = theoretical/synthetic only.
+

@@ -66,6 +66,7 @@ H4 (synthetic, NOT validated): 0/126 configs passed acc+p95 gate (`p95 <= 1.20 *
 
 ## Repository layout
 - `docs/library/` â€” consolidated knowledge library (start here).
+- `docs/library/theory-d1-d2.md` - theoretical consolidation (roofline, Q4/q8_blocks contract, D2 gate), with verified vs pending status.
 - `docs/cycle-0/` â€” direction, board, cycle notes, evidence.
 - `docs/cycle-0/local-evidence-2026-12-23/` â€” local real-execution evidence (probe + memcpy baseline).
 - `docs/cycle-0/Track B/` â€” D1/D2 harnesses, sweeps, runbooks.
